@@ -105,6 +105,7 @@ The **Sprite** menu appears when a sprite tab is in front. All of its commands a
 | Delete Sprite Frame | `edit.removeFrame` |
 | Replace Sprite Frame... | `edit.replaceFrame` |
 | Import Sheet or Strip... | `edit.importSheet` |
+| Replace Frames from Files... | `edit.replaceFramesFromFiles` |
 | Resize Image/Canvas... | `edit.resizeSprite` |
 | Play or Pause Sprite | `edit.spritePlay` |
 | Loop Sprite Playback | `edit.spriteLoop` |
@@ -113,6 +114,7 @@ The **Sprite** menu appears when a sprite tab is in front. All of its commands a
 | Recalculate Collision Mask | `edit.recalculateMask` |
 | Import Mask... | `edit.importMask` |
 | Export Mask... | `edit.exportMask` |
+| Export Frames to a Folder... | `edit.exportFrames` |
 | Export as GIF... | `edit.exportGif` |
 
 Outside a sprite tab these commands report `Open a sprite and click the frame to replace.`

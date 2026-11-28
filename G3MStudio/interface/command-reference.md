@@ -28,9 +28,9 @@ Conditions: "data file open" means any data file is loaded. "sound in front or s
 | `file.exportSelection` | Export Selected Resources to a Folder... |  | data file open |
 | `file.exportAll` | Export All Resources to a Folder... |  | data file open |
 | `file.transfer` | Transfer Resources... |  | data file open |
-| `file.import` | Import Resources from Another Data File... |  | data file open |
+| `file.import` | Import Resources from a Folder... |  | data file open |
 | `file.importPackage` | Import Resources from a Package... |  | data file open |
-| `file.importFiles` | Import Pictures, Sounds and Scripts from Files... |  | data file open |
+| `file.importFiles` | Import Pictures, Sounds and Code from Files... |  | data file open |
 | `file.importSheetNew` | New Sprite from Sheet or Strip... |  | data file open |
 | `file.importCodeFolder` | Import Code from a Folder... |  | data file open |
 | `file.importCodeFiles` | Import Code from Files... |  | data file open |
@@ -102,6 +102,8 @@ Conditions: "data file open" means any data file is loaded. "sound in front or s
 | `edit.exportMask` | Export Mask... |  | sprite in front |
 | `edit.exportGif` | Export as GIF... |  | sprite in front |
 | `edit.importSheet` | Import Sheet or Strip... |  | sprite in front |
+| `edit.replaceFramesFromFiles` | Replace Frames from Files... |  | sprite in front |
+| `edit.exportFrames` | Export Frames to a Folder... |  | sprite in front |
 | `edit.exportAllAudio` | Export All Audio... |  | data file open |
 | `edit.removeFrame` | Delete Sprite Frame |  | sprite in front |
 | `edit.undo` | Undo | `Ctrl+Z` | data file open |

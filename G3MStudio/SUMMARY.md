@@ -139,6 +139,7 @@
 * [Mod packs and Compare Data Files](projects/mod-packs.md)
 * [Mods and the mod base](projects/mods.md)
 * [Export packages](projects/packages.md)
+* [Import resources](projects/import-resources.md)
 * [Patches](projects/patches.md)
 * [Run the game](projects/run-game.md)
 * [Run on Linux and macOS](projects/run-linux-macos.md)

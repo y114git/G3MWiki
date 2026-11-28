@@ -23,18 +23,13 @@ Result: the ZIP is written under a temporary name and moved into place, so a fai
 
 ## Import Resources from a Package...
 
-Command: **Import Resources from a Package...** (`file.importPackage`), in **File > Transfer Resources...** (group "Into this data file": "Add the resources of an exported package.").
+Command: **Import Resources from a Package...** (`file.importPackage`), in **File > Transfer Resources...** (group "Into this data file": "A ZIP made by Export as Package. Shows what changes before anything does.").
 
-1. Save or revert unsaved edits first, otherwise: "Save or revert your unsaved changes before importing, so the import does not mix with them."
-2. Choose **Import Resources from a Package...** and pick the ZIP ("Package to import (ZIP)").
-3. Confirm: "Import {folders} from {folder}? The open data file changes in memory and this cannot be undone. Save to keep it, or Revert to Saved to drop it."
-4. A progress bar with Cancel runs. The ZIP is unpacked and checked before any change, so a refused package does not clear the undo history.
+1. Choose **Import Resources from a Package...** and pick the ZIP ("Package to import (ZIP)").
+2. The ZIP is unpacked to a temporary folder and checked. A ZIP with an unknown folder, an unusable item name or no resources is refused before anything changes.
+3. The import preview shows every resource and whether it is added or replaced. Choose **Import**.
 
-Result: "Imported from {folder}. This cannot be undone: Save to keep it, or Revert to Saved." with a summary "{written} written, {skipped} skipped, {warnings} warnings, {failed} failed."
-
-If you cancel, the open data file may hold part of the import: "Import cancelled. The open data file holds part of it: Revert to Saved to start over."
-
-The import clears the undo history, so it cannot be undone. Silence the confirmation in **Settings > Prompts** ("Import resources into the open file").
+The import is one undoable step: **Edit > Undo** takes it back. Unsaved edits do not need a save first. The preview, the actions and what each file changes are described in [Import resources](import-resources.md).
 
 ## Related commands
 
@@ -42,9 +37,9 @@ These are reached the same way, through **File > Transfer Resources...**.
 
 | Command | Purpose |
 |---|---|
-| **Import Resources from Another Data File...** | Copies resources in from another data file. |
+| **Import Resources from a Folder...** | Imports an exported folder or loose files, with the same preview (see [Import resources](import-resources.md)). |
 | **Export Selected Resources to a Folder...** and **Export All Resources to a Folder...** | Writes the library layout to a folder instead of a ZIP. Prompt "Folder to export to". |
-| **Import Pictures, Sounds and Scripts from Files...** | Adds sprites, sounds and scripts from files. |
+| **Import Pictures, Sounds and Code from Files...** | Adds or replaces sprites, sounds and code from the files you pick (see [Import resources](import-resources.md)). |
 | **Import Code from a Folder...** and **Import Code from Files...** | Replaces code of existing entries from files. |
 | **Copy to Other Data File...** | Copies into a second data file directly (see [Copy to Other Data File](copy-to.md)). |
 
@@ -52,6 +47,7 @@ Exports can be cancelled ("Export cancelled. Nothing was kept."). After an expor
 
 ## See also
 
+- [Import resources](import-resources.md)
 - [Copy to Other Data File](copy-to.md)
 - [Mods and mod packs](mods.md)
 - [Saving and backups](saving.md)

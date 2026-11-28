@@ -48,7 +48,7 @@ Open Project..., Recent Projects, Close Project, then New Project..., Enable Pro
 
 ## Sprite
 
-Visible with a sprite in front. Edit Image..., Add Sprite Frame, Duplicate Sprite Frame, Delete Sprite Frame, Replace Sprite Frame..., Import Sheet or Strip..., Resize Image/Canvas..., then Play or Pause Sprite, Loop Sprite Playback, Onion Skin, Lock Origin, then Recalculate Collision Mask, Import Mask..., Export Mask..., Export as GIF.... See [Sprites](../graphics/README.md).
+Visible with a sprite in front. Edit Image..., Add Sprite Frame, Duplicate Sprite Frame, Delete Sprite Frame, Replace Sprite Frame..., Import Sheet or Strip..., Replace Frames from Files..., Resize Image/Canvas..., then Play or Pause Sprite, Loop Sprite Playback, Onion Skin, Lock Origin, then Recalculate Collision Mask, Import Mask..., Export Mask..., Export Frames to a Folder..., Export as GIF.... See [Sprites](../graphics/README.md).
 
 ## Sound
 

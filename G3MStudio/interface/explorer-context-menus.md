@@ -51,7 +51,7 @@ Right-click a heading such as **Sprites**:
 | **New {type}...** | Types that can be created. Sounds also get **Generate Sound...** and **Record Sound...**. |
 | **Select Everything in the Group** | When the type has entries (not **Game**). |
 | **Export All {type} to a Folder...** | Types that can be exported to files; other types do not show it. |
-| **Import Pictures, Sounds and Scripts from Files...** | Sprites, Sounds, Scripts. |
+| **Import Pictures, Sounds and Code from Files...** | Sprites, Sounds, Scripts. |
 | **New Sprite from Sheet or Strip...** | Sprites. |
 | **Copy All Names** | Puts one name per line on the clipboard. Not for **Game**. |
 | **Show Only {type}** | Types the filter prefix, such as `spr:`, in the filter box. |

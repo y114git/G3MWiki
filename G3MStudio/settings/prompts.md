@@ -27,7 +27,6 @@ Each prompt is one row. A prompt that can be answered yes or no is a list with *
 | **A resource in several folders** | Checkbox | Asks | |
 | **Replace a font** | List | **Ask** | all three |
 | **Repack texture pages** | List | **Ask** | all three |
-| **Import resources into the open file** | List | **Ask** | all three |
 | **Revert to the saved file** | List | **Ask** | all three |
 | **Turn the GameMaker debugger flag on** | List | **Ask** | all three |
 | **Move run options into G3MStudio's folder** | List | **Ask** | all three |

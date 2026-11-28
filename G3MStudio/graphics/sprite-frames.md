@@ -81,6 +81,14 @@ Without **Replace**, the frames must have the size of the sprite: `The sprite is
 
 **Replace Sprite Frame...** in the Sprite menu replaces the picture of the selected frame. It asks for a picture (`Picture for the frame`). The result is one undoable step and the message `Frame {frame} of {sprite} replaced.`. A file that cannot be read is refused before it reaches the history. For pictures of another size, edit the frame in the [image editor](image-editor.md), which fits the texture pages.
 
+## Replace all frames from files
+
+**Replace Frames from Files...** in the Sprite menu replaces every frame of the sprite in front with the pictures you pick (`Pick the pictures for the frames`). They are ordered by the number at the end of each file name, so `walk2.png` comes before `walk10.png`. All pictures must have the same size. A new size also sets the sprite's size and bounding box and rebuilds the collision mask. The settings of the sprite stay. It is one undoable step: `Replaced the frames of {sprite} with {count} pictures. Undo takes it back.` If the pictures equal the current frames, nothing changes.
+
+## Export frames to a folder
+
+**Export Frames to a Folder...** writes each frame of the sprite in front as `name_0.png`, `name_1.png` into a folder you pick (`Folder for the frames`). If files with these names exist there, you are asked before they are replaced. Edit them and bring them back with **Replace Frames from Files...** or **File > Import Resources from a Folder...** (see [Import resources](../projects/import-resources.md)).
+
 ## Export as GIF
 
 **Export as GIF...** saves every frame as an animated GIF (`Save the sprite as a GIF`). Transparent pixels are kept. The frame delay comes from the playback speed in hundredths of a second, never below 2. The GIF loops forever. The message is `Sprite {sprite} was saved as an animated GIF to {path}.`

@@ -16,7 +16,7 @@ Edits cannot run while a save is reading the model; they wait and apply afterwar
 ### Limits
 
 - The oldest steps are dropped when the pictures and audio kept for undo pass the **Undo memory limit** (**Settings**, default 128 MB, range 16 MB to 1,048,576 MB). A file whose saved state was dropped stays marked as changed.
-- Some actions cannot be undone: imports from folders, scripts, applying a patch to the open file. They clear the undo history and count as unsaved changes. G3MStudio warns first: "You have unsaved changes. This action cannot be undone, so the undo history is cleared..." Save before you run them. Apply Patch and Import show their own warnings (see [Patches](patches.md)).
+- Some actions cannot be undone: scripts and applying a patch to the open file. They clear the undo history and count as unsaved changes. G3MStudio warns first: "You have unsaved changes. This action cannot be undone, so the undo history is cleared..." Save before you run them. Apply Patch shows its own warning (see [Patches](patches.md)). Imports from folders, packages and files are one undoable step (see [Import resources](import-resources.md)).
 
 ## The History panel
 
