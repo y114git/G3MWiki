@@ -12,9 +12,12 @@ While the state is set, **Sync to Data File** is refused with "The data file cha
 
 ## Changes in the project folder
 
+G3MStudio watches the project folder while the project is open, and looks again when the window gets focus and when the data file opens. A change made outside (a pull in another Git app, a pasted resource folder, a file edited in another editor) is taken in by itself a moment later, the data file opens again and your tabs come back. When you have edits that are not synced yet, nothing is changed: a notification names **Resolve Outside Changes...**, which writes your edits first. The Git folder (`.git`) is not watched.
+
 When the data file is as the last sync left it, **Resolve Outside Changes...** asks no question. It looks at the project folder instead:
 
 - A resource whose folder (or single file) no longer matches what was recorded at the last write is taken from the folder, even if you edited the same resource in the app.
+- A resource whose recorded state changed since the last sync on this computer, without G3MStudio writing it, is taken in too. This is what a Git pull does: it brings the files and the project file together.
 - A resource folder that the project file does not list yet, copied into a type folder, is taken in too.
 - Edits not synced yet are written first, then the data file is built from the folder.
 - A resource listed in the project whose folder is gone stays in the data file. The warning reads "These resources have no folder in the project any more and stay in the data file: {names}." It names up to five.

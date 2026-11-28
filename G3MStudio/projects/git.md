@@ -17,7 +17,7 @@ Open the panel with **View > Panels > Git**.
 3. Press **Stage All**, type a **Commit message** and press **Commit**.
 4. Enter the **Remote address (URL or folder)**, press **Add Remote**, then **Push**.
 
-Sync the project first (**Ctrl+S**) so the folder holds your latest edits. A teammate who pulls changes into the project folder then uses **Project > Resolve Outside Changes...** to take them into the data file.
+Sync the project first (**Ctrl+S**) so the folder holds your latest edits. A teammate who pulls gets the changes into the data file without a command: right after **Pull** in the Git panel, and a moment after a pull in another Git app while the project is open (or the next time it opens). If the teammate has edits that are not synced yet, a notification asks them to use **Project > Resolve Outside Changes...**, which writes those edits first and then takes the pulled changes in.
 
 ## Controls
 
@@ -27,7 +27,7 @@ Sync the project first (**Ctrl+S**) so the folder holds your latest edits. A tea
 | **Branch** (list) and **Switch Branch** | Pick a branch, then press **Switch Branch**. Picking alone changes nothing. With uncommitted tracked changes a dialog **Switch branch** asks "There are {count} uncommitted changes. Switch to '{branch}' anyway?" |
 | **New branch name** and **New Branch** | Creates and switches to a branch. |
 | **Fetch** | `git fetch --all --prune`. |
-| **Pull** | `git pull --ff-only`. A pull that needs a merge fails and shows git's message; nothing is merged behind your back. |
+| **Pull** | `git pull --ff-only`, then the pulled changes go into the data file as with **Resolve Outside Changes...**. A pull that needs a merge fails and shows git's message; nothing is merged behind your back. |
 | **Push** | Pushes the current branch. A branch without an upstream is published to the first remote and tracked. |
 | **Remote address (URL or folder)** and **Add Remote** | Shown only while the repository has no remote. Adds a remote named `origin`. |
 | Ahead and behind text | "{ahead} ahead, {behind} behind" compared with the upstream. |
