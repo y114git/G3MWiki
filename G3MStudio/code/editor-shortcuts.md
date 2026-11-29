@@ -2,7 +2,7 @@
 
 This page lists every keyboard shortcut of the code editor with its default key, as defined in the command registry. Each command can be rebound or cleared in the keyboard shortcuts settings, and each one can be run from the command palette and from the **Code** menu.
 
-On macOS the `Ctrl` of every default is `Cmd`. The code commands run on the code tab in front and are disabled while no code tab is in front.
+On macOS the `Ctrl` of every default is `Cmd`. Expand and Shrink Selection use `Ctrl+Shift+Cmd+Right` and `Ctrl+Shift+Cmd+Left` there, because `Shift+Opt` with an arrow selects by word. The code commands run on the code tab in front and are disabled while no code tab is in front.
 
 ## Code commands
 

@@ -6,7 +6,7 @@ Every action in G3MStudio is a command with an ID, a name and an optional defaul
 
 - **ID** is the stable name of the command. Shortcut overrides are stored by ID.
 - **Name** is the English label shown in menus and in the command palette (`Ctrl+Shift+P`). Panel commands appear in the palette as "Show {panel}". Image editor commands appear as "Image > {group} > {name}".
-- **Default shortcut** is blank when the command has none. You can give any command another shortcut, or a mouse button gesture, in the shortcuts editor (see [Shortcuts](../settings/README.md)). On macOS read `Ctrl` as `Cmd`.
+- **Default shortcut** is blank when the command has none. You can give any command another shortcut, or a mouse button gesture, in the shortcuts editor (see [Shortcuts](../settings/README.md)). On macOS read `Ctrl` as `Cmd`; a few commands have other keys there (see [macOS keys](#macos-keys)).
 - **Works when** is the condition that must hold. The command is greyed out in menus and missing from the palette while it does not hold. A shortcut for it does nothing.
 - Keys written `Num +` are on the number pad.
 - A command can have extra keys (aliases) that run it too. The built-in ones are shown after "also".
@@ -107,7 +107,7 @@ Conditions: "data file open" means any data file is loaded. "sound in front or s
 | `edit.exportAllAudio` | Export All Audio... |  | data file open |
 | `edit.removeFrame` | Delete Sprite Frame |  | sprite in front |
 | `edit.undo` | Undo | `Ctrl+Z` | data file open |
-| `edit.redo` | Redo | `Ctrl+Y` | data file open |
+| `edit.redo` | Redo | `Ctrl+Y ; also Ctrl+Shift+Z` | data file open |
 | `edit.rename` | Rename... | `F2` | resource or folder selected |
 | `edit.delete` | Delete Resource... |  | resource or folder selected |
 | `edit.duplicate` | Duplicate Resource... |  | resource or folder selected |
@@ -213,8 +213,8 @@ Conditions: "data file open" means any data file is loaded. "sound in front or s
 
 | ID | Name | Default shortcut | Works when |
 |---|---|---|---|
-| `tabs.next` | Next Tab | `Ctrl+Tab` | data file open |
-| `tabs.previous` | Previous Tab | `Ctrl+Shift+Tab` | data file open |
+| `tabs.next` | Next Tab | `Ctrl+Tab ; also Ctrl+Page Down` | data file open |
+| `tabs.previous` | Previous Tab | `Ctrl+Shift+Tab ; also Ctrl+Page Up` | data file open |
 | `tabs.close` | Close Tab | `Ctrl+W` | data file open |
 | `tabs.closeOthers` | Close Other Tabs |  | data file open |
 | `tabs.closeAll` | Close All Tabs | `Ctrl+Shift+W` | data file open |
@@ -235,9 +235,9 @@ Conditions: "data file open" means any data file is loaded. "sound in front or s
 | `view.fullscreen` | Toggle Full Screen | `F11` | always |
 | `view.nextRegion` | Focus Next Region | `F6` | always |
 | `view.prevRegion` | Focus Previous Region | `Shift+F6` | always |
-| `view.zoomIn` | Zoom In | `Ctrl++` | always |
-| `view.zoomOut` | Zoom Out | `Ctrl+-` | always |
-| `view.zoomReset` | Reset Zoom | `Ctrl+0` | always |
+| `view.zoomIn` | Zoom In | `Ctrl++ ; also Ctrl+Num +` | always |
+| `view.zoomOut` | Zoom Out | `Ctrl+- ; also Ctrl+Num -` | always |
+| `view.zoomReset` | Reset Zoom | `Ctrl+0 ; also Ctrl+Num 0` | always |
 | `view.panel.explorer` | Explorer |  | always |
 | `view.panel.search` | Search |  | always |
 | `view.panel.inspector` | Inspector |  | always |
@@ -422,6 +422,21 @@ Conditions: "data file open" means any data file is loaded. "sound in front or s
 | `img.layerRename` | Rename Layer |  | image editor in front |
 | `img.discard` | Discard Image Edits |  | image editor in front |
 | `img.goToOriginal` | Go to Original Resource |  | image editor in front |
+
+## macOS keys
+
+On macOS every `Ctrl` of the tables is `Cmd`. Some of the keys that gives are taken by the system there (`Cmd+Tab` switches apps, `F11` shows the desktop, `Cmd+Opt+H` hides the other apps) or by text fields (`Opt` with an arrow moves by word). These commands have other defaults on macOS, the same as in Safari, Xcode and VS Code for Mac. `Ctrl` here is the Control key itself.
+
+| ID | Default on macOS |
+| --- | --- |
+| `tabs.next` | `Shift+Cmd+]` ; also `Ctrl+Tab`, `Cmd+Page Down` |
+| `tabs.previous` | `Shift+Cmd+[` ; also `Ctrl+Shift+Tab`, `Cmd+Page Up` |
+| `tabs.back` | `Ctrl+-` |
+| `tabs.forward` | `Ctrl+Shift+-` |
+| `view.fullscreen` | `Ctrl+Cmd+F` |
+| `dock.toggleAll` | `Ctrl+Cmd+H` |
+| `code.expandSelection` | `Ctrl+Shift+Cmd+Right` |
+| `code.shrinkSelection` | `Ctrl+Shift+Cmd+Left` |
 
 ## See also
 

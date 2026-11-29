@@ -32,7 +32,7 @@ While a button waits, other commands do not run.
 | Modifiers alone (`Ctrl`, `Alt`, `Shift`, `Win`) | Ignored. Keep holding them and press a key. |
 | Any other key | Saved with the modifiers held, written `Ctrl+Alt+Shift+Key` in that order. |
 
-On macOS, `Ctrl` in a stored gesture stands for `Cmd`, and the page shows **Cmd**. Punctuation keys show as their character, and keypad keys as **Num 5** and so on.
+On macOS, `Ctrl` in a stored gesture stands for `Cmd`, and the page shows **Cmd**. The Control key itself is stored as `Control` and shown as **Ctrl**, so `Ctrl+Tab` and `Cmd+Tab` are two different gestures there. On Windows and Linux `Control` and `Ctrl` are the same key. Punctuation keys show as their character, and keypad keys as **Num 5** and so on.
 
 ## Mouse buttons as shortcuts
 
@@ -80,8 +80,8 @@ Defaults are set by the command list, not by this page. Some of the ones tied to
 | `view.zoomIn` | **Zoom In** | `Ctrl++` |
 | `view.zoomOut` | **Zoom Out** | `Ctrl+-` |
 | `view.zoomReset` | **Reset Zoom** | `Ctrl+0` |
-| `tabs.back` | **Back** (**Window** menu) | `Alt+Left`, and `Mouse4` when no command claims it |
-| `tabs.forward` | **Forward** (**Window** menu) | `Alt+Right`, and `Mouse5` when no command claims it |
+| `tabs.back` | **Back** (**Window** menu) | `Alt+Left` (`Ctrl+-` on macOS), and `Mouse4` when no command claims it |
+| `tabs.forward` | **Forward** (**Window** menu) | `Alt+Right` (`Ctrl+Shift+-` on macOS), and `Mouse5` when no command claims it |
 | `go.object` | **Go to Object** | `Ctrl+F12`. Works while one instance is selected in a room. |
 | `go.sprite` | **Go to Sprite** | `Alt+Shift+F12`. Works while a selected instance, layer, object tab or object row shows a sprite or tile set. |
 | `edit.findUsages` | **Find Usages** | `Shift+F12` |
