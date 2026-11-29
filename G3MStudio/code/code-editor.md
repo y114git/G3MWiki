@@ -112,6 +112,8 @@ Set in **Settings > Code editor**. Every open editor follows a change at once.
 
 The live check skips entries longer than 200000 characters. Those are checked when you save.
 
+The live check compiles the text the way Apply does, for the game you have open: its GameMaker version, its built-in functions, and the kind of entry (script, object event, room creation code or global script). Errors such as `break` outside a loop, a duplicate argument name or an unknown enum value show while you type, not only when you press Apply. The compile checks only. It does not link and never changes the data file, so nothing is added to the game until you apply. If an entry cannot be compiled this way, the check falls back to a plain syntax check.
+
 ## Context menu
 
 Right-click in the text. The caret first moves to the name under the pointer. Groups are divided by separators.

@@ -112,7 +112,7 @@ With several entries selected, or on a folder, collection or tag row, the Organi
 | **Replace text** | Replaces **Find** with **Text**. |
 | **Regular expression** | Replaces by pattern. |
 
-The summary reads "{count} will be renamed, {problems} cannot be, {same} stay the same." A name that cannot be used is listed with its reason: "The pattern is not valid.", "The new name is empty.", "The new name has spaces or control characters.", "Two entries get this name." or "The name is already used." Press **Rename** to apply. With nothing to change the message is "No name can be changed." The result is one undo step.
+The summary reads "{count} will be renamed, {problems} cannot be, {same} stay the same." A name that cannot be used is listed with its reason: "The pattern is not valid.", "The new name is empty.", "The new name has spaces or control characters.", "Two entries get this name." or "The name is already used." A name that another rename of the batch gives up is free, so swaps and chains work. Press **Rename** to apply. With nothing to change the message is "No name can be changed." The result is one undo step.
 
 ## See also
 

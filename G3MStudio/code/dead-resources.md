@@ -33,7 +33,7 @@ The summary reads "{safe} safe to delete (about {size}), {maybe} maybe used." or
 | has a tag | You tagged it. |
 | is a favourite | You starred it. |
 
-A resource used only by other dead resources is not found. Delete the dead ones and press **Scan again**.
+A resource used only by other dead resources is listed too, so a whole dead chain shows at once: an object used only by a room that nothing uses is listed with that room. A use by the resource itself does not count, so a resource that refers only to itself is listed as well. A resource with one of the reasons above may still be used, so what it uses is not listed: an object that only a nicknamed room creates stays out of the list.
 
 ## Delete
 
@@ -46,7 +46,7 @@ Press **Scan again** after any change.
 
 ## Dead Resources versus Find Unreferenced Assets
 
-**Edit > Find Unreferenced Assets** lists unused assets in the Usages panel without the safety sorting, and lets you exclude rows and delete the rest. The Dead Resources window is the safer tool. See [Find Usages](find-usages.md).
+**Edit > Find Unreferenced Assets** lists the same unused assets (whole chains included) in the Usages panel without the safety sorting, and lets you exclude rows and delete the rest. The Dead Resources window is the safer tool. See [Find Usages](find-usages.md).
 
 ## See also
 

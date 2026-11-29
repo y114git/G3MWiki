@@ -10,7 +10,7 @@ All are in the **Edit** menu and the command palette.
 |---|---|---|
 | **Find Usages** | `Shift+F12` | Every place that refers to the name or resource. |
 | **Find What It Uses** | none | The assets the selected resource's own properties and code refer to. |
-| **Find Unreferenced Assets** | none | The assets nothing in the file refers to. |
+| **Find Unreferenced Assets** | none | The assets nothing live refers to. An asset used only by other unused assets is listed too, and a use by the asset itself does not count. |
 | **Find Child Objects** | none | The objects whose parent is the selected object. |
 
 In a code tab, **Find Usages** is also in the context menu, and the **Function Reference** panel has a **Find Usages** button. The key works in a code tab for the name under the caret. The Inspector button always searches the resource itself, never the word under the caret.

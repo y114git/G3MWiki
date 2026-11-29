@@ -38,6 +38,8 @@ The warnings are the first three of the table above: invalid name, same name, an
 
 Uses after a dot (`other.name`, struct keys, enum members) are not renamed, because their owner is unknown. `global.name` and `self.name` are renamed (`self.name` only when the entry has no local of that name). The preview lists up to six of them as "{count} uses after a dot (other.name, structs, enums) are not renamed because their owner is unknown. Check them by hand:" with `entry:line` rows.
 
+When some entries that use the name cannot be decompiled, and the name is a variable or a function defined in game code, the preview adds the line "{count} code entries cannot be decompiled. The name is renamed in the name tables instead, so every use changes, including names after a dot (other.name, struct keys). String literals are not renamed." The rename then runs in the name tables of the data file. It reaches every entry, readable or not, and also the names after a dot (which the decompile-based rename leaves for you to check), but it does not touch string literals. It is refused (and the decompile-based rename is used) when the new name is already a variable, function, resource or code entry, or the name is built in. The entries that cannot be decompiled then keep the old name, and the preview says so: "{count} code entries that use the name cannot be decompiled and keep the old name, because the new name is already in use."
+
 The rename is one undo step for all entries. If one entry does not compile after the change, the others are reverted and the reason is shown in the window.
 
 ## Rename Symbol versus Find in Code
@@ -54,7 +56,7 @@ A text replace in the Search panel does not know what a name is. Rename Symbol o
 | **Find** | The text or pattern to find. Enabled for **Replace text** and **Regular expression** only. |
 | **Text** | The text to add or to put in place of each match. `$1` works in **Regular expression** mode. |
 | **Names before and after** | The preview, `old  >  new` for each resource. |
-| **Rename** | Applies every rename that can run, as one undo step. |
+| **Rename** | Applies every rename that can run, as one undo step. A swap or a chain runs as one batch, and undo restores every name. |
 
 The summary reads "{count} will be renamed, {problems} cannot be, {same} stay the same." When no name can change, it reads "No name can be changed." After the rename: "Renamed {count} entries." A name that cannot be used shows its reason in brackets:
 
@@ -64,7 +66,7 @@ The summary reads "{count} will be renamed, {problems} cannot be, {same} stay th
 | The new name is empty. | |
 | The new name has spaces or control characters. | |
 | Two entries get this name. | |
-| The name is already used. | Also when another rename of the batch gives that name up: such chains and swaps are refused. |
+| The name is already used. | By a resource that this batch does not rename. A name that another rename of the batch gives up is free, so swaps (a to b, b to a) and chains work. |
 
 ## See also
 
