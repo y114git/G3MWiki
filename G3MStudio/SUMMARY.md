@@ -57,6 +57,8 @@
 * [Included Files](code/included-files.md)
 * [Hex View and Raw Chunks](code/hex-view.md)
 * [Debug Data](code/debug-data.md)
+* [Check and Repair the Data File](code/data-check-and-repair.md)
+* [Variable Counts](code/variable-counts.md)
 
 ## Graphics
 
@@ -140,6 +142,7 @@
 * [Mods and the mod base](projects/mods.md)
 * [Export packages](projects/packages.md)
 * [Import resources](projects/import-resources.md)
+* [Export as GameMaker asset](projects/export-gamemaker.md)
 * [Patches](projects/patches.md)
 * [Run the game](projects/run-game.md)
 * [Run on Linux and macOS](projects/run-linux-macos.md)
@@ -159,6 +162,7 @@
 * [Explorer settings](settings/explorer-settings.md)
 * [Files and startup settings](settings/files.md)
 * [Image editor settings](settings/image.md)
+* [Mods settings](settings/mods.md)
 * [Mod base](settings/mod-base.md)
 * [Plugins](settings/plugins.md)
 * [Privacy and crash reports](settings/privacy.md)

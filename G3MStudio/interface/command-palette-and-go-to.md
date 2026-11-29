@@ -91,7 +91,7 @@ Prefixes are not case sensitive. Text after the prefix is trimmed.
 
 - **Resources** and **code entries** show their nickname when they have one. The real name matches too.
 - **Commands**: only commands that work right now. A panel command is named "Show {panel}" and an image editor command carries its menu path, for example "Image > Selection > Copy". A command with extra search text also matches that text: **Apply Patch...** matches "Apply Patch to the Current Data File, Save Patched Data File as New", **Apply Mod...** the same with "Mod", and **Run Script...** matches "Run Script from the Scripts Folder, Run Script File".
-- **Settings** pages: Appearance, Colors, Code editor, Image editor, Sound, Data file comparison, Rooms, Auto-tile, Decompiler, Files, Projects, Run, Advanced, Privacy, Prompts, Mod base, Keyboard shortcuts. Choosing one opens that page.
+- **Settings** pages: Appearance, Colors, Code editor, Image editor, Sound, Data file comparison, Rooms, Auto-tile, Decompiler, Files, Projects, Run, Advanced, Privacy, Prompts, Mods, Mod base, Keyboard shortcuts. Choosing one opens that page.
 - **Tabs**: the open editor tabs.
 - **Reference**: the built-in functions and variables with a one-line description. Choosing one opens the **Function Reference** panel on it.
 

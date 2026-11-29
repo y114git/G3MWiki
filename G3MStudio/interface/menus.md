@@ -100,11 +100,11 @@ Run Game, Restart Game, Run with Runtime..., Stop Game. See [Run the game](../pr
 
 ## Mods
 
-Create Patch..., Apply Patch..., Apply Mod..., Merge Patches..., Validate Patch..., then Compare Data Files..., Apply Mod Pack..., Remember This File as the Mod Base, Clear the Mod Base Cache.
+Create Patch..., Apply Patch..., Apply Mod..., Merge Patches..., Validate Patch..., then Apply XDelta Patch..., Create XDelta Patch..., Apply BPS Patch..., then Compare Data Files..., Apply Mod Pack..., Remember This File as the Mod Base, Clear the Mod Base Cache.
 
 ## Tools
 
-Strings..., Room Order..., Texture Groups..., Audio Groups..., then Hex View of Data File..., Write Chunk Offset Map, Export Raw Chunk..., Replace Chunk from File..., Write Debug Data..., Disassembly of Code Entry..., then Repack Texture Pages..., Export Texture Page..., Replace Texture Page..., Resize Texture Page..., then Run Script..., Run Recent Script, Run C# Command..., Plugins....
+Strings..., Room Order..., Texture Groups..., Audio Groups..., then Hex View of Data File..., Write Chunk Offset Map, Export Raw Chunk..., Replace Chunk from File..., Write Debug Data..., Disassembly of Code Entry..., then Check Data File, Repair Data File..., then Repack Texture Pages..., Export Texture Page..., Replace Texture Page..., Resize Texture Page..., then Run Script..., Run Recent Script, Run C# Command..., Plugins....
 
 **Run Recent Script** lists the last 10 scripts you ran, newest first, with **Clear Items** at the end. A script joins the list when you confirm the run, also when it was dropped on the window; **Run C# Command** does not add to it. The submenu is off without an open data file or a recent script. A script whose file is gone is removed when you pick it. **Run C# Command** starts with the last command in the box.
 

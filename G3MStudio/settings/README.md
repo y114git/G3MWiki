@@ -12,6 +12,7 @@ Every page of the Settings window, the settings file and the defaults.
 - [Explorer settings](explorer-settings.md)
 - [Files and startup settings](files.md)
 - [Image editor settings](image.md)
+- [Mods](mods.md)
 - [Mod base](mod-base.md)
 - [Plugins](plugins.md)
 - [Privacy and crash reports](privacy.md)

@@ -40,6 +40,7 @@ The categories, in order:
 | **Advanced** | [Advanced settings](advanced.md) |
 | **Privacy** | [Privacy and crash reports](privacy.md) |
 | **Prompts** | [Prompts](prompts.md) |
+| **Mods** | [Mods settings](mods.md) |
 | **Mod base** | [Mod base](mod-base.md) |
 | **Keyboard shortcuts** | [Keyboard shortcuts](shortcuts-editor.md) |
 

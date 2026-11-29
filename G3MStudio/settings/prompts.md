@@ -26,7 +26,6 @@ Each prompt is one row. A prompt that can be answered yes or no is a list with *
 | **Delete several resources** | Checkbox | Asks | |
 | **A resource in several folders** | Checkbox | Asks | |
 | **Replace a font** | List | **Ask** | all three |
-| **Repack texture pages** | List | **Ask** | all three |
 | **Revert to the saved file** | List | **Ask** | all three |
 | **Turn the GameMaker debugger flag on** | List | **Ask** | all three |
 | **Move run options into G3MStudio's folder** | List | **Ask** | all three |
@@ -35,7 +34,7 @@ Each prompt is one row. A prompt that can be answered yes or no is a list with *
 
 Remembered answers are saved as `prompts` in [settings.json](settings-file.md), prompt id to `Yes` or `No`. A stored **No** for a prompt that cannot say no reads as asking. Unknown ids are dropped on load.
 
-The ids are `closeUnsaved`, `tempRunWarning`, `riskyAction`, `unsavedChanges`, `saveFirst`, `saveProject`, `copyToSave`, `copyKeepOrganize`, `deleteResource`, `deleteMany`, `multiFolder`, `replaceFont`, `repackTextures`, `importResources`, `revertToSaved`, `debuggerFlag`, `migrateRunOptions`, `timelineCopyCode`, `timelineCopyShare`.
+The ids are `closeUnsaved`, `tempRunWarning`, `riskyAction`, `unsavedChanges`, `saveFirst`, `saveProject`, `copyToSave`, `copyKeepOrganize`, `deleteResource`, `deleteMany`, `multiFolder`, `replaceFont`, `importResources`, `revertToSaved`, `debuggerFlag`, `migrateRunOptions`, `timelineCopyCode`, `timelineCopyShare`.
 
 ## Questions that cannot be turned off
 

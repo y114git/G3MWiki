@@ -22,6 +22,7 @@ In order. A group of items ends with a line.
 | **Add Tag...** | All |
 | **Resize Image/Canvas...** | Sprites only |
 | **Export Selected Resources to a Folder...** | All |
+| **Export as GameMaker Asset (.yy)...** | Sprites, sounds, scripts, objects and rooms |
 | | |
 | **Move to Folder...**, **Add to Another Folder...**, **Cut**, **Add to Collection...**, **Rename with Pattern...**, **Select All of This Type** | All |
 | **Remove from Folder, Collection or Tag** | When the entry is listed under a folder, collection or tag |

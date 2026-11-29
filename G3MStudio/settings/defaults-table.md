@@ -124,6 +124,11 @@ The other `image` keys are the remembered values of the Resize and Import Sheet 
 | `project.autoSaveSeconds` | 2 | 1 to 3600 |
 | `project.autoSync` | `OnSave` | `Off`, `AfterDelay`, `OnFocusLoss`, `OnSave` |
 | `project.autoSyncSeconds` | 30 | 1 to 3600 |
+| `mods.useCache` | true | true, false |
+| `mods.verifyResult` | true | true, false |
+| `mods.mergeReport` | false | true, false |
+| `mods.fullDiffReport` | false | true, false |
+| `mods.xdeltaPath` | empty | a file path |
 | `modBaseEnabled` | true | true, false |
 | `modBaseMaxMb` | 2048 | 64 to 1048576 |
 

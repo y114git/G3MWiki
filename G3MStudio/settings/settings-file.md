@@ -49,6 +49,7 @@ If the folder cannot be created (read-only profile, full drive), the session run
 | `favouriteFunctions` | Functions starred in the Function Reference and the completion list. |
 | `renameStrings` | The rename dialog's **Also rename matching strings** box (default true). |
 | `fileRunProfiles`, `runProfiles`, `trustedRunFiles` | Run profiles, the profile each data file used last and the hashes of approved run files. |
+| `repack` | The last choices of **Repack Texture Pages...**: `maxPageSize` (0 is automatic), `border` (0 to 16) and `powerOfTwo` (see [Textures](../graphics/textures.md)). |
 | `onboardingDone` | The welcome window was answered or skipped. |
 | `installId` | Random install ID (see [Privacy](privacy.md)). |
 | `reduceMotion` | Old switch kept to migrate saved settings. Use `animations`. |

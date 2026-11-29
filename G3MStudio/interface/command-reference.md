@@ -26,6 +26,7 @@ Conditions: "data file open" means any data file is loaded. "sound in front or s
 | `file.saveCopy` | Save a Copy... |  | data file open |
 | `file.revert` | Revert to Saved... |  | data file open |
 | `file.exportSelection` | Export Selected Resources to a Folder... |  | data file open |
+| `file.exportYy` | Export as GameMaker Asset (.yy)... |  | data file open |
 | `file.exportAll` | Export All Resources to a Folder... |  | data file open |
 | `file.transfer` | Transfer Resources... |  | data file open |
 | `file.import` | Import Resources from a Folder... |  | data file open |
@@ -145,6 +146,9 @@ Conditions: "data file open" means any data file is loaded. "sound in front or s
 | `mods.exportMod` | Export as Mod ZIP... |  | data file open |
 | `mods.validatePatch` | Validate Patch... |  | always |
 | `mods.applyMod` | Apply Mod... |  | always |
+| `mods.applyXDelta` | Apply XDelta Patch... |  | always |
+| `mods.createXDelta` | Create XDelta Patch... |  | always |
+| `mods.applyBps` | Apply BPS Patch... |  | always |
 
 ## Settings commands (`settings.*`)
 
@@ -161,6 +165,8 @@ Conditions: "data file open" means any data file is loaded. "sound in front or s
 | `tools.replacePage` | Replace Texture Page... |  | data file open |
 | `tools.resizePage` | Resize Texture Page... |  | data file open |
 | `tools.repackTextures` | Repack Texture Pages... |  | data file open |
+| `tools.checkData` | Check Data File |  | data file open |
+| `tools.repairData` | Repair Data File... |  | data file open |
 | `tools.plugins` | Plugins... |  | always |
 | `tools.strings` | Strings... |  | data file open |
 | `tools.roomOrder` | Room Order... |  | data file open |
