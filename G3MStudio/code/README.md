@@ -8,6 +8,8 @@ The code editor, GML intelligence, search, rename, lint rules and the tools arou
 - [Code Entries](code-entries.md)
 - [Dead Resources](dead-resources.md)
 - [Debug Data](debug-data.md)
+- [Check and Repair the Data File](data-check-and-repair.md)
+- [Variable Counts](variable-counts.md)
 - [Editor Shortcuts](editor-shortcuts.md)
 - [Find and Replace in Code](find-and-replace.md)
 - [Find Usages](find-usages.md)

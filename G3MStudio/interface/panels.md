@@ -65,7 +65,9 @@ The replacement is one undo step. The status reads "Replaced {lines} lines in {e
 
 ## Problems
 
-Lists compile errors of code entries and run errors. Each row reads `source(line,column) code: message` with a thin bar in the colour of the severity (Error, Info, or Warning). Double-click a row or press `Enter` to open the entry at that position. The empty state reads "No problems." Code editor squiggles use the same colours. See [Code editor](../code/README.md) for how problems are found.
+Lists compile errors of code entries and run errors. Each row reads `source(line,column) code: message` with a thin bar in the colour of the severity (Error, Info, or Warning). Double-click a row or press `Enter` to open the entry at that position.
+
+**Tools > Check Data File** adds its findings to this panel: broken links between code, scripts, functions, objects, rooms, sounds, textures and particles. Such a row reads `resource code: message` with no line and column; double-click opens the resource. The check changes nothing and runs in the background. A new check replaces the rows of the last one. **Tools > Repair Data File...** fixes what it can and leaves the rest here. The empty state reads "No problems." Code editor squiggles use the same colours. See [Code editor](../code/README.md) for how problems are found.
 
 ## Output
 
