@@ -29,16 +29,29 @@ The program is not signed. SmartScreen may block the first start. Click **More i
 
 ## macOS
 
-The app is not signed, not ad-hoc signed and not notarized, so Gatekeeper blocks it after a download.
+The app is ad-hoc signed but not notarized, so Gatekeeper blocks the first start after a download.
 
-1. Right-click `G3MStudio.app` and choose **Open**, then **Open** again.
-2. If macOS still refuses, remove the quarantine flag in a terminal:
+1. Open `G3MStudio.app`. macOS says it cannot check the app; click **Done**.
+2. Open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**, then **Open Anyway** again.
+3. If macOS still refuses, remove the quarantine flag in Terminal. Paste the line for the folder the app is in and press Enter.
 
-```sh
-xattr -dr com.apple.quarantine G3MStudio.app
-```
+   The app is in Downloads:
 
-The app bundle holds `Contents/MacOS/G3MStudio` (with the executable bit set in the zip), `Contents/Info.plist` and the icon. On every start G3MStudio adds the data file types and the `g3mstudio://` link scheme to its own `Info.plist` once (rank Alternate), so it appears in the Finder **Open With** list without taking the default from another program. Making it the default program is done in Finder. The welcome window has no file type switch on macOS.
+   ```sh
+   xattr -dr com.apple.quarantine ~/Downloads/G3MStudio.app
+   ```
+
+   The app is in Applications:
+
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/G3MStudio.app
+   ```
+
+   The app is somewhere else: type `xattr -dr com.apple.quarantine ` with the space at the end, drag `G3MStudio.app` onto the Terminal window so its full path is filled in, and press Enter.
+
+   The command prints nothing when it works. `No such file` means the path does not point at the app.
+
+The app bundle holds `Contents/MacOS/G3MStudio` (with the executable bit set in the zip), `Contents/Info.plist` and the icon. Its `Info.plist` declares the data file types and the `g3mstudio://` link scheme (rank Alternate), so it appears in the Finder **Open With** list without taking the default from another program. The app never edits its own bundle, because that would break the signature. Making it the default program is done in Finder. The welcome window has no file type switch on macOS.
 
 ## Linux
 
@@ -60,7 +73,7 @@ The release build starts the program from each zip with `--smoke`, which opens t
 | Symptom | Fix |
 | --- | --- |
 | SmartScreen blocks the start | **More info**, then **Run anyway** |
-| macOS says the app cannot be opened | Right-click, **Open**; or run the `xattr` command above |
+| macOS says the app cannot be opened or is damaged | **System Settings > Privacy & Security > Open Anyway**; or run the `xattr` command above with the full path |
 | Linux: `Permission denied` | `chmod +x G3MStudio` |
 | Linux: the window does not appear | Install `libfontconfig` and start from an X11 or Wayland session |
 

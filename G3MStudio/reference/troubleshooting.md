@@ -7,7 +7,7 @@ This page indexes the failures users hit most, with the message text and the fix
 | Message or symptom | Fix |
 | --- | --- |
 | SmartScreen blocks the program | **More info**, then **Run anyway**. |
-| macOS refuses to open the app | Right-click **Open**, or `xattr -dr com.apple.quarantine G3MStudio.app`. |
+| macOS refuses to open the app or calls it damaged | **System Settings > Privacy & Security > Open Anyway**, or `xattr -dr com.apple.quarantine` with the full path of the app (see Install). |
 | Linux: window does not appear | Install `libfontconfig`; use an X11 or Wayland session; `chmod +x G3MStudio`. |
 
 See [Install](../getting-started/install.md).

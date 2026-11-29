@@ -16,7 +16,7 @@ The program is built on .NET 10 and Avalonia 12. Each build is tested on its own
 
 | Topic | Windows | Linux | macOS |
 | --- | --- | --- | --- |
-| First start | SmartScreen: **More info**, **Run anyway** | `chmod +x G3MStudio`; needs `libfontconfig` and X11 or Wayland | Right-click **Open**; `xattr -dr com.apple.quarantine G3MStudio.app` |
+| First start | SmartScreen: **More info**, **Run anyway** | `chmod +x G3MStudio`; needs `libfontconfig` and X11 or Wayland | **Privacy & Security > Open Anyway**; or `xattr -dr com.apple.quarantine` with the full app path |
 | Data folder | `%APPDATA%\G3MStudio` | `~/.config/G3MStudio` | `~/Library/Application Support/G3MStudio` |
 | Default program for data files | Offered in the welcome window and Settings | Offered in the welcome window and Settings (`.desktop` and MIME type) | Not offered; set it in Finder. G3MStudio is listed under **Open With**. |
 | "Open with" entries | Registry, current user | `g3mstudio.desktop` | `Info.plist` document types |
@@ -26,7 +26,7 @@ The program is built on .NET 10 and Avalonia 12. Each build is tested on its own
 
 Running a game on Linux and macOS is tested only with simulated setups, not on real machines.
 
-The program is not signed or notarized on any system.
+The program is not notarized on any system. The Windows and Linux builds are not signed; the macOS app is ad-hoc signed, so Gatekeeper still asks once (see [Install](../getting-started/install.md)).
 
 ## See also
 
