@@ -17,7 +17,7 @@ Shortcut: drop the audio file on the open sound tab.
 ## Notes
 
 - The file is converted to what the sound stores (WAV or OGG). An MP3 never stays MP3.
-- A sound kept in an audio group file cannot be replaced here (see [Storage and audio groups](storage-and-groups.md)).
+- A sound kept in an audio group file can be replaced; the audiogroupN.dat file is written when you save the data file (see [Storage and audio groups](storage-and-groups.md)). A streamed file cannot be replaced.
 - To undo, use Undo before you save.
 
 ## See also

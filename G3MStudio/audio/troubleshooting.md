@@ -27,7 +27,7 @@ Messages and fixes for sounds, the audio editor, the generator and the recorder.
 | `The audio file is empty.` | Zero-byte file. |
 | `The gain must be between 0 and 1600 percent.` | Volume out of range. |
 | `The cut would leave no audio.` | Start and end are too close. |
-| `'{sound}' keeps its audio outside the data file, so there is nothing here to replace.` | See [Storage and audio groups](storage-and-groups.md). |
+| `'{sound}' keeps its audio outside the data file and the audio group file is not there, so there is nothing here to replace.` | Put the audiogroupN.dat file beside the data file, or the sound is a streamed file, which cannot be replaced. See [Storage and audio groups](storage-and-groups.md). |
 | `Put in a very large audio file anyway?` | Over 64 MB. |
 | `Put in audio of another kind anyway?` | The file is not WAV or OGG, or differs from what the sound holds. |
 

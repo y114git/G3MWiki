@@ -7,11 +7,17 @@ A sound can keep its audio inside the data file or outside it. This page explain
 | Case | How it shows | Play | Edit and replace |
 |---|---|---|---|
 | Embedded in the data file | Info line shows size and length | Yes | Yes |
-| In an audio group file (`audiogroupN.dat` beside the data file) | `This sound keeps its audio outside the data file. It plays from {file} (read only).` | Yes, read only | No: replace shows `'{sound}' keeps its audio outside the data file, so there is nothing here to replace.` |
+| In an audio group file (`audiogroupN.dat` beside the data file) | `This sound keeps its audio outside the data file. It plays from {file} (read only).` | Yes | Yes: **Replace Audio** works, and the group file is written when you save (see below) |
 | Streamed file beside the data file (named in the sound's File) | Same line | Yes, read only; a name without an extension also tries `.ogg` | No |
 | File missing | `This sound keeps its audio outside the data file ({file}).` | No | No |
 
 Paths are looked up only inside the folder of the data file. The audio group file name comes from the audio group's path, or `audiogroupN.dat` by default (N is the Group ID). Group file entries are read when needed.
+
+### Replacing audio in a group file
+
+**Sound** > **Replace Audio...** works on a sound whose audio is in an audiogroupN.dat file beside the data file, with the same rules as for embedded audio (same kind, 64 MB limit, one undo step). The new audio plays at once, but the group file is not touched until you save the data file. Undo before the save leaves the file as it was.
+
+Save writes the new group file next to the old one, reads it back, then replaces the old file. The old file is kept as a backup in the same backup slots as the data file. If the data file cannot be written, the group file is put back, so both stay as they were and your edit stays in memory. If the group file was changed by another program after you replaced the audio, the save stops with a message; undo the replace and do it again. Save As and Save a Copy into another folder write every audio group file the data needs next to the new data file, with your replaced audio in place; the files beside the open file stay as they are. Into the same folder they are refused while replaced audio waits, because the copy would share the group files of the open file: save first, or pick another folder. Run writes your replaced audio as throwaway group files named g3mstudio_run_audiogroupN.dat beside the run copy and deletes them with it, so the game plays what you hear in Studio. This needs a data file that names its group files (GameMaker 2024 and later). An older game always loads audiogroupN.dat, so its run plays the saved audio, and a notification says so: save first to hear the new audio in the game. Streamed files and a missing group file cannot be replaced. Edit Audio and Export Audio still work only on audio inside the data file.
 
 Opening an `audiogroupN.dat` file in the open-file dialog works on its own and lists its audio entries.
 
