@@ -5,6 +5,7 @@ While you type, G3MStudio checks the code of the tab in front and marks problems
 ## When checks run
 
 - **Live check.** About 400 ms after the last key press, the text is parsed on a background thread. A key press cancels the run in flight, so typing never waits and a squiggle never lands on the wrong place. Turn it off in **Settings > Code editor** with **Show syntax problems while typing**.
+- **Turn single checks off.** **Settings > Code editor > Code checks** has one box per rule below. Clear **Deprecated functions**, for example, and G3M107 no longer shows in any tab.
 - **Code check.** When the parse finds no error, the lint rules below run on the same text. On text the parser rejects they wait, because they read brackets and statements.
 - **Compile on save.** **Save changes** compiles the text. Compile errors replace the live findings until the next edit. The warnings and hints come back after the usual pause.
 - Entries longer than 200000 characters, and the assembly view, are not checked while typing.
@@ -34,7 +35,7 @@ Warnings are for code that is almost certainly wrong. Info is for code that runs
 | G3M104 | Warning | `'{name}' is set nowhere in this game or this code, so reading it fails.` | Reading an unknown variable. Adds the "Did you mean" part. |
 | G3M105 | Info | `The local variable '{name}' is never read.` | A `var` that is only declared and written. A local named `_` is skipped. |
 | G3M106 | Warning | `This code never runs: the code before it always leaves the block.` | Code after `return`, `exit`, `break`, `continue` or `throw` in the same block. |
-| G3M107 | Info | `'{name}' is deprecated.` | A call of a deprecated built-in function. |
+| G3M107 | Info | `'{name}' is deprecated.` | A call of a built-in function that GameMaker Studio 2 replaced. Only checked for GameMaker Studio 2 and later data: in a GameMaker Studio 1 game such as Undertale those functions are the current ones. |
 | G3M108 | Info | `= in a condition compares; write == to say so.` | In the condition of `if`, `while` or `until`. Quick fix: **Change = to ==**. |
 | G3M109 | Warning | `{escape} is no escape sequence; write \\ for a backslash.` | A backslash before a character that is no escape (`"C:\new"` holds a line break). Only checked for GameMaker Studio 2 and later data. |
 | G3M110 | Warning | `This ; ends the statement: its body is empty and the next line always runs.` | `if (...);`, and the same after `while`, `for`, `with` and `repeat`. Quick fix: **Remove the ;**. |

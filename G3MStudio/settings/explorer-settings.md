@@ -11,6 +11,7 @@ A data file that already has its own Explorer state (view, sort, filter) keeps i
 | **Show the Explorer as folders instead of resource types** | Checkbox | Off | On, off | The Explorer shows your own folders as its main tree instead of grouping by resource type. A file can choose its own view. Saved as `explorerFolderView`. |
 | **Show counts in the Explorer** | Checkbox | On | On, off | Shows how many items each group holds. Saved as `explorerShowCounts`. |
 | **Open folders and collections when they appear** | Checkbox | On | On, off | Folders and collections start expanded. Saved as `explorerFoldersOpen`. |
+| **Start with every type folded** | Checkbox | Off | On, off | Every type heading, the data group and the quick access group start folded when a file opens. A heading you open or fold by hand keeps that state until G3MStudio closes. Off, only types with more than 5000 entries start folded. Saved as `explorerTypesFolded`. |
 | **Hide code that cannot be decompiled (and scripts using it)** | Checkbox | Off | On, off | Leaves out code that has no text of its own: child entries and code the decompiler fails on. The check runs in the background and the list is rebuilt as failures turn up. Saved as `explorerHideUndecompilable`. |
 | **Hide broken resources and entries with errors** | Checkbox | Off | On, off | Leaves out resources that point at nothing, for example a sprite frame without its picture. Saved as `explorerHideBroken`. |
 | **Open Strings, Variables and the other data lists when I search** | Checkbox | Off | On, off | While you type in the Explorer filter, the **Data** group and **Code** always open to show their matches. With this on, the other data lists (Strings, Variables, Functions and the rest) open too. Off, they keep the fold you gave them. Saved as `explorerOpenDataOnSearch`. |
@@ -44,7 +45,7 @@ The bar under the Explorer list (count, thumbnails, zoom) can be folded to a str
 
 ## Restore defaults
 
-**Restore defaults** in **Appearance** resets every Explorer option on this page except the icon size: the folder view, the counts, **Open folders and collections when they appear**, the four hide and search checkboxes, the three entry visibility rows, the default sort order and **Sprite previews start at**.
+**Restore defaults** in **Appearance** resets every Explorer option on this page except the icon size: the folder view, the counts, **Open folders and collections when they appear**, **Start with every type folded**, the four hide and search checkboxes, the three entry visibility rows, the default sort order and **Sprite previews start at**.
 
 ## See also
 

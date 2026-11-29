@@ -68,10 +68,12 @@ With a glyph picked, **Kerning pairs of this glyph** lists `U+code  char  shift`
 **Replace from font file...** (also **Replace Font File...** in the Font menu, command `edit.replaceFont`) draws every glyph the font already has again from a TrueType or OpenType file at the font's size. Set the size first in the property list (Em size).
 
 1. Press the button and pick the file (`Pick a TrueType or OpenType font`). The **Font** menu, shown on a font tab, has the same command (next to **Edit Image...**).
-2. Confirm: `Draw {name} again from {file} at size {size}? The glyphs are redrawn into the font's own texture. Undo restores the old one.` The question can be silenced with **Don't ask again** (prompt `Replace a font` in the prompts settings).
+2. Confirm: `Draw {name} again from {file} at size {size}? Glyphs that do not fit the font's texture get a bigger one. Undo restores the old one.` The question can be silenced with **Don't ask again** (prompt `Replace a font` in the prompts settings).
 3. The result is `{name} was redrawn.`
 
-Limits: the file must be a TrueType, OpenType or font collection file of at most 16 MiB (`This file is not a TrueType or OpenType font, or it is larger than 16 MiB.`). Each glyph is one sharp bitmap with no kerning and no signed distance field spread. The glyphs must fit the existing texture region: use a smaller size if not. A failure shows `The font could not be replaced: {reason}`. Memory pressure shows a memory notice.
+You can also drop a `.ttf`, `.otf`, `.ttc` or `.otc` file on a font tab.
+
+Limits: the file must be a TrueType, OpenType or font collection file of at most 32 MiB (`This file is not a TrueType or OpenType font, or it is larger than 32 MiB.`). Each glyph is one sharp bitmap with no kerning. A font with an SDF spread gets glyphs padded by the spread. Glyphs that do not fit the existing texture region get a bigger sheet, up to 8192 pixels on a side. When the sheet is the only picture on its texture page (as for a font made from a font file), that page grows. Otherwise the sheet goes onto a texture page of its own and the old region stays in the file, unused. Undo puts the old sheet back. A failure shows `The font could not be replaced: {reason}`, or `The font could not be made: {reason}` for a new font. Memory pressure shows a memory notice.
 
 ## Text preview
 
@@ -79,16 +81,17 @@ The preview draws sample text from the font's own sheet, so it shows what the ga
 
 ## Add a font
 
-**File** > **New** > **New Font...** makes a font with the family `Arial`, size 12, the range 32 to 127 and no glyphs. It also has no sheet picture yet, so **Replace from font file...** on it answers `The font could not be replaced: The font has no texture.` The reliable way to a new working font is to copy an existing one, because a copy owns its own sheet.
+The quickest way: drop a `.ttf`, `.otf`, `.ttc` or `.otc` file on the G3MStudio window (not on a font tab). It makes a font named after the file (`Pixel Font.ttf` becomes `Pixel_Font`) with every character the file has a glyph for drawn at size 12, and opens it. That covers Latin, Cyrillic, Greek, Japanese, Chinese, Korean or any other script the font file holds (characters up to U+FFFD, the most a GameMaker glyph can store). A Chinese font with about 30,000 characters takes a few seconds and gets a 4096 by 2048 page. The result is `{name} was made from {file}.` Undo takes the whole font out. The same command is **New Font from Font File...** (`file.importFontNew`) in **File** > **Transfer Resources...**, in the menu of the **Fonts** heading in the Explorer and in the Command palette. **File** > **Import Pictures, Sounds and Code from Files...** takes font files too. A file named like an existing font redraws that font instead (with the question above).
 
-1. Select an existing font in the Explorer and choose **Edit** > **Duplicate Resource...**. Type `fnt_title` as the name of the copy and confirm.
-2. Open `fnt_title`. In the property list set the size (**Em Size**).
-3. If the font must show more characters, press a preset such as **Cyrillic** or **Greek**. A preset adds empty glyphs, and the redraw in the next step gives them pictures.
-4. Press **Replace from font file...**, pick a `.ttf` or `.otf` file and confirm. The result is `fnt_title was redrawn.`
-5. Check the **Preview text:** box. `No glyph for: {characters}` lists what is missing.
-6. Use it in code: `draw_set_font(fnt_title); draw_text(16, 16, "Hello");`
+**File** > **New** > **New Font...** makes a font with the family `Arial`, size 12, the characters 32 to 126 as empty glyphs and a blank sheet of its own. **Replace from font file...** then draws them.
 
-The glyphs must fit the sheet of the font you copied. If the redraw says they do not, use a smaller size or copy a font with a larger sheet.
+To change the size or the characters:
+
+1. Open the font. In the property list set the size (**Em Size**).
+2. If the font must show more characters, press a preset such as **Cyrillic** or **Greek**. A preset adds empty glyphs, and the redraw in the next step gives them pictures.
+3. Press **Replace from font file...**, pick the font file and confirm. The result is `fnt_title was redrawn.`
+4. Check the **Preview text:** box. `No glyph for: {characters}` lists what is missing.
+5. Use it in code: `draw_set_font(fnt_title); draw_text(16, 16, "Hello");`
 
 ![A font tab with the glyph sheet, the settings line and the glyph list](../images/font-editor-glyphs.png)
 

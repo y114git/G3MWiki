@@ -54,6 +54,7 @@ Right-click a heading such as **Sprites**:
 | **Export All {type} to a Folder...** | Types that can be exported to files; other types do not show it. |
 | **Import Pictures, Sounds and Code from Files...** | Sprites, Sounds, Scripts. |
 | **New Sprite from Sheet or Strip...** | Sprites. |
+| **New Font from Font File...** | Fonts. |
 | **Copy All Names** | Puts one name per line on the clipboard. Not for **Game**. |
 | **Show Only {type}** | Types the filter prefix, such as `spr:`, in the filter box. |
 | **Expand All Types** | Opens every type heading and **Data**. |

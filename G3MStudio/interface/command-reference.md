@@ -33,6 +33,7 @@ Conditions: "data file open" means any data file is loaded. "sound in front or s
 | `file.importPackage` | Import Resources from a Package... |  | data file open |
 | `file.importFiles` | Import Pictures, Sounds and Code from Files... |  | data file open |
 | `file.importSheetNew` | New Sprite from Sheet or Strip... |  | data file open |
+| `file.importFontNew` | New Font from Font File... |  | data file open |
 | `file.importCodeFolder` | Import Code from a Folder... |  | data file open |
 | `file.importCodeFiles` | Import Code from Files... |  | data file open |
 | `file.close` | Close | `Ctrl+Alt+W` | data file open |

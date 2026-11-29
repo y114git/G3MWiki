@@ -20,7 +20,7 @@ The format is recognised from the first bytes, not the file name. Decoding is ma
 
 The file is converted to the format the sound stores: a sound that holds WAV gets a WAV, any other sound gets OGG. A file that already has that format is kept as it is, except a WAV deeper than 16 bit, which is stored as 16 bit with the warning `{sound} was stored as 16 bit audio: GameMaker plays 16 bit WAV, and the file had more bits.` The sound length updates. The notification reads `Audio of {sound} replaced ({kb} KB).` It is one undo step.
 
-You can also drop one audio file on a sound tab. Dropped anywhere else (one or more files), WAV, OGG and MP3 files make new sounds, pictures make sprites and GML files make scripts. A file named like an existing sound replaces only its audio; the volume and other settings stay. **File** > **Import Pictures, Sounds and Code from Files...** does the same from a file dialog. A new sound from a file takes the file name as its resource name. MP3 becomes OGG; a WAV deeper than 16 bit becomes 16 bit. See [Import resources](../projects/import-resources.md).
+You can also drop one audio file on a sound tab. Dropped anywhere else (one or more files), WAV, OGG and MP3 files make new sounds, pictures make sprites (a GIF gives one frame for each of its frames), GML files make scripts and font files make fonts. A file named like an existing sound replaces only its audio; the volume and other settings stay. **File** > **Import Pictures, Sounds and Code from Files...** does the same from a file dialog. A new sound from a file takes the file name as its resource name. MP3 becomes OGG; a WAV deeper than 16 bit becomes 16 bit. See [Import resources](../projects/import-resources.md).
 
 ### Warnings
 
