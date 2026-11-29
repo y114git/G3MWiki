@@ -8,6 +8,7 @@ Command: **Mods > Compare Data Files...**
 
 1. With a file open it is the first file (the left side). Without one you pick both: "Choose the first data file", then "Choose the data file to compare with".
 2. G3MStudio compares them ("Comparing data files") and shows "Comparison done: {count} differences."
+   A resource counts as changed when anything it holds differs: properties, room layers, tiles, views and instances, object events, code, the audio bytes of a sound, font glyphs, collision masks and the pixels of a picture. A picture that only moved on the texture page is not a change. Sound data kept in a separate audio group file is compared too, when the file sits beside the data file.
 3. The window **Compare Data Files: {left} and {right}** opens. It shows "{added} added, {removed} removed, {changed} changed. {shown} shown." or "The two files have no differences."
 
 Window controls:
@@ -60,6 +61,8 @@ Command: **Mods > Apply Mod Pack...** Needs an open file.
 | **Cannot apply** | The resource it needs is missing. |
 
 If the pack was made for another version of the data file: "The pack was made against another version of the data file. Changes are matched by resource name and content."
+
+A pack made by an older version of G3MStudio holds hashes that cannot be compared with the current ones. Its items show as "Older pack, not checked" instead of Conflict, with a note above the list. G3MStudio cannot tell whether such an item changed in your file, so an added or replaced item defaults to **Keep theirs** (the pack's version), and a removal defaults to **Keep mine**, so nothing is deleted unless you choose it. Change the choice per item. Code entries are still compared as text. Packs you make now carry the new format.
 
 For a code conflict the row says "merges cleanly" or "{count} clashing parts". Choose **Keep mine**, **Keep theirs** or **Merge code**. **Save report...** writes the review to a file. Press **Apply pack**.
 

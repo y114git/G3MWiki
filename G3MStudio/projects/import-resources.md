@@ -15,6 +15,7 @@ Unsaved edits do not block an import, and an import does not clear the undo hist
 | **File > Import Resources from a Folder...** (`file.import`) | An exported folder, one type folder of it (such as `Sprites`), one item folder (such as `Sprites/spr_player`), or a folder of loose files. | Always |
 | **File > Import Resources from a Package...** (`file.importPackage`) | A ZIP made by **Export as Package...** (see [Export packages](packages.md)). | Always |
 | **File > Import Pictures, Sounds and Code from Files...** (`file.importFiles`) | The picture, sound, GML and ASM files you pick. | When something would be replaced, cannot be imported or is not used |
+| **File > Import Resources from a Folder...** with GameMaker assets | A single `.yy` file, or a GameMaker project folder with `sprites`, `sounds`, `scripts`, `objects` and `rooms` folders. See [GameMaker assets (.yy)](#gamemaker-assets-yy). | Always |
 | Drop files or folders on the window | Same as the two rows above: dropped folders get the preview. | Same |
 | **Sprite > Replace Frames from Files...** (`edit.replaceFramesFromFiles`) | Pictures for the sprite in front. | None, it replaces that sprite's frames |
 
@@ -104,6 +105,22 @@ When the resources from folders add up to more than 256 MB, you are asked first,
 2. Edit the pictures, audio or JSON in any tool. Keep the file names.
 3. Choose **File > Import Resources from a Folder...** and pick the same folder, or only the subfolder you changed.
 4. Check the preview and choose **Import**.
+
+## GameMaker assets (.yy)
+
+The same import reads assets of the GameMaker IDE (LTS 2022 and LTS 2026 files): pick or drop one `.yy` file, or a project folder. Sprites, sounds, scripts, objects and rooms show in the same preview and go in as the same single undo step.
+
+| Asset | What comes in |
+|---|---|
+| Sprite | The frame pictures next to the `.yy`, and the bounding box, its mode and the origin. |
+| Sound | The audio file next to the `.yy`. A sound in another audio group is refused. |
+| Script | The `.gml` next to the `.yy`. |
+| Object | Its settings and one GML file per event. The sprite it uses must be in the data file. |
+| Room | Size, views, instance, background and tile layers, and creation code. Objects, sprites and tile sets it names must be in the data file. |
+
+Other asset kinds in a project folder (fonts, paths, shaders and so on) are listed in the preview as not imported. Nothing is skipped silently: a room layer of a kind that cannot be read shows as a note on its row in the preview, and after the import a warning lists the layers that were left out.
+
+Objects and rooms need the sprites, objects and tile sets they name to be in the data file already, so import those first. Export the other way with [Export as GameMaker asset](export-gamemaker.md).
 
 ## What is not imported
 

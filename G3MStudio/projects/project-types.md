@@ -35,6 +35,7 @@ From then on:
 
 - An edit writes only the resources it touched, as in a full project.
 - An edit that names no resource (for example a bulk change) compares the open file with the kept original and writes what differs.
+- That comparison looks at everything a resource holds: its properties, room layers, tiles, views and instances, object events, code, the audio bytes of a sound, the glyphs of a font, collision masks, shaders, timelines, paths, sequences and particle systems (see the limits below). A picture counts by its pixels, so repacking the texture pages changes nothing. On a big game file it takes a few seconds.
 - A resource of the game that you deleted or renamed is recorded as deleted in the project file, so building the project over the game's own file removes it there too.
 - The project file records the game's own data file as its base file. A sync does not change that.
 - A resource that matches the game's version again stays in the folder until the next comparison drops it. It does no harm.
