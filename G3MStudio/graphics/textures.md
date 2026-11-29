@@ -63,7 +63,16 @@ Export asks for a file (default `texture.png`). The caption shows `Saved to {pat
 
 ## Repack texture pages
 
-**Repack Texture Pages...** (Tools menu) plans a new packing of every texture group. The question shows page counts: `The pages of every texture group would go from {before} to {after}. This cannot be undone: save to keep it, or revert to the saved file. Repack now?` It needs a file without unsaved changes. Afterwards: `Repacked: pages went from {before} to {after}. Save to keep it, or revert to the saved file.` The question can be silenced with **Don't ask again** (see the prompts settings in `../settings/`).
+**Repack Texture Pages...** (Tools menu) opens a dialog that packs the pictures on the texture pages again. It needs a file without unsaved changes.
+
+| Choice | What it does |
+| --- | --- |
+| **Texture group** | **All groups**, or one group. |
+| **Largest page** | The largest side a page may have: **Automatic** (the largest page of the file) or 256 up to 8192. A smaller size gives more pages. |
+| **Border** | Pixels kept free around every picture, 0 to 16 (default 2). |
+| **Power of two page sizes** | On by default. Off cuts pages to the size they need, which saves space, but older graphics cards and GameMaker 1.4 games may fail to load them. A tooltip says so. |
+
+The **Result** line plans the repack without changing the file and tells how the pages change, for example `Pages go from {before} to {after}. New pages: {sizes}.`. It updates a moment after each change, and **Repack** stays off while it plans or when there is nothing to repack. Afterwards: `Repacked: pages went from {before} to {after}. Save to keep it, or revert to the saved file.` It cannot be undone; Revert to Saved is the way back. The choices (not the group) are kept in `repack` in [settings.json](../settings/settings-file.md).
 
 ## Unknown formats
 

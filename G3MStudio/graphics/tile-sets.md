@@ -52,6 +52,8 @@ This is a view only. The tile set, its picture and the tile numbers do not chang
 
 ## Find rooms using this tile
 
+In the room editor you can also right-click a tile in the tile palette of a tile layer and choose **Find rooms using this tile**. The Usages panel lists the rooms and layers that place the tile. The menu does not open on the empty tile 0, and GameMaker Studio 1.4 rooms have no tile palette, so it is not offered there.
+
 Pick a tile (click it or select its row), then press **Find rooms using this tile**. The Usages panel opens with a search for tile `{tile set} #{index}`. Without a picked tile the button is disabled and says `Pick a tile in the sheet or the list first.`
 
 ## Animated tiles
