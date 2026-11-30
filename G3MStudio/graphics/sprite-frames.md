@@ -79,19 +79,24 @@ Without **Replace**, the frames must have the size of the sprite: `The sprite is
 
 ## Replace a frame
 
-**Replace Sprite Frame...** in the Sprite menu replaces the picture of the selected frame. It asks for a picture (`Picture for the frame`). The result is one undoable step and the message `Frame {frame} of {sprite} replaced.`. A file that cannot be read is refused before it reaches the history. For pictures of another size, edit the frame in the [image editor](image-editor.md), which fits the texture pages.
+**Replace Sprite Frame...** in the Sprite menu replaces the picture of the selected frame. It asks for a picture (`Picture for the frame`). The result is one undoable step and the message `Frame {frame} of {sprite} replaced.`. A file that cannot be read is refused before it reaches the history. A picture of the frame's stored size (as **Export Frames to a Folder...** writes it with **Trimmed**) stays at the frame's place. A picture of any other size, such as the full sprite size, becomes the whole frame from the top left corner. It is never stretched.
 
 ## Replace all frames from files
 
-**Replace Frames from Files...** in the Sprite menu replaces every frame of the sprite in front with the pictures you pick (`Pick the pictures for the frames`). They are ordered by the number at the end of each file name, so `walk2.png` comes before `walk10.png`. All pictures must have the same size. A new size also sets the sprite's size and bounding box and rebuilds the collision mask. The settings of the sprite stay. It is one undoable step: `Replaced the frames of {sprite} with {count} pictures. Undo takes it back.` If the pictures equal the current frames, nothing changes.
+**Replace Frames from Files...** in the Sprite menu replaces every frame of the sprite in front with the pictures you pick (`Pick the pictures for the frames`). They are ordered by the number at the end of each file name, so `walk2.png` comes before `walk10.png`. Pictures exported at full size are taken as they are. Trimmed pictures go back to their place when each one has the size of the frame it replaces, or when the sprite's `.json` from an export is next to them. Pictures of different sizes with neither are refused. A new size also sets the sprite's size and bounding box and rebuilds the collision mask. The settings of the sprite stay. It is one undoable step: `Replaced the frames of {sprite} with {count} pictures. Undo takes it back.` If the pictures equal the current frames, nothing changes.
 
 ## Export frames to a folder
 
-**Export Frames to a Folder...** writes each frame of the sprite in front as `name_0.png`, `name_1.png` into a folder you pick (`Folder for the frames`). If files with these names exist there, you are asked before they are replaced. Frames are written page by page, so exporting a sprite with many frames does not decode the same texture page again for each frame. Edit them and bring them back with **Replace Frames from Files...** or **File > Transfer Resources... > Import Resources from a Folder...** (see [Import resources](../projects/import-resources.md)).
+**Export Frames to a Folder...** first asks for the size of each picture:
+
+- **Full sprite size** (the default): every picture has the sprite's size, with the frame at its place. Frames line up in any editor, and Import puts them back as they are.
+- **Trimmed to the drawn part**: smaller files. Each picture holds only the stored part of its frame. Replace Frames from Files still puts them back in place.
+
+Then it writes each frame as `name_0.png`, `name_1.png` into a folder you pick (`Folder for the frames`). If files with these names exist there, you are asked before they are replaced. Frames are written page by page, so exporting a sprite with many frames does not decode the same texture page again for each frame. Edit them and bring them back with **Replace Frames from Files...** or **File > Transfer Resources... > Import Resources from a Folder...** (see [Import resources](../projects/import-resources.md)).
 
 ## Export as GIF
 
-**Export as GIF...** saves every frame as an animated GIF (`Save the sprite as a GIF`). Transparent pixels are kept. The frame delay comes from the playback speed in hundredths of a second, never below 2. The GIF loops forever. The message is `Sprite {sprite} was saved as an animated GIF to {path}.`
+**Export as GIF...** saves every frame as an animated GIF (`Save the sprite as a GIF`). Each GIF frame has the sprite's size, with trimmed frames at their place. Transparent pixels are kept. The frame delay comes from the playback speed in hundredths of a second, never below 2. The GIF loops forever. The message is `Sprite {sprite} was saved as an animated GIF to {path}.`
 
 ## Collision mask pictures
 
@@ -121,6 +126,8 @@ A frame does not have to come from a file. If your sprites are drawn on a sheet 
 | Message | Cause and fix |
 |---|---|
 | `The frames differ in size.` | A set of frames with different sizes cannot be imported together. |
+| `The frames of {sprite} differ in size (...) and nothing records where each one goes.` | Export the frames again with **Full sprite size**, or keep the sprite's `.json` from the export next to them. |
+| `Frame {n} of {sprite} is ... and does not fit the ... sprite its .json records.` | A picture grew past the sprite's size. Make it smaller, or remove `textureFrames` from the `.json`. |
 | `There are no frames to import.` | The cut produced no frames. Check the offset, size and gaps. |
 | `The frames are {n} MB as PNG; the limit is {n} MB. Import fewer or smaller frames.` | The frames of one import hold more than 64 MiB as PNG. |
 | `The picture is larger than 8192 pixels on a side.` | Reduce the picture first. |

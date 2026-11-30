@@ -46,7 +46,7 @@ In the preview, the checkboxes **Settings and data (.json)**, **Sprite frames (p
 - Frames are ordered by the number at the end of the file name: `spr_walk_0.png`, `spr_walk_1.png`, `spr_walk_10.png`. UTMT names its exported frames this way, so a UTMT export imports as it is.
 - A picture whose full name is an existing sprite (such as `spr_hp_2.png` for a sprite named `spr_hp_2`) is that sprite, not frame 2 of `spr_hp`.
 - Numbered pictures are frames only when the numbers start at 0. A lone `spr_hp_2.png`, or `walk_1.png` and `walk_2.png` without a `walk_0.png`, keep their whole names as separate sprites.
-- All frames must have the same size. Pictures cropped to their content cannot be placed, so the row is refused with "export them with padding so each has the sprite's full size".
+- Frames of different sizes are placed on the sprite's canvas. An export of resources writes each frame trimmed to its drawn part, and the sprite's `.json` keeps where each one goes (`textureFrames`), so the import puts them back in place. Without the `.json`, pictures that each have the size of a frame of the existing sprite go to that frame's place. Otherwise the row is refused; export the frames with **Full sprite size** to avoid it.
 - A GIF gives one frame per GIF frame, at the full size of the GIF. It cannot be mixed with other pictures of the same sprite.
 - New frames of another size also set the sprite's size and bounding box. New frames always get a collision mask rebuilt from them; a mask in the JSON is used only when the frames stay as they are. Size settings in a JSON written for another size are left out.
 - Frames that are pixel for pixel the same as the sprite's frames are left alone, and the row counts as unchanged.
@@ -103,7 +103,7 @@ When the resources from folders add up to more than 256 MB, you are asked first,
 
 ## Export, edit, import back
 
-1. Select resources and choose **File > Transfer Resources... > Export Selected Resources to a Folder...**, or use **Sprite > Export Frames to a Folder...** for the sprite in front. Frames are written as `name_0.png`, `name_1.png`. If files with these names exist in the folder, you are asked before they are replaced.
+1. Select resources and choose **File > Transfer Resources... > Export Selected Resources to a Folder...**, or use **Sprite > Export Frames to a Folder...** for the sprite in front (it asks for **Full sprite size** or **Trimmed to the drawn part**). Frames are written as `name_0.png`, `name_1.png`. If files with these names exist in the folder, you are asked before they are replaced.
 2. Edit the pictures, audio or JSON in any tool. Keep the file names.
 3. Choose **File > Transfer Resources... > Import Resources from a Folder...** and pick the same folder, or only the subfolder you changed.
 4. Check the preview and choose **Import**.
