@@ -46,6 +46,17 @@ Problems found while copying (a resource that failed, a warning) are posted as n
 
 Copy to Other Data File works through a temporary ZIP in the library's export layout. Page and audio positions and instance ids of the source are made safe for the target, and names are changed as chosen.
 
+## Import from another data file
+
+**Import Resources from Another Data File...** is the same copy the other way round: the file in front takes resources of a data file that is not open. The command is `file.importFromData`, in **File > Transfer Resources...** under "Into this data file", in the right-click menu of a resource and in the right-click menu of a type heading that can be copied.
+
+1. Choose the command. In the picker "Pick the data file to import from", choose the other file. Picking the file in front gives "That is the file you import into. Pick another data file."
+2. The window **Import from {source}** lists every resource of that file that can be copied. Narrow the list with the type box (**All types** or one type) and **Filter by name**. Tick resources one by one, or press **Select All Shown** to tick everything the list shows. **Clear Selection** unticks all. The line under the list says "{count} of {total} selected".
+3. Press **Next**. The dialog **Copy to Other Data File** shows what the ticked resources use and what happens to names the file in front has already, with the same options and refusals as above.
+4. Press **Copy**.
+
+Result: one undoable edit of the file in front. **Edit > Undo** takes every imported resource out again. The other file is not changed and does not become a tab. Save the file in front as usual.
+
 ## Prompts you can silence
 
 In **Settings > Prompts**: "Save the target file before copying to it" and "Keep folders, collections and tags when copying to another file".

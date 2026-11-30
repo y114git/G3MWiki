@@ -42,6 +42,7 @@ These are reached the same way, through **File > Transfer Resources...**.
 | **Import Pictures, Sounds and Code from Files...** | Adds or replaces sprites, sounds and code from the files you pick (see [Import resources](import-resources.md)). |
 | **Import Code from a Folder...** and **Import Code from Files...** | Replaces code of existing entries from files. |
 | **Copy to Other Data File...** | Copies into a second data file directly (see [Copy to Other Data File](copy-to.md)). |
+| **Import Resources from Another Data File...** | Copies from a second data file into this one (see [Import from another data file](copy-to.md#import-from-another-data-file)). |
 
 Exports can be cancelled ("Export cancelled. Nothing was kept."). After an export: "Exported to {folder}."
 

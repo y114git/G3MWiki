@@ -85,7 +85,7 @@ A UTMT export folder imports as it is: pick it in **Import Resources from a Fold
 | Change some code | Double click the script or code entry, edit, press `Ctrl+S`. See [Guide: Edit a Script](../code/guide-edit-script.md). |
 | Replace a sound | Select the sound, **Sound > Replace Audio...**. See [Guide: replace a sound](../audio/guide-replace-sound.md). |
 | Translate the game | **Tools > Strings...**, then **Export CSV...**, translate, **Import CSV...**. See [Strings Editor](../code/strings-editor.md). |
-| Move a room to another game | Open both data files, right-click the room > **Copy to Other Data File...**. See [Copy to Other Data File](../projects/copy-to.md). |
+| Move a room to another game | In the game that gets the room: **Import Resources from Another Data File...**, pick the other data file and tick the room. From the other side: right-click the room > **Copy to Other Data File...**. See [Copy to Other Data File](../projects/copy-to.md). |
 | Share my changes | See [Guide: share a mod](../projects/guide-share-mod.md). |
 
 ## Change how it looks and works

@@ -22,8 +22,9 @@ The same commands are in **File > Transfer Resources...**. That window lists eve
 | One resource folder, such as `Rooms/room_intro` | That folder. |
 | A folder of loose pictures, sounds and `.gml` files (from UTMT, an image editor or anywhere else) | That folder. |
 | A ZIP made by **Export as Package...** | **Import Resources from a Package...** |
+| The `.json` of one resource, such as `Rooms/room_intro/room_intro.json` | Its folder, or pick the `.json` itself in **Import Pictures, Sounds and Code from Files...**. |
 | A few single files | **Import Pictures, Sounds and Code from Files...**, or drop them on the window. |
-| A data file of another game or another version | Open both files and use **Copy to Other Data File...**. See [Copy to Other Data File](../projects/copy-to.md). |
+| A data file of another game or another version | **Import Resources from Another Data File...** Pick the file, tick the resources, and the next step adds what they use. See [Import from another data file](../projects/copy-to.md#import-from-another-data-file). |
 
 You can always pick a folder that holds more than you need. The preview lists every resource it found, and you untick the ones to leave out.
 
@@ -51,6 +52,7 @@ You can always pick a folder that holds more than you need. The preview lists ev
 | Strings (for a translation) | **Tools > Strings... > Export CSV...** | **Tools > Strings... > Import CSV...** |
 | GameMaker asset (`.yy`) | Right-click > **Export as GameMaker Asset (.yy)...** (sprites, sounds, scripts, objects and rooms) | **Import Resources from a Folder...** and pick a GameMaker project folder, or drop the `.yy` file on the window |
 | A set of resources to share | Right-click > **Export as Package...** | **Import Resources from a Package...** |
+| Resources of another data file | Right-click > **Copy to Other Data File...** | Right-click or type heading > **Import Resources from Another Data File...** |
 | Your changes as a mod | **File > Transfer Resources... > Export as Mod ZIP...** or **Export Mod Pack...** | See [Mods and the mod base](../projects/mods.md). |
 | Raw chunk bytes | **Tools > Export Raw Chunk...** | **Tools > Replace Chunk from File...** |
 
@@ -79,11 +81,11 @@ You can move a resource folder elsewhere and import it from there. Rename a reso
 
 **I exported a room. How do I put it back?** Right-click any room, choose **Import Resources from a Folder...** and pick the room's folder (or the `Rooms` folder above it). The preview shows **Replace** when the data file has a room with that name, and **Add** when it does not.
 
-**Can I import a room into another game?** Yes, if the other game has every sprite, object and tile set the room uses. Otherwise use **Copy to Other Data File...** with both files open: it brings what the room uses along.
+**Can I import a room into another game?** Yes. Open the game that gets the room and choose **Import Resources from Another Data File...** Pick the other data file and tick the room. The next step adds every sprite, object and tile set the room uses. An exported room folder works too when the game already has everything the room uses.
 
 **The import says "Cannot import".** The preview gives the reason in the same row. Common ones are frames of different sizes, or a name another type already uses.
 
-**Version 1.0.0 says "holds no resource folders such as Sprites or GameObjects".** In 1.0.0 the import reads only the folder that holds the type folders. Pick the folder above `Rooms`, not `Rooms` itself. Later versions take any of these folders.
+**Version 1.0.0 says "holds no resource folders such as Sprites or GameObjects".** In 1.0.0 the import reads only the folder that holds the type folders. Pick the folder above `Rooms`, not `Rooms` itself. Version 1.1.0 and later take any of these folders, and the `.json` of one resource.
 
 ## See also
 

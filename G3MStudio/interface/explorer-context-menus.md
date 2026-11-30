@@ -23,6 +23,7 @@ In order. A group of items ends with a line.
 | **Resize Image/Canvas...** | Sprites only |
 | **Export Selected Resources to a Folder...** | All |
 | **Import Resources from a Folder...** | All. Reads an exported folder back in, with a preview first. See [Export and import resources](../getting-started/export-and-import.md). |
+| **Import Resources from Another Data File...** | All. Brings resources of a data file that is not open into this one. See [Import from another data file](../projects/copy-to.md#import-from-another-data-file). |
 | **Export as GameMaker Asset (.yy)...** | Sprites, sounds, scripts, objects and rooms |
 | | |
 | **Move to Folder...**, **Add to Another Folder...**, **Cut**, **Add to Collection...**, **Rename with Pattern...**, **Select All of This Type** | All |
@@ -42,7 +43,7 @@ Entries of the **Code** type behave like any other entry. The playback and onion
 
 Only commands that work on all of them:
 
-**Export Selected Resources to a Folder...**, **Import Resources from a Folder...**, **Duplicate Resource...**, **Copy to Other Data File...**, a line, **Move to Folder...**, **Add to Another Folder...**, **Cut**, **Add to Collection...**, **Rename with Pattern...**, **Move to Texture Group...**, **Move to Audio Group...**, **Select All of This Type**, **Remove from Folder, Collection or Tag** (when listed under one), **Delete Resource...**, then **New {type}...**.
+**Export Selected Resources to a Folder...**, **Import Resources from a Folder...**, **Import Resources from Another Data File...**, **Duplicate Resource...**, **Copy to Other Data File...**, a line, **Move to Folder...**, **Add to Another Folder...**, **Cut**, **Add to Collection...**, **Rename with Pattern...**, **Move to Texture Group...**, **Move to Audio Group...**, **Select All of This Type**, **Remove from Folder, Collection or Tag** (when listed under one), **Delete Resource...**, then **New {type}...**.
 
 ## Type heading
 
@@ -54,6 +55,7 @@ Right-click a heading such as **Sprites**:
 | **Select Everything in the Group** | When the type has entries (not **Game**). |
 | **Export All {type} to a Folder...** | Types that can be exported to files; other types do not show it. |
 | **Import Resources from a Folder...** | The same types. |
+| **Import Resources from Another Data File...** | Types that can be copied between files. |
 | **Import Pictures, Sounds and Code from Files...** | Sprites, Sounds, Scripts. |
 | **New Sprite from Sheet or Strip...** | Sprites. |
 | **New Font from Font File...** | Fonts. |

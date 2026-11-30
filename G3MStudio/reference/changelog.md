@@ -4,11 +4,51 @@ Release notes for every version are on the GitHub releases page of G3MStudio: `h
 
 ## Find your version
 
-**Help > About G3MStudio** shows the version. **Help > Copy Diagnostics** copies the version information for a report. The version in this documentation is 1.0.0.
+**Help > About G3MStudio** shows the version. **Help > Copy Diagnostics** copies the version information for a report. The version in this documentation is 1.1.0.
 
 ## Update
 
 **Help > Check for Updates...** offers a newer release (see [Updating](../getting-started/updating.md)). Only stable releases are offered unless **Settings > Files > Also offer pre-releases when checking for updates** is on. A lower version is never offered. G3MStudio never checks on its own.
+
+## 1.1.0
+
+It uses G3MLib 1.1.8, .NET 10 and Avalonia 12.
+
+### Import and export
+
+- Addition: **Import Resources from Another Data File...** brings resources of a data file that is not open into the file in front, with what they use, as one undo step. See [Import from another data file](../projects/copy-to.md#import-from-another-data-file).
+- Addition: **Import Resources from a Folder...** in the Explorer right-click menus, next to Export. After an export, the message says where to find it.
+- Addition: The import takes the folder an export wrote, one type folder such as `Rooms`, the folder of one resource or the `.json` of one resource, with a preview of what is added, replaced or refused. See [Export and import resources](../getting-started/export-and-import.md).
+- Addition: Loose pictures named `name_0.png`, `name_1.png` become the frames of sprite `name`, as UndertaleModTool exports them.
+- Addition: GameMaker IDE assets (`.yy`) import into the same preview, and **Export as GameMaker Asset (.yy)...** writes sprites, sounds, scripts, objects and rooms.
+- Addition: **Sprite > Replace Frames from Files...** and **Sprite > Export Frames to a Folder...**.
+
+### Tools and mods
+
+- Addition: **Tools > Check Data File** and **Tools > Repair Data File...**.
+- Addition: Replace the audio of sounds that live in audio group files.
+- Addition: **Repack Texture Pages...** shows its options and a plan first, with progress, and remembers your choices.
+- Addition: **Find Dead Resources...** lists whole unused chains, and the tile palette menu finds the rooms that use a tile.
+- Addition: Progress, an analysis cache and reports for mods, and xdelta and BPS patches.
+- Addition: Rename works for code that cannot be decompiled and for swapping the names of two resources.
+- Addition: The live code check compiles against the open game. Single checks can be turned off.
+- Addition: Every decompiler setting has a name and an explanation in all seven languages.
+- Addition: Changes made outside G3MStudio to a project folder are taken in without a command.
+- Addition: New default keys: `Ctrl+Shift+Z` for redo, `Ctrl+PageDown` and `Ctrl+PageUp` to switch tabs, numpad keys to zoom.
+- Change: Rooms use much less memory. **Count uses** counts on request until the reference index is ready. The Explorer starts with its types folded.
+- Change: Mod packs compare resources by their content. Packs made by older versions are marked "not checked".
+- Change: Saving the same pictures twice gives the same texture pages.
+
+### Fixes
+
+- Fix: macOS no longer reports the app as damaged, and its default keys no longer clash with system keys.
+- Fix: Rebound undo, redo, select all, save and zoom keys work in every editor and floating window.
+- Fix: GameMaker 1 strings follow the game's own version.
+- Fix: Removing an event or an object no longer deletes code that something else still runs.
+- Fix: Undo of a collision mask recalculation restores the mask size, and undo or redo with nothing left shows no error.
+- Fix: A full disk during save is told plainly. A locked settings file is retried.
+- Fix: Files with empty resource slots or nameless resources, closed folders, and files that are not data files no longer cause crashes.
+- Fix: A sprite created in a data file with no texture page of its own gets a new page.
 
 ## 1.0.0
 

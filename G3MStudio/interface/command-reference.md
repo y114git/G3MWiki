@@ -30,6 +30,7 @@ Conditions: "data file open" means any data file is loaded. "sound in front or s
 | `file.exportAll` | Export All Resources to a Folder... |  | data file open |
 | `file.transfer` | Transfer Resources... |  | data file open |
 | `file.import` | Import Resources from a Folder... |  | data file open |
+| `file.importFromData` | Import Resources from Another Data File... |  | data file open |
 | `file.importPackage` | Import Resources from a Package... |  | data file open |
 | `file.importFiles` | Import Pictures, Sounds and Code from Files... |  | data file open |
 | `file.importSheetNew` | New Sprite from Sheet or Strip... |  | data file open |
