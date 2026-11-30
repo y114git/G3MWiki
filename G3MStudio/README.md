@@ -35,6 +35,8 @@ Windows, Linux and macOS, each on x64 and arm64, as a portable zip (see [Install
 3. Open a file from the [Start page](getting-started/start-page.md).
 4. Learn the layout in [Main window](interface/main-window.md).
 
+Used UndertaleModTool before? Read [Coming from UTMT](getting-started/coming-from-utmt.md): it shows where everything is and which command replaces each importer and exporter script. Every export and import command is listed in [Export and import resources](getting-started/export-and-import.md).
+
 ## Feature map
 
 | Area | What it covers | Start with |

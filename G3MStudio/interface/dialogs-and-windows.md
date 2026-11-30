@@ -22,7 +22,7 @@ This page lists the windows that belong to the interface area: the title as show
 | About G3MStudio | Help > About G3MStudio | Version info and **Copy Version Info**. |
 | Transfer Resources | File > Transfer Resources... | Import, export, copy, mods. See [Projects](../projects/README.md). |
 | Copy to Other Data File | Edit > Copy to Other Data File... | Copy resources between files. |
-| Import Resources | File > Import Resources from a Folder... or from a Package..., files or folders dropped on the window | What each resource gets, Add, Replace, Add as copy or Skip. See [Import resources](../projects/import-resources.md). |
+| Import Resources | File > Transfer Resources... > Import Resources from a Folder... or from a Package..., right-click in the Explorer > Import Resources from a Folder..., files or folders dropped on the window | What each resource gets, Add, Replace, Add as copy or Skip. See [Import resources](../projects/import-resources.md). |
 | Strings | Tools > Strings... | Edit game strings. |
 | Room Order | Tools > Room Order... | Order of rooms. |
 | Creation order | Room > Instance Creation Order... | Instance order of a room. |

@@ -12,10 +12,11 @@ Unsaved edits do not block an import, and an import does not clear the undo hist
 
 | Command | What it reads | Preview |
 |---|---|---|
-| **File > Import Resources from a Folder...** (`file.import`) | An exported folder, one type folder of it (such as `Sprites`), one item folder (such as `Sprites/spr_player`), or a folder of loose files. | Always |
-| **File > Import Resources from a Package...** (`file.importPackage`) | A ZIP made by **Export as Package...** (see [Export packages](packages.md)). | Always |
-| **File > Import Pictures, Sounds and Code from Files...** (`file.importFiles`) | The picture, sound, GML, ASM and font files you pick. A font file makes a new font or redraws the font with its name. | When something would be replaced, cannot be imported or is not used |
-| **File > Import Resources from a Folder...** with GameMaker assets | A single `.yy` file, or a GameMaker project folder with `sprites`, `sounds`, `scripts`, `objects` and `rooms` folders. See [GameMaker assets (.yy)](#gamemaker-assets-yy). | Always |
+| **File > Transfer Resources... > Import Resources from a Folder...** (`file.import`) | An exported folder, one type folder of it (such as `Sprites`), one item folder (such as `Sprites/spr_player`), or a folder of loose files. | Always |
+| **File > Transfer Resources... > Import Resources from a Package...** (`file.importPackage`) | A ZIP made by **Export as Package...** (see [Export packages](packages.md)). | Always |
+| **File > Transfer Resources... > Import Pictures, Sounds and Code from Files...** (`file.importFiles`) | The picture, sound, GML, ASM and font files you pick. A font file makes a new font or redraws the font with its name. | When something would be replaced, cannot be imported or is not used |
+| **File > Transfer Resources... > Import Resources from a Folder...** with GameMaker assets | A single `.yy` file, or a GameMaker project folder with `sprites`, `sounds`, `scripts`, `objects` and `rooms` folders. See [GameMaker assets (.yy)](#gamemaker-assets-yy). | Always |
+| Right-click a resource or a type heading in the Explorer > **Import Resources from a Folder...** | Same as the first row. | Always |
 | Drop files or folders on the window | Same as the two rows above: dropped folders get the preview. | Same |
 | **Sprite > Replace Frames from Files...** (`edit.replaceFramesFromFiles`) | Pictures for the sprite in front. | None, it replaces that sprite's frames |
 
@@ -101,9 +102,9 @@ When the resources from folders add up to more than 256 MB, you are asked first,
 
 ## Export, edit, import back
 
-1. Select resources and choose **File > Export Selected Resources to a Folder...**, or use **Sprite > Export Frames to a Folder...** for the sprite in front. Frames are written as `name_0.png`, `name_1.png`. If files with these names exist in the folder, you are asked before they are replaced.
+1. Select resources and choose **File > Transfer Resources... > Export Selected Resources to a Folder...**, or use **Sprite > Export Frames to a Folder...** for the sprite in front. Frames are written as `name_0.png`, `name_1.png`. If files with these names exist in the folder, you are asked before they are replaced.
 2. Edit the pictures, audio or JSON in any tool. Keep the file names.
-3. Choose **File > Import Resources from a Folder...** and pick the same folder, or only the subfolder you changed.
+3. Choose **File > Transfer Resources... > Import Resources from a Folder...** and pick the same folder, or only the subfolder you changed.
 4. Check the preview and choose **Import**.
 
 ## GameMaker assets (.yy)

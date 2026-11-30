@@ -10,6 +10,10 @@ The picture is drawn from the data file: instances show the sprite of their obje
 
 Hovering the picture writes `x`, `y` and the snapped position into the status line under it, followed by the description of the element under the pointer. Hovering an instance shows a tip with its object name, instance id, position, layer depth and whether it has creation code (`yes` or `no`); hovering a cell of a tile layer shows `Tile {index} at {x}, {y}`.
 
+## Export and import a room
+
+Right-click the room in the Explorer and choose **Export Selected Resources to a Folder...**. To bring it back, right-click any room and choose **Import Resources from a Folder...**, then pick the room's folder or the `Rooms` folder above it. The preview shows **Replace** for a room the data file has and **Add** for a new one. To move a room into another game together with the sprites and objects it uses, use **Copy to Other Data File...**. See [Export and import resources](../getting-started/export-and-import.md).
+
 ## Older rooms
 
 A room from GameMaker Studio 1 has no layers. It has no layers panel, but its instances are listed in the element list beside the picture, and instances can still be selected, moved and edited.

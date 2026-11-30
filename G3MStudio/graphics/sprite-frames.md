@@ -87,7 +87,7 @@ Without **Replace**, the frames must have the size of the sprite: `The sprite is
 
 ## Export frames to a folder
 
-**Export Frames to a Folder...** writes each frame of the sprite in front as `name_0.png`, `name_1.png` into a folder you pick (`Folder for the frames`). If files with these names exist there, you are asked before they are replaced. Frames are written page by page, so exporting a sprite with many frames does not decode the same texture page again for each frame. Edit them and bring them back with **Replace Frames from Files...** or **File > Import Resources from a Folder...** (see [Import resources](../projects/import-resources.md)).
+**Export Frames to a Folder...** writes each frame of the sprite in front as `name_0.png`, `name_1.png` into a folder you pick (`Folder for the frames`). If files with these names exist there, you are asked before they are replaced. Frames are written page by page, so exporting a sprite with many frames does not decode the same texture page again for each frame. Edit them and bring them back with **Replace Frames from Files...** or **File > Transfer Resources... > Import Resources from a Folder...** (see [Import resources](../projects/import-resources.md)).
 
 ## Export as GIF
 

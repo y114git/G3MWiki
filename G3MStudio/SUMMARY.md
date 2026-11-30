@@ -5,6 +5,8 @@
 ## Getting started
 
 * [Getting started](getting-started/README.md)
+* [Coming from UTMT](getting-started/coming-from-utmt.md)
+* [Export and import resources](getting-started/export-and-import.md)
 * [Install](getting-started/install.md)
 * [First launch](getting-started/first-launch.md)
 * [Start page](getting-started/start-page.md)
