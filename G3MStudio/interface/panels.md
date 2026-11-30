@@ -28,7 +28,7 @@ The Inspector shows the entry of the tab in front. With no tab open it shows the
 | Room tools | For a room tab, the room's layer tools appear above the summary. |
 | Name | The nickname, or the name. For **Game** the title reads "General Info". The real name shows below when a nickname is used. |
 | Type line | "{type}, ID {id}", for example "Sprite, ID 12". |
-| Places that use it | "Places that use it: {count}". |
+| Places that use it | "Places that use it: {count}". Counting needs the list of every reference in the file, which takes memory on a large game, so the count shows at once only when that list exists already (after a Find Usages or an earlier count, until the next edit). Otherwise a **Count uses** button stands here. |
 | **Find Usages** | Fills the Usages panel. |
 | **Find What It Uses** | Lists the assets the entry uses. |
 | **Read only** | While checked, G3MStudio refuses edits of this resource. Tooltip: "G3MStudio refuses edits of this resource while this is checked. The data file itself is not write protected." |
