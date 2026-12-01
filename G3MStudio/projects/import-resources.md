@@ -45,12 +45,15 @@ In the preview, the checkboxes **Settings and data (.json)**, **Sprite frames (p
 
 - Frames are ordered by the number at the end of the file name: `spr_walk_0.png`, `spr_walk_1.png`, `spr_walk_10.png`. UTMT names its exported frames this way, so a UTMT export imports as it is.
 - A picture whose full name is an existing sprite (such as `spr_hp_2.png` for a sprite named `spr_hp_2`) is that sprite, not frame 2 of `spr_hp`.
-- Numbered pictures are frames only when the numbers start at 0. A lone `spr_hp_2.png`, or `walk_1.png` and `walk_2.png` without a `walk_0.png`, keep their whole names as separate sprites.
+- Numbered pictures are frames only when the numbers start at 0. A lone `spr_hp_2.png`, or `walk_1.png` and `walk_2.png` without a `walk_0.png`, keep their whole names as separate sprites. For a group like `walk_1.png`, `walk_2.png` the preview says to number the frames from 0.
+- A picture named with `_stripN` holds N frames side by side: `hero_strip8.png` becomes sprite `hero` with 8 frames. Its width must split into N equal frames, or the row is refused.
+- In the folder of one sprite (`Sprites/spr_new`), pictures that still carry another name (`spr_old_0.png`, `spr_old_1.png`, after the folder was renamed or copied) are taken as its frames in the order of the number at the end.
 - Frames of different sizes are placed on the sprite's canvas. An export of resources writes each frame trimmed to its drawn part, and the sprite's `.json` keeps where each one goes (`textureFrames`), so the import puts them back in place. Without the `.json`, pictures that each have the size of a frame of the existing sprite go to that frame's place. Otherwise the row is refused; export the frames with **Full sprite size** to avoid it.
 - A GIF gives one frame per GIF frame, at the full size of the GIF. It cannot be mixed with other pictures of the same sprite.
 - New frames of another size also set the sprite's size and bounding box. New frames always get a collision mask rebuilt from them; a mask in the JSON is used only when the frames stay as they are. Size settings in a JSON written for another size are left out.
 - Frames that are pixel for pixel the same as the sprite's frames are left alone, and the row counts as unchanged.
 - In a folder of loose files, its subfolders are read too: pick `frames` and `frames/spr_walk/spr_walk_0.png` is found.
+- A loose `.json` that is not valid JSON refuses only the resource it belongs to. The other rows still import.
 
 ### Sounds
 
@@ -63,7 +66,7 @@ In the preview, the checkboxes **Settings and data (.json)**, **Sprite frames (p
 
 - A `.gml` or `.asm` file fills the code entry with its name (`gml_Object_obj_player_Create_0.gml`), or the script with its name (`scr_move.gml` fills `gml_Script_scr_move`).
 - For a GameMaker 2.3 or later game, `scr_move.gml` also finds `gml_GlobalScript_scr_move`.
-- Any other `.gml` file becomes a new script with its name. An `.asm` file needs an existing entry.
+- Any other `.gml` file becomes a new script with its name. A name that starts with `gml_` is a code entry name, so a file like `gml_Object_obj_x_Step_0.gml` for an entry the game does not have is refused instead. An `.asm` file needs an existing entry.
 - A `.gml` file that holds the code the entry already has is left alone and counts as unchanged.
 - A child entry that shares the code of its parent is refused; import the parent entry instead.
 - The code of a new object or room comes with it, even when **Code** is not ticked.

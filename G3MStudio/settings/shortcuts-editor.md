@@ -6,7 +6,7 @@ The **Keyboard shortcuts** category lists every command with its keys. You can c
 
 ## The list
 
-Each row shows the command name on the left and its gestures on the right. Rows are sorted by command id.
+Each row shows the command name on the left and its gestures on the right. Rows are sorted by command id. Every other row is shaded (the **Raised area** color) and the row under the pointer lights up, so a name is easy to follow to its keys.
 
 | Control | What it does |
 | --- | --- |

@@ -8,7 +8,7 @@ Modders, translators and tinkerers who work on a finished GameMaker game without
 
 ## Version and status
 
-The version documented here is 1.1.0. G3MStudio changes game files, so work on a copy and keep a backup of the data file. Some data may not round trip exactly. Running a game on Linux and macOS is tested only with simulated setups so far.
+The version documented here is 1.1.1. G3MStudio changes game files, so work on a copy and keep a backup of the data file. Some data may not round trip exactly. Running a game on Linux and macOS is tested only with simulated setups so far.
 
 G3MStudio is licensed under GPL-3.0-only.
 

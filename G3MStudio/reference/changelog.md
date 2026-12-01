@@ -4,11 +4,39 @@ Release notes for every version are on the GitHub releases page of G3MStudio: `h
 
 ## Find your version
 
-**Help > About G3MStudio** shows the version. **Help > Copy Diagnostics** copies the version information for a report. The version in this documentation is 1.1.0.
+**Help > About G3MStudio** shows the version. **Help > Copy Diagnostics** copies the version information for a report. The version in this documentation is 1.1.1.
 
 ## Update
 
 **Help > Check for Updates...** offers a newer release (see [Updating](../getting-started/updating.md)). Only stable releases are offered unless **Settings > Files > Also offer pre-releases when checking for updates** is on. A lower version is never offered. G3MStudio never checks on its own.
+
+## 1.1.1
+
+### Sprites and import
+
+- Addition: **Sprite > Export Frames to a Folder...** asks for **Full sprite size** (the default) or **Trimmed to the drawn part**. See [Sprite frames](../graphics/sprite-frames.md).
+- Addition: The import takes strip pictures: `hero_strip8.png` becomes sprite `hero` with 8 frames. See [Import resources](../projects/import-resources.md#sprites).
+- Improvement: Pictures numbered from 1 (`walk_1.png`, `walk_2.png`) still import as separate sprites, and the preview now says to number the frames from 0.
+- Bugfix: Frames a game stores trimmed import again, each at its place on the sprite's canvas. A frame that does not fit is refused with the reason.
+- Bugfix: Replace Frame with a picture of the whole sprite no longer stretches or moves the frame.
+- Bugfix: **Edit Image...** opens a trimmed frame on the whole sprite, so paint outside the old trimmed part stays where you put it, and a new size no longer moves the frame.
+- Bugfix: Resize and Stretch of a whole sprite, Add Frame and GIF export treat trimmed frames as they are drawn in the game. Paint layers come back on undo.
+- Bugfix: A sprite folder whose pictures still carry an old name imports its frames by number.
+- Bugfix: A broken `.json` among loose files refuses only its own resource, and a `gml_...` file for a code entry the game does not have is refused instead of becoming a script.
+
+### Settings and closing
+
+- Addition: The close prompt has **Don't save**: it closes without the edits, and they do not come back from the journal. See [Saving](../projects/saving.md#closing-with-unsaved-changes).
+- Addition: Settings terms (**Onion skin**, **Density**, **Mod base**, the code checks and more) and every color in **Colors** explain themselves when the pointer rests on them.
+- Improvement: **Keyboard shortcuts** shades every other row and lights up the row under the pointer, so a name is easy to follow to its keys.
+
+### Other fixes
+
+- Bugfix: A folder picked with a separator at the end, or a drive root, no longer counts as "outside the copy folder".
+- Bugfix: A runner path in quotes, as Windows **Copy as path** gives it, is found.
+- Bugfix: Dragging in the color picker no longer stalls.
+- Bugfix: Failed GIF, frame and tile exports show their own messages.
+- Bugfix: Import Resources and UTMT project conversion give their reasons and notes in your language.
 
 ## 1.1.0
 

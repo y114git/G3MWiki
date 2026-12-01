@@ -8,7 +8,7 @@ Open it with **Edit Image...** (command `edit.editImage`) from a sprite tab, the
 
 | Resource | What you edit | Size rule |
 |---|---|---|
-| Sprite | One frame at a time, with a frame column. | Any size. A frame of another size finds its place on the texture pages. |
+| Sprite | One frame at a time, with a frame column. A frame the game stores trimmed opens as it is drawn, on the whole sprite, and is stored whole after an edit. | Any size. A frame of another size finds its place on the texture pages. |
 | Tile set, texture page item, embedded image | The one picture of the item. | Any size, with the same fit on the pages. A tile set warns when the tile grid would move. |
 | Font | The font sheet. | Glyph rectangles follow a canvas change on the top or left side. Scaling, rotating or skewing the whole sheet is refused. |
 | Font glyph (**Edit glyph image**) | One glyph rectangle of the sheet. | Fixed size. The status line says `Glyph of {w}x{h} on the font sheet; the size is fixed and Apply writes the sheet`. |

@@ -15,7 +15,7 @@ This page lists the windows that belong to the interface area: the title as show
 | Rename {count} entries | Organize > Rename with Pattern... | Bulk rename. |
 | Move to texture group, Move to audio group | Organize menu | Choose a group. |
 | Dead Resources | Organize > Find Dead Resources... | Resources nothing uses. |
-| Unsaved changes | Closing a file with edits | **Save** (**Sync changes** with a project), or **Do it later** to keep the edits in the journal. |
+| Unsaved changes | Closing a file with edits | **Save** (**Sync changes** with a project), **Don't save** to close without the edits, or **Do it later** to keep the edits in the journal. |
 | Data file not found | Opening a recent file that is gone | Locate or remove it. |
 | Save | Save with the ask-before-saving prompt | Choose save mode. |
 | Rename | Edit > Rename..., `F2` | New name, optional nickname. |

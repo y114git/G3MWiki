@@ -21,6 +21,8 @@ The page has three parts:
 2. The title **Settings**, the **Restore defaults** button, the **Close** button and the search box **Search settings** at the top. These stay in place while the settings scroll.
 3. The settings of the chosen category in the middle, up to 640 pixels wide.
 
+Rest the pointer on the name of a setting that uses a term (for example **Onion skin**, **Density**, **Mod base** or a code check) to see what the term means. Each color on **Colors** says the same way where it shows.
+
 The categories, in order:
 
 | Category | Page |

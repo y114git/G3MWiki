@@ -71,14 +71,16 @@ A save nobody asked for (autosync) never opens this dialog. It is refused and, i
 
 When you close the window, switch files or restart, the close prompt **Unsaved changes** asks:
 
-- Direct mode: "{name} has unsaved changes: {count}. Save them, or keep them in the journal for later?" with **Save**, **Do it later**, **Cancel**.
+- Direct mode: "{name} has unsaved changes: {count}. Save them, drop them, or keep them in the journal for later?" with **Save**, **Don't save**, **Do it later**, **Cancel**.
 - Project mode: "{name} has changes that are not in the data file: {count}. Sync them, or keep them in the journal for later?" with **Sync changes**, **Do it later**, **Cancel**.
+
+**Don't save** closes without the edits. The journal is emptied too, so they do not come back the next time you open the file. If the journal cannot be emptied, the file stays open with its edits and an error says why. Project mode has no **Don't save**: its edits are already in the project folder.
 
 **Do it later** leaves the edits in the journal; they come back the next time you open the file ("Unsaved edits recovered: {count}"). Tick **Don't ask again (keep changes in the journal when closing)** with **Do it later** to stop the prompt. **Settings > Files > Ask before closing with unsaved changes** and the item "Ask when closing with unsaved changes" in **Settings > Prompts** control it.
 
 In Project mode, changes are first written to the project folder without asking. If that fails, the journal still holds them.
 
-Edits that cannot be kept in the journal (after a script, a patch or an import ran, or when the journal could not be written) get a different prompt: "{name} has unsaved changes: {count}. They cannot be kept in the journal (a script, patch or import ran, or the journal could not be written). Save them, or discard them?" with **Save**, **Discard**, **Cancel**. It is asked even when the setting is off.
+Edits that cannot be kept in the journal (after a script, a patch or an import ran, or when the journal could not be written) get a different prompt: "{name} has unsaved changes: {count}. They cannot be kept in the journal (a script, patch or import ran, or the journal could not be written). Save them, or discard them?" with **Save**, **Don't save**, **Cancel**. It is asked even when the setting is off.
 
 If **Save** fails, the window stays open.
 

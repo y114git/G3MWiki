@@ -96,6 +96,7 @@ A game with `steam_api*.dll` or `Steamworks*.dll` in its folder often ends at on
 | "The game is already running." | Stop it first, or use Restart Game. |
 | "Could not start the game: {reason}" | The program could not start. Check the runner path and permissions. |
 | "This is a Windows game and no Wine, Proton or PortProton was found. Install one, or choose a tool in Settings > Run." | See [Run on Linux and macOS](run-linux-macos.md). |
+| After **Play This Room**, a game error such as "global variable name 'darkzone' index (100115) not set before reading it." | The game skipped the rooms that set its globals, so the room cannot run on its own. Many games set them only after a new game starts or a save loads. Run the game with **Run Game** and walk to the room, or start from a room that sets these globals itself. |
 | The game has no music or text | Folders it needs may sit beside the game folder. See [Files and folders to link](run-settings.md#files-and-folders-to-link). |
 
 ## See also

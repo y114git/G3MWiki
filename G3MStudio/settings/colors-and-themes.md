@@ -8,7 +8,7 @@ There is one built-in theme (dark, green accent). You change it color by color, 
 
 | Control | What it does |
 | --- | --- |
-| Label | The color name from the tables below. |
+| Label | The color name from the tables below. Rest the pointer on the row to see where the color shows. |
 | Swatch | Shows the color in use. Click it to open the color picker. |
 | Text box | Holds `#RRGGBB`, or `#AARRGGBB` when the color is transparent (`AA` is the transparency, `FF` is solid). A valid code applies after you stop typing for about half a second, or when you leave the box. A text that is not a color goes back to the color in use. |
 | **Reset** | Removes your color and returns to the theme color. Disabled while the color is not changed. |
