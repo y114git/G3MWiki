@@ -4,13 +4,13 @@ Release notes for every version are on the GitHub releases page of G3MStudio: `h
 
 ## Find your version
 
-**Help > About G3MStudio** shows the version. **Help > Copy Diagnostics** copies the version information for a report. The version in this documentation is 1.1.1.
+**Help > About G3MStudio** shows the version. **Help > Copy Diagnostics** copies the version information for a report. The version in this documentation is 1.2.0.
 
 ## Update
 
 **Help > Check for Updates...** offers a newer release (see [Updating](../getting-started/updating.md)). Only stable releases are offered unless **Settings > Files > Also offer pre-releases when checking for updates** is on. A lower version is never offered. G3MStudio never checks on its own.
 
-## 1.1.1
+## 1.2.0
 
 ### Sprites and import
 
