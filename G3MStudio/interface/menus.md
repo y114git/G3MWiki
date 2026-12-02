@@ -73,7 +73,7 @@ Visible with the image editor in front. All items are image editor commands. Sub
 | View | Grid, Mirror Left-Right, Mirror Top-Bottom, Tile Preview, Onion Skin, Zoom In, Zoom Out, Fit, Actual Size (1:1) |
 | Frames | Previous, Next, Duplicate Frame, Delete Frame, Play |
 | Selection | Select All, Select None, Invert Selection, Expand or Shrink Selection..., Copy, Cut, Paste, Clear, Fill Selection, Stroke Selection... |
-| Transform | Flip Horizontally, Flip Vertically, Rotate 90 Degrees Clockwise, Rotate 90 Degrees Anticlockwise, Rotate by Angle..., Resize Image..., Skew... |
+| Transform | Flip Horizontally, Flip Vertically, Rotate 90 Degrees Clockwise, Rotate 90 Degrees Anticlockwise, Rotate by Angle..., Free Transform, Resize Image..., Skew... |
 | Adjust | Hue, Saturation, Brightness, Contrast..., Invert Colours, Posterize..., Greyscale..., Dither..., Outline with Primary Colour, Blur... |
 | Canvas | Resize Canvas..., Crop to Selection, Trim to Content |
 | Layers | New Layer, Delete Layer, Duplicate Layer, Move Layer Up, Move Layer Down, Merge Layer Down, Show or Hide Layer, Lock or Unlock Layer, Rename Layer |

@@ -24,8 +24,23 @@ Dialogs that ask for numbers have **OK** and **Cancel**. Commands work on the se
 | **Flip horizontally**, **Flip vertically** | None. |
 | **Rotate 90 degrees clockwise**, **Rotate 90 degrees anticlockwise** | None. |
 | **Rotate by angle...** | **Angle** -360 to 360, default 45. |
+| **Free transform** (`Shift+T`) | None. A box with handles appears around the selection, or around the whole layer when nothing is selected (see below). |
 | **Resize image...** | The [Resize dialog](resize-and-fit.md). The plain form has **Width** and **Height**, 1 to 4096. |
 | **Skew...** | **Angle** -80 to 80, default 20. A skew that would make the picture wider than 4096 pixels is refused with `The skew would make the picture wider than 4096 pixels.` |
+
+### Free transform
+
+**Free transform** puts a box with eight handles around the selected pixels. Without a selection it takes the whole layer, and the canvas keeps its size.
+
+| Action | Result |
+|---|---|
+| Drag a corner or side handle | Resizes. `Shift` keeps the ratio, `Alt` resizes about the centre. The far side stays put. |
+| Drag outside the box | Turns it about its centre in whole degrees. `Shift` turns in steps of 15 degrees. |
+| Drag inside the box, or press the arrow keys | Moves it. Arrows move by 1 pixel, `Shift` by 8. |
+| `Enter`, a double click inside, `Shift+T` again, or another tool | Applies it as one undoable edit. |
+| `Escape` | Puts the pixels back as they were. |
+
+The picture shows the real result while you drag, and the size and angle show next to the pointer. The pointer shape shows what a drag does at that spot. With **Smooth** on, a new size blends the pixels; otherwise they keep hard edges. Another image command (a flip, a fill) applies the box first, so it becomes its own step.
 
 ## Adjust
 

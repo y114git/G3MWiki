@@ -24,6 +24,12 @@ Release notes for every version are on the GitHub releases page of G3MStudio: `h
 - Bugfix: A sprite folder whose pictures still carry an old name imports its frames by number.
 - Bugfix: A broken `.json` among loose files refuses only its own resource, and a `gml_...` file for a code entry the game does not have is refused instead of becoming a script.
 
+### Image editor and rooms
+
+- Addition: **Free transform** (`Shift+T`) in the image editor: drag the handles to resize the selection or the layer, drag outside the box to turn it, drag inside to move it. You see the result while dragging. See [Free transform](../graphics/image-menus.md#free-transform).
+- Improvement: In the room editor the pointer shows what a drag does, a drag just outside a corner turns the selection, the angle, size or move shows next to the pointer, and `Escape` cancels a drag. See [Room canvas](../world/room-canvas.md).
+- Bugfix: Moving a rotated instance in the room editor shows it where it will land.
+
 ### Settings and closing
 
 - Addition: The close prompt has **Don't save**: it closes without the edits, and they do not come back from the journal. See [Saving](../projects/saving.md#closing-with-unsaved-changes).

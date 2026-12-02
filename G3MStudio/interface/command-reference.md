@@ -407,6 +407,7 @@ Conditions: "data file open" means any data file is loaded. "sound in front or s
 | `img.rotateCw` | Rotate 90 Degrees Clockwise |  | image editor in front |
 | `img.rotateCcw` | Rotate 90 Degrees Anticlockwise |  | image editor in front |
 | `img.rotate` | Rotate by Angle... |  | image editor in front |
+| `img.freeTransform` | Free Transform | `Shift+T` | image editor in front |
 | `img.scale` | Resize Image... |  | image editor in front |
 | `img.skew` | Skew... |  | image editor in front |
 | `img.adjust` | Hue, Saturation, Brightness, Contrast... |  | image editor in front |

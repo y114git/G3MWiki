@@ -43,7 +43,8 @@ Messages: `This room has no instance layer. Add one in the layers panel first.` 
 | Click empty space, drag | Draws a selection rectangle (marquee). |
 | Drag selected elements | Moves them. A plain click on one of several selected elements keeps the group for a drag and narrows to that element when released without moving. |
 | Drag a corner or edge handle | Scales the selected instances. `Shift` keeps the ratio, `Alt` scales from the centre. |
-| Drag the round handle above the box | Rotates the selected instances in whole degrees. With **Snap** on or `Shift` held, in steps of 15 degrees. |
+| Drag the round handle above the box, or just outside a corner | Rotates the selected instances in whole degrees. With **Snap** on or `Shift` held, in steps of 15 degrees. |
+| `Escape` during a drag | Cancels it: the instances stay where they were. |
 | `Alt`+drag from an instance | Paints copies of that instance along the path. One undo step. |
 | Drag a view outline | Moves or resizes that view's camera (the view must be enabled in the room). |
 | Pan button drag (middle unless changed in [Image editor settings](../settings/image.md)), or `Space` and drag | Pans. |
@@ -54,7 +55,7 @@ Messages: `This room has no instance layer. Add one in the layers panel first.` 
 
 Guide lines are part of the view only. They are not stored in the room. When you drag elements, the origin of the first selected element snaps to a guide within 8 screen pixels, whether **Snap** is on or off.
 
-Moving, scaling, rotating and the other gestures are each one undoable edit. Handles appear only with the **Select** tool.
+Moving, scaling, rotating and the other gestures are each one undoable edit. Handles appear only with the **Select** tool. The pointer changes over a handle, beside a corner and over a selected element to show what a drag does there. While you drag, the move in pixels, the scale in percent or the angle shows next to the pointer.
 
 ## Keys
 

@@ -85,11 +85,12 @@ These commands run only while an image editor tab is in front. Every one can be 
 | Invert Selection | `Ctrl+I` |
 | Copy, Cut, Paste | `Ctrl+C`, `Ctrl+X`, `Ctrl+V` |
 | Clear | `Delete` |
+| Free Transform | `Shift+T` |
 | New Layer | `Ctrl+Shift+N` |
 | Undo, Redo | `Ctrl+Z`, `Ctrl+Y` (redo also `Ctrl+Shift+Z`) |
 | Apply | `Ctrl+S` (the Save key, while edits wait) |
 | Rename layer | `F2` (renames the layer here, not the sprite) |
-| All other commands (transforms, adjustments, layer commands, **Discard Image Edits**, **Go to Original Resource**) | - |
+| All other commands (the other transforms, adjustments, layer commands, **Discard Image Edits**, **Go to Original Resource**) | - |
 
 The tool keys are in the table above. Keys listed as 1 and 2 are the number row keys. The editor shows the current key in the tooltip of each button. A key does nothing while a text box or number box has the focus.
 
