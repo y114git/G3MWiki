@@ -12,6 +12,8 @@ It finds:
 - objects, rooms, sprites, tile sets, fonts, sounds, texture page items and particle systems that point at something that does not exist
 - a parent chain of objects that loops back on itself
 
+**Settings > Files > Check the data file for broken links before Save and Save As** runs this check before each save that writes the data file. When it finds problems, it lists them in the Problems panel and asks whether to save anyway. If the check itself fails, the save goes on.
+
 ## Repair Data File...
 
 **Tools > Repair Data File...** asks first. The question says what it changes: broken links between code, scripts, functions, rooms and sounds are fixed, code entries are put back in parent-before-child order, missing code locals are added, and the variable counters are set. It also restores the version branch of 2023.6 LTS files whose branch was lost.

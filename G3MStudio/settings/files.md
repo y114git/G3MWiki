@@ -2,13 +2,14 @@
 
 ![The Files page of Settings with backups, startup mode and lost file options](../images/settings-files.png)
 
-The **Files** category covers backups, closing with unsaved changes, the window position, pre-releases in the update check, what happens at start, how G3MStudio finds a data file that moved, the file type association and the projects folder.
+The **Files** category covers backups, the check before saving, closing with unsaved changes, the window position, pre-releases in the update check, what happens at start, how G3MStudio finds a data file that moved, the file type association and the projects folder.
 
 ## Controls
 
 | Label | Control | Default | Allowed values | Saved as |
 | --- | --- | --- | --- | --- |
 | **Backups of the data file (1 to 100)** | Number | 3 | 1 to 100 | `backupCount` |
+| **Check the data file for broken links before Save and Save As** | Checkbox | Off | On, off | `checkBeforeSave`. On: before the data file is written, G3MStudio runs the same check as **Tools** > **Check Data File** and lists the problems in the Problems panel. If it finds any, it asks before saving. A project save that does not write the data file skips the check. See [Check and repair the data file](../code/data-check-and-repair.md). |
 | **Ask before closing with unsaved changes** | Checkbox | On | On, off | `askOnClose`. Off: closing keeps the changes in the journal without asking. |
 | **Open the window where it was closed** | Checkbox | On | On, off | `rememberWindow`. A window mostly off screen is not restored. |
 | **Also offer pre-releases when checking for updates** | Checkbox | Off | On, off | `updatePrereleases`. Off: **Help** > **Check for Updates...** offers stable releases only. A version lower than the running one is never offered. See [Update settings and channels](updates.md). |
@@ -35,7 +36,7 @@ The three lost-file options work together when a remembered data file is gone. S
 
 ## Restore defaults
 
-Resets **Backups of the data file (1 to 100)**, **Ask before closing with unsaved changes**, **Open the window where it was closed** and **Also offer pre-releases when checking for updates**. It leaves the start and lost-file rows and the folder alone.
+Resets **Backups of the data file (1 to 100)**, **Check the data file for broken links before Save and Save As**, **Ask before closing with unsaved changes**, **Open the window where it was closed** and **Also offer pre-releases when checking for updates**. It leaves the start and lost-file rows and the folder alone.
 
 ## See also
 

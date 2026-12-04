@@ -112,6 +112,7 @@ The other `image` keys are the remembered values of the Resize and Import Sheet 
 | Key | Default | Allowed |
 | --- | --- | --- |
 | `backupCount` | 3 | 1 to 100 |
+| `checkBeforeSave` | false | true, false |
 | `askOnClose` | true | true, false |
 | `rememberWindow` | true | true, false |
 | `updatePrereleases` | false | true, false |

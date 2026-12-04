@@ -36,7 +36,7 @@ Replace Audio keeps the flags. A sound made from a file, or generated audio of a
 
 ## Embedded Audio
 
-**Embedded Audio** in the Explorer lists the raw audio entries of the data file. Several sounds can play one entry. Each entry opens in a tab with a player, **Replace Audio...** and **Export Audio...**. Replacing an entry updates the length of every sound that plays it.
+**Embedded Audio** in the Explorer lists the raw audio entries of the data file. Several sounds can play one entry. Each entry opens in a tab with a player, **Replace Audio...** and **Export Audio...**. Replacing an entry updates the length of every sound that plays it. Deleting a sound also deletes its embedded entry when no other sound plays it, and undo brings both back.
 
 ## Audio Groups window
 
