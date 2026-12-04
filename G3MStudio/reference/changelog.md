@@ -4,11 +4,32 @@ Release notes for every version are on the GitHub releases page of G3MStudio: `h
 
 ## Find your version
 
-**Help > About G3MStudio** shows the version. **Help > Copy Diagnostics** copies the version information for a report. The version in this documentation is 1.2.0.
+**Help > About G3MStudio** shows the version. **Help > Copy Diagnostics** copies the version information for a report. The version in this documentation is 1.2.1.
 
 ## Update
 
 **Help > Check for Updates...** offers a newer release (see [Updating](../getting-started/updating.md)). Only stable releases are offered unless **Settings > Files > Also offer pre-releases when checking for updates** is on. A lower version is never offered. G3MStudio never checks on its own.
+
+## 1.2.1
+
+It uses G3MLib 1.1.9, .NET 10 and Avalonia 12.2.1.
+
+### Saving and memory
+
+- Addition: **Settings > Files > Check the data file for broken links before Save and Save As** (off by default) lists problems in the Problems panel and asks before the save goes on. See [Check and repair the data file](../code/data-check-and-repair.md).
+- Improvement: An open file takes much less memory. Embedded audio waits in a temporary file until it is played or exported, code takes less room, and sprite, font, tile set and sequence tabs keep only their own frames. DELTARUNE chapter 5 uses about 355 MB after opening instead of 509 MB. See [Storage and groups](../audio/storage-and-groups.md).
+- Improvement: Editing code or a property updates Find Usages and the other reference lists for the changed resources only.
+- Bugfix: Closing or reopening a file waits for checks and other background work. Reopening a file that was being saved opens the saved file.
+- Bugfix: The journal keeps a copy and warns when replaying it drops edits.
+
+### Sounds, sprites and projects
+
+- Addition: Sound properties show the **Data Length** of the embedded audio.
+- Bugfix: Deleting a sound also deletes the embedded audio only that sound plays, and the other sounds keep playing their own audio.
+- Bugfix: **Sprite > Replace Frames from Files...** splits a `_stripN` picture into frames unless it is named like the sprite being replaced, keeps a picture named like another sprite as one frame, and refuses a different number of pictures for trimmed frames.
+- Bugfix: In a project, resources created or deleted from the list are written to the project files.
+- Bugfix: Delta projects follow the new game file when it is overwritten.
+- Bugfix: Plugin choices are kept while plugins are switched off.
 
 ## 1.2.0
 
