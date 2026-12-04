@@ -43,7 +43,7 @@ Changing the data location asks **How should G3M use this folder?** with **Copy 
 | Audio | **Change Startup Sound** / **Remove Startup Sound** | Pick or remove the startup sound. | |
 | Styling | **Border Radius** | Corner rounding from 0 to 999 px. Border thickness does not change. | 7 px |
 | Colors | **Background Color:**, **Elements Color:**, **Border Color:**, **Custom hover color:**, **Custom select color:**, **Main Text Color:**, **Secondary Text Color:** | Each has a **Select color** button and accepts a hexadecimal value. An empty value uses the theme color. | Empty |
-| Advanced | **Disable Discord Rich Presence** | Stop G3M from publishing activity to Discord. | Off |
+| Advanced | **Disable Discord Rich Presence** | Stop G3M from publishing activity to Discord. When the setting is off, your Discord status shows G3M with a **Download G3M** button. | Off |
 
 ![Appearance settings tab](../images/settings-appearance.png)
 
