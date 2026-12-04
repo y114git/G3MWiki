@@ -19,7 +19,7 @@ foreach (var use in index.FindVariableUsages("score"))
 }
 ```
 
-`Build` accepts an `IProgress<BatchProgress>` and a `CancellationToken`. `FindUsages(target)` returns every `Reference` to a resource object, `FindVariableUsages(name)` and `FindFunctionUsages(name)` search by name, and `FindUsages(target, ownerType, member)` yields lazily. After an edit, `Update(changedOwners)` refreshes only those owners instead of rebuilding the index. `ReferenceCount` and `Data` describe the index.
+`Build` accepts an `IProgress<BatchProgress>` and a `CancellationToken`. `FindUsages(target)` returns every `Reference` to a resource object, `FindVariableUsages(name)` and `FindFunctionUsages(name)` search by name, and `FindUsages(target, ownerType, member)` yields lazily. After an edit, `Update(changedOwners)` refreshes only those owners instead of rebuilding the index. It also finds owners that were added to or removed from a list of the model without being named, and a cancelled update leaves its owners for the next one. `TryUpdate(changedOwners)` does the same and returns false when one of the given objects is not an owner the index knows, so the caller can build the index again. `ReferenceCount` and `Data` describe the index.
 
 `Reference(Target, Owner, Holder, Member, InstructionOffset = -1)` is a record struct. `OwnerName` is the name of the owning resource. `InstructionOffset` is set for a use inside code.
 
