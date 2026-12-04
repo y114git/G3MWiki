@@ -83,7 +83,7 @@ The model has one class per chunk (`GameMakerChunkROOM`, `GameMakerChunkSPRT`, a
 
 Any of them can be `null` when the file has no such chunk.
 
-An embedded audio entry of 64 KiB or more is copied to a private temporary file during the read and stays there until its `Data` is read. The source file is not kept open. `DataLength` gives the size without reading the bytes. Writing the model streams the entry from the temporary file. Disposing the model deletes the file, so dispose it when you are done with it.
+An embedded audio entry of 64 KiB or more is copied to a private temporary file during the read and stays there until its `Data` is read. The source file is not kept open. `DataLength` gives the size without reading the bytes. Writing the model streams the entry from the temporary file. Disposing the model deletes the file, so dispose it when you are done with it. The file takes space on the drive of the temporary folder: a read leaves at least 1 GiB free there and keeps the audio that does not fit in memory, and a drive that fills up during the read makes the rest of the audio load into memory.
 
 Version helpers: `IsGameMaker2()`, `IsVersionAtLeast(major, minor = 0, release = 0, build = 0)`, `IsNonLTSVersionAtLeast(...)`, `IsLTSBranch()`, `IsYYC()`, `SetGMS2Version(...)` and `SetLTS(isLTS, source = null)`. `GeneralInfo.BranchSource` names the chunk that decided the LTS branch while reading. `data.ToolInfo.DecompilerSettings` holds the decompiler settings used by [GML editing](gml.md).
 
