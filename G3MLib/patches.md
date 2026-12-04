@@ -57,6 +57,8 @@ if (!applied.Success)
 
 `allowXdeltaFallback` defaults to false and controls trying the embedded binary alternative first. `verifyModifiedHash` defaults to true; retain normal checking unless the host has a specific, documented reason to change it. The check compares the output with the manifest's modified hash only when `allowXdeltaFallback` is also true, so with the default `false` it has no effect. Resource reconstruction and binary reproduction have different guarantees.
 
+A resource that fails to import makes the whole apply fail, and the output is not written. `Warnings` names the resource and the reason. Deletions in the patch run together once every other resource type is imported and before code is compiled, so a resource is deleted when nothing outside the patch's own deletions still uses it. If the output hash differs and the binary fallback also fails, the reconstructed output is kept and the result carries both warnings.
+
 The output can include external audio groups. Test it with the corresponding runner and resources rather than assuming the main `.win` file is the whole game.
 
 Create, validate, and apply accept an optional `cancellationToken` as their last parameter. A cancelled apply keeps an existing output as it was. See [Cancellation and threading](cancellation-and-threading.md).

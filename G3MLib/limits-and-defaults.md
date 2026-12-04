@@ -63,7 +63,7 @@ The library has no application window, no game launcher and no xdelta executable
 | Stale temporary files | Files of the same target older than one day are removed at the first write of that target in the process. |
 | Symlinked target | Written through, so the link stays. |
 | Output folder | `GameMakerIO.WriteAsync` to a path does not create a missing folder. `PatchInputService.WriteDataFile`, `G3MProjectService.Build`, patch archive writes and `G3MProjectService.Export` create it. |
-| Cache schema | `G3MCacheManifest.CurrentSchema` is 5. |
+| Cache schema | `G3MCacheManifest.CurrentSchema` is 6. |
 
 ## Compiler diagnostics
 
