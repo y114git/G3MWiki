@@ -21,6 +21,9 @@ It uses G3MLib 1.1.9, .NET 10 and Avalonia 12.2.1.
 - Improvement: Editing code or a property updates Find Usages and the other reference lists for the changed resources only.
 - Bugfix: Closing or reopening a file waits for checks and other background work. Reopening a file that was being saved opens the saved file.
 - Bugfix: The journal keeps a copy and warns when replaying it drops edits.
+- Bugfix: Opening a big file no longer freezes G3MStudio for seconds while the sprite preview draws.
+- Bugfix: A code tab no longer crashes its live check when the file closes during the check, for example on **Save As**.
+- Bugfix: A cut-off data file (an unfinished download or copy) fails to open with the usual message and is not sent as a crash report.
 
 ### Sounds, sprites and projects
 
@@ -29,6 +32,9 @@ It uses G3MLib 1.1.9, .NET 10 and Avalonia 12.2.1.
 - Bugfix: **Sprite > Replace Frames from Files...** splits a `_stripN` picture into frames unless it is named like the sprite being replaced, keeps a picture named like another sprite as one frame, and refuses a different number of pictures for trimmed frames.
 - Bugfix: In a project, resources created or deleted from the list are written to the project files.
 - Bugfix: Delta projects follow the new game file when it is overwritten.
+- Bugfix: Changing a sprite's size or margins in **Properties** rebuilds the collision masks that no longer fit, so the file can still be saved.
+- Bugfix: The empty-data mark of a shader's PSSL and Cg data can no longer be cleared on data that has no bytes, which made the file impossible to save.
+- Bugfix: A project whose texture folder is missing a page shows why it cannot be built.
 - Bugfix: Plugin choices are kept while plugins are switched off.
 
 ## 1.2.0
