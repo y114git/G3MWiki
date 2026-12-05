@@ -24,6 +24,7 @@ It uses G3MLib 1.1.9, .NET 10 and Avalonia 12.2.1.
 - Bugfix: Opening a big file no longer freezes G3MStudio for seconds while the sprite preview draws.
 - Bugfix: A code tab no longer crashes its live check when the file closes during the check, for example on **Save As**.
 - Bugfix: A cut-off data file (an unfinished download or copy) fails to open with the usual message and is not sent as a crash report.
+- Bugfix: More edits work on a data file whose resource lists have empty slots: UI layers, texture page fitting, sprites from an area, extension functions, new sprites and code entries.
 
 ### Sounds, sprites and projects
 
