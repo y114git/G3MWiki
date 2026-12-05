@@ -70,7 +70,7 @@ Always pass explicit outputs in scripts.
 
 ## Interactive prompt
 
-Start the CLI without arguments. It prints `G3MTool (CLI) - 1.3.7 - by Y114` and `Type 'help' for available commands or 'exit' to quit`, then the prompt `(G3MTool) `.
+Start the CLI without arguments. It prints `G3MTool (CLI) - 1.3.9 - by Y114` and `Type 'help' for available commands or 'exit' to quit`, then the prompt `(G3MTool) `.
 
 | Input | Effect |
 | --- | --- |

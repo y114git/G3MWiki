@@ -58,7 +58,11 @@ Resource patching rebuilds resources and can serialize them differently. Compare
 
 ## Can I clear the cache?
 
-Yes, when no operation uses it. It holds analysis files (`.g3mcache`), not your DATA or patches. A stale entry is ignored when the source file size or MD5 changed.
+Yes, when no operation uses it. It holds analysis files (`.g3mcache`), not your DATA or patches. A stale entry is ignored when the source file size or MD5 changed. Caches written before 1.3.9 (CLI) and 1.0.9 (GUI) use an older layout and are rebuilt once.
+
+## Why does reading a big DATA file use space in the temporary folder?
+
+Embedded sounds of 64 KiB or more stay in a temporary file until an operation needs their bytes, so a DATA file with much audio takes far less memory. On Windows the file is `g3mlib-audio-<id>.tmp` in the system temporary folder and is deleted when the DATA file is closed, also after a crash. On Linux and macOS it has no name in the folder, and its space is freed when the DATA file is closed. A read leaves at least 1 GiB free on that drive; audio that does not fit, or a temporary folder that cannot be written, keeps the audio in memory.
 
 ## Can the CLI read a configuration file or environment variable?
 

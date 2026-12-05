@@ -1,6 +1,6 @@
 # Graphical application
 
-The graphical application (`G3MToolGUI.exe` on Windows, `G3MToolGUI` on Linux and macOS, version 1.0.7) is one window. You choose an operation, fill in file paths, press the run button, and read the result in the Activity panel. It runs the same G3MLib operations as the [command-line application](commands/README.md), with its own file naming rules (see [Differences from the CLI](#differences-from-the-cli)).
+The graphical application (`G3MToolGUI.exe` on Windows, `G3MToolGUI` on Linux and macOS, version 1.0.9) is one window. You choose an operation, fill in file paths, press the run button, and read the result in the Activity panel. It runs the same G3MLib operations as the [command-line application](commands/README.md), with its own file naming rules (see [Differences from the CLI](#differences-from-the-cli)).
 
 The window starts at 850 x 680 pixels and cannot be made smaller than 760 x 560. It has no menu bar, no keyboard shortcuts of its own, and no drag and drop: paths are typed, pasted, or chosen with **Browse** and **Add files**. Inside dialogs, `Enter` presses the default button and `Esc` the cancel button.
 
@@ -24,7 +24,7 @@ The window starts at 850 x 680 pixels and cannot be made smaller than 760 x 560.
 
 | Control | Behavior |
 | --- | --- |
-| `G3MTool (GUI) - 1.0.7` | Application version (top left) |
+| `G3MTool (GUI) - 1.0.9` | Application version (top left) |
 | **Y114** link (the line `Made by Y114 with` and a heart symbol) | Opens https://y114.space in the default browser |
 | Boosty, Telegram, Discord icon buttons (top right, tooltips `Boosty`, `Telegram`, `Discord`) | Open https://boosty.to/y114, https://t.me/y_maintg, https://discord.gg/2MFdvFfD9a. If the browser cannot be started, Activity shows `Could not open link: <reason>` |
 
