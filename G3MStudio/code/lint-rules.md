@@ -8,7 +8,8 @@ While you type, G3MStudio checks the code of the tab in front and marks problems
 - **Turn single checks off.** **Settings > Code editor > Code checks** has one box per rule below. Clear **Deprecated functions**, for example, and G3M107 no longer shows in any tab.
 - **Code check.** When the parse finds no error, the lint rules below run on the same text. On text the parser rejects they wait, because they read brackets and statements.
 - **Compile on save.** **Save changes** compiles the text. Compile errors replace the live findings until the next edit. The warnings and hints come back after the usual pause.
-- Entries longer than 200000 characters, and the assembly view, are not checked while typing.
+- **Check all code after opening a file.** With **Settings > Code editor > Check all code after opening a file** on (it is off by default), every code entry of the open file goes through the same check in the background, so the Problems panel lists the problems of entries nobody opened. The links of the data file are checked as **Tools > Check Data File** does. The status bar shows `Checking code {done}/{total}`. It runs on a few low priority threads (half of the processors, at most four), one entry at a time. An edit checks the entries it touches again, and every entry is checked again when the names the code can use change (resources, nicknames, declarations in other entries). An entry that is open in a code tab is left to its tab. Closing the file, opening another one or turning the setting off stops it.
+- Entries longer than 200000 characters, and the assembly view, are not checked while typing. The check of all code skips the long entries too.
 - The check is also run again when the index of names from other entries finishes building, so a name declared in another script is not reported while the index is still loading.
 
 The checks report only what they are sure of. A name they cannot judge is left alone.

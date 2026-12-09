@@ -9,6 +9,7 @@ The status bar runs along the bottom of the main window. This page lists each it
 | Status message | Left, takes the free width | Always | The current state. Starts as "Ready". Long text is cut with `...`; the tooltip shows it whole. Screen readers announce changes politely. |
 | Asset ID | Right | While a tab of a resource is in front | "ID {index}": the number of the open resource inside its list, counted from 0. |
 | Memory | Right | Always | "Memory {used}", in MB, or in GB with one decimal from 1 GB. In low-memory mode: "Memory {used}, low-memory mode". |
+| Code check | Right | While **Check all code after opening a file** runs | "Checking code {done}/{total}": the entries checked so far and the entries to check. It disappears when the check is done. See [Code checks and lint rules](../code/lint-rules.md#when-checks-run). |
 | Run state | Right | While a game was started, or after a crash | "Preparing run...", "Running: {name}", "Stopping game...", or "Game crashed (code {code})". Shown in the accent colour. |
 | Project button | Right | While a data file is open | The sync state of the project. A button. |
 | Notifications button | Far right | Always | **Notifications**, or **Notifications ({count})** with unread messages. Opens the list. See [Notifications](notifications.md). |
