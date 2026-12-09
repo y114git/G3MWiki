@@ -1,6 +1,17 @@
 # Scripts and ScriptGlobals
 
-`.csx` scripts run through `ScriptRunner` against a `ScriptGlobals` object. Every host (a command line tool, a GUI, a project import) uses the same runner, so a script sees the same members everywhere. Scripts written for UndertaleModTool are translated before they compile.
+`.csx` scripts run through `ScriptRunner` against a `ScriptGlobals` object. Every host (a command line tool, a GUI, a project import) uses the same runner, so a script sees the same members everywhere. Scripts written for UndertaleModTool (UTMT) are translated before they compile.
+
+## UTMT scripts
+
+`UTMTScriptTranslator` rewrites the names of a script before it compiles: `UndertaleModLib` becomes `G3MLib.DataFile`, `Underanalyzer` becomes `G3MLib.Analyzer`, `undertaleData` becomes `gameMakerData`, and every other identifier that starts with `Undertale` gets the prefix `GameMaker`. The same rewrite applies to files a script pulls in with `#load`, and `using UndertaleModTool;` keeps working (it points at `G3MLib.DataFile.Scripting`). UTMT's own types of that namespace are its WPF window, so only the `using` line is kept.
+
+- `Newtonsoft.Json` is referenced, so scripts that read JSON as they do in UTMT compile.
+- `ExePath` is the folder above the nearest folder named `Scripts` over the script, which is the layout of UTMT (`<program folder>/Scripts`). A script outside such a folder gets its own folder. This applies when the `ScriptGlobals` is created with a script path.
+- A script that builds its own window with Windows Forms, WPF or `System.Drawing` cannot run. The compile error then starts with a plain sentence that says so, followed by the compiler messages (the first 20).
+- `GameMakerRoom.Layers` is an empty list, not `null`, in a data file from before GameMaker Studio 2, as in UTMT. A script can loop over the layers of any room.
+
+Of the 110 stock scripts that ship with UTMT, 100 compile. Three need UTMT's own Windows UI (`ExportAllRoomsToPNG`, `ImportGraphicsAdvanced`, `FontEditor`). Seven use members that current UTMT does not have either, so they fail there too (`DeltaHATE`, `13_To_14`, `14_To_16`, `FindUnusedStrings`, `RemoveUnusedSounds`, `DeltaruneClearShaderData`, `ScaleAllTextures`).
 
 Both types are in `G3MLib.DataFile.Scripting`.
 
@@ -72,7 +83,7 @@ Error texts:
 | `DataFilePath`, `OutputDir`, `InputDir` | Paths the host sets. Empty strings by default. |
 | `ScriptPath` | Full path of the running script. A nested script sets its own path while it runs. |
 | `ScriptRootPath` | Nested scripts must stay inside this folder. When unset, the folder of the first script that runs. |
-| `ExePath` | Defaults to `AppContext.BaseDirectory`. |
+| `ExePath` | The folder above the nearest `Scripts` folder over the script, else the script's folder (`ScriptGlobals.ExePathFor(scriptPath)`). `AppContext.BaseDirectory` when the `ScriptGlobals` has no script path. |
 | `CanSave`, `IsAppClosed` | Host flags. |
 | `Highlighted`, `Selected` | Set by `ChangeSelection`. |
 | `Verbose` | Virtual, `false` by default. |

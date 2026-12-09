@@ -16,6 +16,8 @@ using var data = GameMakerIO.Read(input,
 
 The warning callback receives the message and an `isImportant` flag. Keep both available if your interface distinguishes warnings that require attention from other reader messages. After the read, `data.LoadWarnings` holds every warning and `data.MayLoseDataOnSave` tells whether writing could lose data. See [Data integrity](data-integrity.md#read-warnings).
 
+A file that is not a data file makes the read throw an `IOException` with a plain message. The message says what the file is: a zip archive or `.g3mpatch`, another archive, an xdelta patch, a program, a file that is empty or too short, or something else. It also says to pick `data.win` (or `game.unx`, `game.ios`, `data.droid`). A file whose FORM chunk claims more bytes than the file holds gets a message that the file is cut short and damaged. The texts are in `DataFileErrors`. When the object counting pass found damage first, a later read error also carries the counting error, which points at the damaged chunk.
+
 Retain warning information. Some unusual or unsupported files can produce warnings or throw during parsing. Hiding a warning does not make a later write valid.
 
 `GameMakerData.CreateNew()` and `CreateNew2026LTS()` create an empty data file in memory.
@@ -81,7 +83,7 @@ The model has one class per chunk (`GameMakerChunkROOM`, `GameMakerChunkSPRT`, a
 | `TexturePageItems`, `EmbeddedTextures`, `EmbeddedImages`, `EmbeddedAudio` | Texture and audio payloads |
 | `GlobalInitScripts`, `GameEndScripts` | Global script lists |
 
-Any of them can be `null` when the file has no such chunk.
+Any of them can be `null` when the file has no such chunk. `GameMakerRoom.Layers` is the exception: it is an empty list in a file from before GameMaker Studio 2, and writing such a room as a `.yy` file throws `NotSupportedException`.
 
 An embedded audio entry of 64 KiB or more is copied to a private temporary file during the read and stays there until its `Data` is read. The source file is not kept open. `DataLength` gives the size without reading the bytes. Writing the model streams the entry from the temporary file. Disposing the model deletes the file, so dispose it when you are done with it. The file takes space on the drive of the temporary folder: a read leaves at least 1 GiB free there and keeps the audio that does not fit in memory, and a drive that fills up during the read makes the rest of the audio load into memory.
 

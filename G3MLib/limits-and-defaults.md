@@ -46,7 +46,7 @@ The library has no application window, no game launcher and no xdelta executable
 | `CodeImportGroup.ThrowOnNoOpFindReplace` | `false` |
 | `CodeImportGroup.GameMakerEventActions` | `false` |
 | `ScriptRunner.RunAsync` timeout | none (`null`) |
-| `ScriptGlobals.ExePath` | `AppContext.BaseDirectory` |
+| `ScriptGlobals.ExePath` | The folder above the nearest `Scripts` folder over the script, else the script's folder. `AppContext.BaseDirectory` without a script path. |
 | `ScriptGlobals.Verbose` | `false` |
 | `GameMakerData.ShortCircuit` | `true` |
 | `ModdingMetadata.ToolName` | `G3MLib` |
@@ -63,7 +63,7 @@ The library has no application window, no game launcher and no xdelta executable
 | Stale temporary files | Files of the same target older than one day are removed at the first write of that target in the process. |
 | Symlinked target | Written through, so the link stays. |
 | Output folder | `GameMakerIO.WriteAsync` to a path does not create a missing folder. `PatchInputService.WriteDataFile`, `G3MProjectService.Build`, patch archive writes and `G3MProjectService.Export` create it. |
-| Cache schema | `G3MCacheManifest.CurrentSchema` is 8. |
+| Cache schema | `G3MCacheManifest.CurrentSchema` is 9. |
 
 ## Compiler diagnostics
 
