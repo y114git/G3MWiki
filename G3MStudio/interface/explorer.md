@@ -6,7 +6,7 @@ The Explorer is the panel on the left that lists everything in the open data fil
 
 From top to bottom:
 
-1. **Title row.** The name of the data file, then the view button (**Types** or **Folders**) and the **Sort and filter** button.
+1. **Title row.** The **Collapse All Types** button at the left (two chevrons pointing up), the name of the data file, then the view button (**Types** or **Folders**) and the **Sort and filter** button.
 2. **Filter box**, with the hint "Filter resources...".
 3. **Breadcrumb**, only while the list is narrowed to a folder, collection, saved search or Recent. See [Folders, collections and tags](explorer-organizing.md).
 4. **Tree**, a scrolling list of rows.
@@ -41,7 +41,7 @@ Each heading shows its entry count at the right. A heading with no entries has n
 
 - Click a heading, or press `Enter`, `Space` or `Right` on it, to open it. `Left` folds an open heading. `Left` on an entry moves to the heading above it.
 - Types start open. A type with more than 5000 entries starts folded when a file opens, because a very long list is slow to lay out. A filter opens every type that has a match. A click, or opening by hand, overrides this and the state is kept across files.
-- The right-click menu of a heading has **Expand All Types** and **Collapse All Types**.
+- The right-click menu of a heading has **Expand All Types** and **Collapse All Types**. The **Collapse All Types** button at the top left of the panel folds everything in one click: every type heading, **Data**, the **Quick Access** group and its lists, and the folders and collections.
 - A heading stays pinned at the top while you scroll through its entries. Click the pinned heading to fold it, or right-click it for its menu.
 - With the filter active, folding a heading hides it only until the filter changes.
 
