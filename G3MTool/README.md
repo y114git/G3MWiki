@@ -17,6 +17,7 @@ Supported DATA file extensions are `.win`, `.ios`, `.droid`, and `.unx`.
 | --- | --- |
 | Create and test a first patch | [Getting started](getting-started.md) |
 | Use the graphical application | [GUI guide](gui.md) |
+| Move over from DeltaPatcher or another xdelta patcher | [Coming from xdelta patchers](coming-from-xdelta-patchers.md) |
 | Run commands from scripts and CI | [Automation](automation.md) |
 | Look up an option, exit code, or message | [Command reference](commands/README.md) |
 | Process many inputs | [Batch operations](commands/patch.md#batch-operations) |

@@ -4,6 +4,7 @@
 - [Getting started](getting-started.md)
 - [Graphical application](gui.md)
 - [Use G3MTool in scripts](automation.md)
+- [Coming from xdelta patchers](coming-from-xdelta-patchers.md)
 - [FAQ](faq.md)
 
 ## Commands
