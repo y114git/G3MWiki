@@ -7,7 +7,7 @@ G3MStudio keeps every edit in an undo history and writes each one to a journal o
 | Command | Shortcut |
 |---|---|
 | **Edit > Undo** | **Ctrl+Z** |
-| **Edit > Redo** | **Ctrl+Y** |
+| **Edit > Redo** | **Ctrl+Y** or **Ctrl+Shift+Z** |
 
 Each workspace (open data file) has one undo stack. A new edit after an undo removes the redo steps. Undoing back to the point of the last save marks the file as unchanged again.
 
