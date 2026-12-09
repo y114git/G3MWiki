@@ -8,7 +8,7 @@ Command: **Mods > Compare Data Files...**
 
 1. With a file open it is the first file (the left side). Without one you pick both: "Choose the first data file", then "Choose the data file to compare with".
 2. G3MStudio compares them ("Comparing data files") and shows "Comparison done: {count} differences."
-   A resource counts as changed when anything it holds differs: properties, room layers, tiles, views and instances, object events, code, the audio bytes of a sound, font glyphs, collision masks and the pixels of a picture. A picture that only moved on the texture page is not a change. Sound data kept in a separate audio group file is compared too, when the file sits beside the data file.
+   A resource counts as changed when anything it holds differs: properties, room layers, tiles, views and instances, object events, code, the audio bytes of a sound, font glyphs, collision masks and the pixels of a picture. A picture that only moved on the texture page is not a change. Sound data kept in a separate audio group file is compared too, when the file sits beside the data file, and a sound that only moved to another entry of its group file counts as changed.
 3. The window **Compare Data Files: {left} and {right}** opens. It shows "{added} added, {removed} removed, {changed} changed. {shown} shown." or "The two files have no differences."
 
 Window controls:

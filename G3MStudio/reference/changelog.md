@@ -4,11 +4,35 @@ Release notes for every version are on the GitHub releases page of G3MStudio: `h
 
 ## Find your version
 
-**Help > About G3MStudio** shows the version. **Help > Copy Diagnostics** copies the version information for a report. The version in this documentation is 1.2.1.
+**Help > About G3MStudio** shows the version. **Help > Copy Diagnostics** copies the version information for a report. The version in this documentation is 1.2.2.
 
 ## Update
 
 **Help > Check for Updates...** offers a newer release (see [Updating](../getting-started/updating.md)). Only stable releases are offered unless **Settings > Files > Also offer pre-releases when checking for updates** is on. A lower version is never offered. G3MStudio never checks on its own.
+
+## 1.2.2
+
+It uses G3MLib 1.1.10, .NET 10 and Avalonia 12.2.1.
+
+### Code and Explorer
+
+- Addition: **Settings > Code editor > Check all code after opening a file** (off by default) checks every code entry and the links of the data file in the background and fills the Problems panel. Edits check the entries they touch again, and closing the file stops the check. See [Code checks and lint rules](../code/lint-rules.md#when-checks-run).
+- Addition: The **Collapse All Types** button at the top left of the Explorer folds every type, folder and collection in one click. See [Explorer](../interface/explorer.md).
+- Improvement: **Settings > Keyboard shortcuts** opens at once: the first rows show right away and the rest follow.
+- Improvement: The code toolbar is aligned, the buttons of the find box sit inside its frame, and the find box expander has a larger click target.
+
+### Sprites and pictures
+
+- Addition: The sprite, texture, tile set, font and image views zoom below 100%, down to 10%. See [Sprite editor](../graphics/sprite-editor.md).
+- Addition: **Edit > Replace Sprite Frame...** with a picture of another size asks how to place it: stretch it into the frame's spot, keep its pixels 1:1, or give the frame the picture's own size (and grow the sprite when it needs to). **Remember my choice** and **Settings > Files** keep the answer. A picture of the frame's size or of the full sprite size is placed as before, without asking. See [Pictures of another size](../graphics/sprite-frames.md#pictures-of-another-size).
+- Improvement: Pictures of another size no longer break the collision of a sprite or where the game draws it. **Sprite > Replace Frames from Files**, **Import Sheet**, **Import Resources** and **Replace Sprite Frame** ask what happens when the sprite changes size: keep the current collision box (the default, so the game collides as before) or fit the new pictures, and where the old art and the origin go (bottom center by default, so the feet of a character stay on the origin). **Resize canvas** in the image editor has the same collision choice. **Settings > Files** keeps the answers.
+- Improvement: When the number of frames changes, a sprite with one collision mask per frame gets one mask per frame again. The masks it had stay.
+- Bugfix: Crashes from the crash reports: search matches inside the indent of a line, closing a file while room pictures are cut, Go To previews of functions inside other entries, a cleared frame size in the sheet import, and saving after resources were copied from another data file with masks of another size.
+- Bugfix: G3MStudio no longer stops answering while a save holds the file and the memory check packs idle texture pages.
+
+### G3MLib 1.1.10
+
+- Improvement: Patches keep sounds that live in audio group files, the order of new resources, external texture pages, room effects and the local variables of code. Merges no longer lose the audio of new sounds or empty events.
 
 ## 1.2.1
 
