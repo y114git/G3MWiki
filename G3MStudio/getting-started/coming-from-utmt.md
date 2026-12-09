@@ -85,8 +85,8 @@ Names are translated before the script compiles: `UndertaleModLib` becomes `G3ML
 What does not work:
 
 - A script that builds its own window with Windows Forms, WPF or `System.Drawing` cannot run. The error says so before the compiler lines. Look for the built-in command instead (tables below).
-- Of the 110 stock scripts of UTMT, 100 compile. Three need UTMT's own Windows UI: `ExportAllRoomsToPNG` (use **Room > Save Room as PNG...**), `ImportGraphicsAdvanced` (use **Import Resources from a Folder...**) and `FontEditor` (use **Font > Edit Image...** and **Font > Replace Font File...**).
-- Seven use members that current UTMT does not have either, so they fail there too: `DeltaHATE`, `13_To_14`, `14_To_16`, `FindUnusedStrings`, `RemoveUnusedSounds`, `DeltaruneClearShaderData` and `ScaleAllTextures`. For unused resources see [Find dead resources](../code/dead-resources.md).
+- Of the 110 stock scripts of UTMT, 100 compile as they are. Eight more run after a small edit: seven of them do not compile in UTMT 0.9.2.0 either, and `ImportGraphicsAdvanced` needs its options dialog replaced by questions. The changes are listed in [Stock scripts that need an edit](../../G3MTool/csx-scripting.md#stock-scripts-that-need-an-edit). For unused resources see also [Find dead resources](../code/dead-resources.md).
+- Two build UTMT's own Windows window and cannot run: `ExportAllRoomsToPNG` (use **Room > Save Room as PNG...**) and `FontEditor` (use **Font > Edit Image...** and **Font > Replace Font File...**).
 - A compile error that names a missing member means the script uses something UTMT had and G3MLib does not. Change that call, or send the script in a bug report.
 
 The same scripts also run in [G3MTool](../../G3MTool/csx-scripting.md#scripts-from-utmt), on the command line, where there is no dialog: pass the folders with `--input` and `--output`.

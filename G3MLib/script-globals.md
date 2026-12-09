@@ -11,7 +11,7 @@
 - A script that builds its own window with Windows Forms, WPF or `System.Drawing` cannot run. The compile error then starts with a plain sentence that says so, followed by the compiler messages (the first 20).
 - `GameMakerRoom.Layers` is an empty list, not `null`, in a data file from before GameMaker Studio 2, as in UTMT. A script can loop over the layers of any room.
 
-Of the 110 stock scripts that ship with UTMT, 100 compile. Three need UTMT's own Windows UI (`ExportAllRoomsToPNG`, `ImportGraphicsAdvanced`, `FontEditor`). Seven use members that current UTMT does not have either, so they fail there too (`DeltaHATE`, `13_To_14`, `14_To_16`, `FindUnusedStrings`, `RemoveUnusedSounds`, `DeltaruneClearShaderData`, `ScaleAllTextures`).
+Of the 110 stock scripts that ship with UTMT, 100 compile as they are and 8 more after a small edit ([list of edits](../G3MTool/csx-scripting.md#stock-scripts-that-need-an-edit)). Seven of those eight use members that UTMT 0.9.2.0 does not have either. `ExportAllRoomsToPNG` and `FontEditor` build UTMT's own Windows window and cannot run.
 
 Both types are in `G3MLib.DataFile.Scripting`.
 
