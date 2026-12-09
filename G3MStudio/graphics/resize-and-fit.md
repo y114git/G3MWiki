@@ -22,7 +22,8 @@ The title is **Resize Image/Canvas**.
 | **Method** | **Nearest** keeps hard pixel edges (default). **Bilinear** blends neighbours. Resize image only. |
 | **New area** | **Transparent** (default), **Black** or **White**. The colour of the area a larger canvas adds. Resize canvas only. |
 | **Anchor** | A 3 by 3 grid. Where the picture sits on the new canvas. A smaller canvas cuts the other sides. Resize canvas only. |
-| **Scale collision box and origin** | On by default. The collision box, its margins and the sprite origin scale with the picture. Off: they keep their pixel values and a mask is read again only where needed. Resize image only. Resize canvas always moves them with the pixels. |
+| **Scale collision box and origin** | On by default. The collision box, its margins and the sprite origin scale with the picture. Off: they keep their pixel values and a mask is read again only where needed. Resize image only. Resize canvas always moves the origin with the pixels. |
+| **Keep the current collision box** | On by default (off when [Settings > Files](../settings/files.md) says **Fit the new pictures**). On: the collision box, its mode and the mask move with the pixels, so the game collides as before. Off: the box takes the whole new canvas and the mask is read from the new pixels. Resize canvas only. A drag of the canvas handles uses the setting of Settings > Files and keeps the box when it says **Ask me**. |
 | **Apply to** | For sprites with several frames: **Selected frame (frame {n})** or **All {n} frames**. The all-frames choice shows `All {n} frames will become {w} x {h} (now {sizes})`. The scope is never remembered. |
 | **Texture group** | Moves the sprite to another texture group. Shown when the file has groups. |
 | **Texture page** | A line that says where the new pictures go (see below). |
@@ -36,7 +37,7 @@ For a font sheet, glyph rectangles follow a canvas change. Scaling, rotating or 
 
 ## Canvas handles
 
-Drag an edge or corner of the picture. `Shift` keeps the aspect, `Ctrl` stretches the picture, the all-frames key applies it to every frame (default `Alt`; it can be Alt, Control, Shift or Meta), `Esc` cancels. The result is one undoable step using the dialog's remembered method and box choice. The hint shows `Canvas {w} x {h}` or `Stretch {w} x {h}`, then `, frame {n}` or `, all {n} frames (now {sizes})`, and `, at the limit of 4096 pixels`. A sprite with one frame shows no scope.
+Drag an edge or corner of the picture. `Shift` keeps the aspect, `Ctrl` stretches the picture, the all-frames key applies it to every frame (default `Alt`; it can be Alt, Control, Shift or Meta), `Esc` cancels. The result is one undoable step using the dialog's remembered method and box choice, and the collision setting of Settings > Files. The hint shows `Canvas {w} x {h}` or `Stretch {w} x {h}`, then `, frame {n}` or `, all {n} frames (now {sizes})`, and `, at the limit of 4096 pixels`. A sprite with one frame shows no scope.
 
 ## Where pictures go on the texture pages
 

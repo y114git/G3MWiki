@@ -75,15 +75,38 @@ Use **Import...** (frame strip) or **Import Sheet or Strip...** in the **Sprite*
 
 Frames are cut row by row from the top left. A cell that does not lie fully inside the sheet is left out. A file named `name_strip8.png` starts as 8 frames in one row, cut by count. Without a strip name the dialog uses the choice you made last (by count at first). An animated GIF is not cut: it brings its own frames, each drawn over the previous one as a viewer does. At most 1024 frames are read from a GIF. A GIF larger than 8192 pixels or with more frames is refused.
 
-Without **Replace**, the frames must have the size of the sprite: `The sprite is {width} by {height}. Tick Replace to take the new size.` With **Replace**, the sprite takes the frame size, its box margins become the whole picture, and the collision masks are built again. The result is one undoable step. A new sprite opens in its own tab. Messages: `Imported {count} frames into sprite {sprite}.` or `{name} is not a picture that can be read: {reason}`.
+Without **Replace**, the frames must have the size of the sprite: `The sprite is {width} by {height}. Tick Replace to take the new size.` With **Replace**, the sprite takes the frame size. When that is another size than the sprite has, G3MStudio asks what happens to the collision and the origin (see [Pictures of another size](#pictures-of-another-size)). The result is one undoable step. A new sprite opens in its own tab. Messages: `Imported {count} frames into sprite {sprite}.` or `{name} is not a picture that can be read: {reason}`.
 
 ## Replace a frame
 
-**Replace Sprite Frame...** in the Sprite menu replaces the picture of the selected frame. It asks for a picture (`Picture for the frame`). The result is one undoable step and the message `Frame {frame} of {sprite} replaced.`. A file that cannot be read is refused before it reaches the history. A picture of the frame's stored size (as **Export Frames to a Folder...** writes it with **Trimmed**) stays at the frame's place. A picture of any other size, such as the full sprite size, becomes the whole frame from the top left corner. It is never stretched.
+**Replace Sprite Frame...** in the Sprite menu replaces the picture of the selected frame. It asks for a picture (`Picture for the frame`). The result is one undoable step and the message `Frame {frame} of {sprite} replaced.`. A file that cannot be read is refused before it reaches the history. A picture of the frame's stored size (as **Export Frames to a Folder...** writes it with **Trimmed**) stays at the frame's place. A picture of the full sprite size becomes the whole frame from the top left corner. A picture of any other size asks how to place it (see [Pictures of another size](#pictures-of-another-size)).
 
 ## Replace all frames from files
 
-**Replace Frames from Files...** in the Sprite menu replaces every frame of the sprite in front with the pictures you pick (`Pick the pictures for the frames`). They are ordered by the number at the end of each file name, so `walk2.png` comes before `walk10.png`. Pictures exported at full size are taken as they are. Trimmed pictures go back to their place when each one has the size of the frame it replaces, or when the sprite's `.json` from an export is next to them. Pictures of different sizes with neither are refused. A new size also sets the sprite's size and bounding box and rebuilds the collision mask. The settings of the sprite stay. It is one undoable step: `Replaced the frames of {sprite} with {count} pictures. Undo takes it back.` If the pictures equal the current frames, nothing changes.
+**Replace Frames from Files...** in the Sprite menu replaces every frame of the sprite in front with the pictures you pick (`Pick the pictures for the frames`). They are ordered by the number at the end of each file name, so `walk2.png` comes before `walk10.png`. Pictures exported at full size are taken as they are. Trimmed pictures go back to their place when each one has the size of the frame it replaces, or when the sprite's `.json` from an export is next to them. Pictures of different sizes with neither are refused. A new size also sets the sprite's size, and G3MStudio asks what happens to the collision and the origin (see [Pictures of another size](#pictures-of-another-size)). The other settings of the sprite stay. When the number of frames changes, a sprite with one collision mask per frame gets one mask per frame again: the masks it had stay and the new frames get masks read from their pictures. It is one undoable step: `Replaced the frames of {sprite} with {count} pictures. Undo takes it back.` If the pictures equal the current frames, nothing changes.
+
+## Pictures of another size
+
+Two windows ask what to do when a new picture does not fit the sprite. Both have **Remember my choice (change it in Settings > Files)**. A saved choice makes the window stay closed (see [Files settings](../settings/files.md)).
+
+**Replace Sprite Frame...** with a picture that has neither the size of the frame nor the full size of the sprite opens **Picture size differs**: `The picture is {pw} x {ph} pixels and the frame is {fw} x {fh}. What should happen?`
+
+- **Stretch the picture to fit the frame's current spot.**
+- **Keep the picture's pixels 1:1 in the current spot (the top left corner; what does not fit is cut off, the rest is transparent).**
+- **Give the frame a spot of the picture's own size (no other picture moves).** With a picture larger than the sprite this choice also shows **Also make the sprite {w} x {h} pixels so the picture fits**. Other frames then move by the placement below, as in a canvas change.
+
+**Replace PNG** on a font, a tile set or a texture item asks the first two choices when the picture has another size than the one it replaces.
+
+When new pictures give a sprite another size, a second window asks what happens to its collision and origin: `The new pictures of {sprite} are {pw} x {ph} pixels and the sprite is {sw} x {sh}. What should happen to its collision and origin?` It opens for **Replace Frames from Files...**, **Import Sheet or Strip...** with **Replace** ticked, **Import Resources**, and for the own size choice above when the sprite grows. When an import changes several sprites, one answer counts for all of them (`The answer is for {count} more sprites of another size too.`).
+
+| Row | Choices | What it does |
+|---|---|---|
+| **Collision** | **Keep the current collision box** (default), **Fit the new pictures** | Keep: the collision box, its mode and the mask stay where they are on the art, so the game collides as before. A box in **Full image** mode still covers the whole new picture. Fit: the box takes the whole new picture and the mask is read from the new pixels. |
+| **Placement** | **Bottom center (the feet stay on the origin)** (default), **Center**, **Top left (the origin keeps its numbers)** | The old picture and the new one line up at this point, and the origin moves with the art, so the sprite stays where the game draws it. |
+
+A sprite whose origin is locked in an open sprite tab keeps its origin numbers (see [Lock origin](sprite-editor.md#lock-origin)). The same collision choice applies to **Resize canvas** (see [Resize and fit](resize-and-fit.md)).
+
+A picture that has the size of the frame, or the full size of the sprite, is placed without a question.
 
 ## Export frames to a folder
 
@@ -129,6 +152,7 @@ A frame does not have to come from a file. If your sprites are drawn on a sheet 
 | `The frames of {sprite} differ in size (...) and nothing records where each one goes.` | Export the frames again with **Full sprite size**, or keep the sprite's `.json` from the export next to them. |
 | `Frame {n} of {sprite} is ... and does not fit the ... sprite its .json records.` | A picture grew past the sprite's size. Make it smaller, or remove `textureFrames` from the `.json`. |
 | `There are no frames to import.` | The cut produced no frames. Check the offset, size and gaps. |
+| After a replace the character walks through walls, or stops at the wrong place | The collision was fitted to the new, bigger picture. **Undo**, repeat the replace and choose **Keep the current collision box** in the second window (or set it in **Settings > Files**). See [Troubleshooting](../reference/troubleshooting.md#sprites). |
 | `The frames are {n} MB as PNG; the limit is {n} MB. Import fewer or smaller frames.` | The frames of one import hold more than 64 MiB as PNG. |
 | `The picture is larger than 8192 pixels on a side.` | Reduce the picture first. |
 

@@ -19,12 +19,12 @@ The layout summary reads, for example: `Tile size: 16 x 16. Columns: 8. Tiles: 6
 
 ## The picture
 
-The picture area is 260 pixels high. Drag the bar under it to change the height. The zoom slider runs from 1x to 8x (`Ctrl` + wheel zooms too). The tab opens at the largest whole zoom that fits. The picture sits on a chequer pattern that shows transparent pixels.
+The picture area is 260 pixels high. Drag the bar under it to change the height. The zoom slider runs from 0.1x to 8x (0.1x, 0.25x, 0.5x, 0.75x, then 1x to 8x; `Ctrl` + wheel zooms too). The tab opens at the largest whole zoom that fits. The picture sits on a chequer pattern that shows transparent pixels.
 
 | Control | What it does |
 |---|---|
 | **Export PNG** | Asks for a file name (default `texture.png`) and saves the tile set picture as a PNG. The caption beside the buttons says `Saved to {path}` or `Could not save: {reason}`. |
-| **Replace PNG** | Asks for a picture (`Picture for {name}`), then replaces the tile set picture as one undoable step. The caption shows `Picture of {name} replaced.` A file that cannot be read gives `{name} is not a picture that can be read: {reason}` and changes nothing. |
+| **Replace PNG** | Asks for a picture (`Picture for {name}`), then replaces the tile set picture as one undoable step. A picture that is not the size of the picture it replaces asks first how to place it: stretched to the old spot, or with its pixels kept 1:1 in the spot (see [Pictures of another size](sprite-frames.md#pictures-of-another-size)). The caption shows `Picture of {name} replaced.` A file that cannot be read gives `{name} is not a picture that can be read: {reason}` and changes nothing. |
 | **Edit Image...** | Opens the [image editor](image-editor.md) on the tile set picture. |
 
 A click on a tile in the picture outlines that tile and selects its row in **Tile ids**. Clicking outside every tile clears the outline.

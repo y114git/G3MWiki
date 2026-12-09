@@ -42,7 +42,7 @@ This page lists every setting of `settings.json` with its default and its allowe
 | `spritePreviewFirstVisible` | true | true, false |
 | `explorerThumbnailSize` | 22 | 16 to 96 |
 | `explorerZoom` | 100 | 50 to 250 |
-| `spriteZoom` | 0 (not set) | 0 to 32 |
+| `spriteZoom` | 0 (not set) | 0, or 0.1 to 32 |
 | `explorerOptionsFolded` | false | true, false |
 
 ## Code editor
@@ -58,6 +58,7 @@ This page lists every setting of `settings.json` with its default and its allowe
 | `codeBracketColors` | true | true, false |
 | `codeLigatures` | false | true, false |
 | `codeLiveCheck` | true | true, false |
+| `codeAnalyzeOnOpen` | false | true, false |
 | `newScriptGlobal` | true | true, false |
 | `codeAssetNumbers` | `Manual` | `Off`, `Manual`, `Auto` |
 | `codeAssetNumbersGameFunctions` | true | true, false |
@@ -113,6 +114,9 @@ The other `image` keys are the remembered values of the Resize and Import Sheet 
 | --- | --- | --- |
 | `backupCount` | 3 | 1 to 100 |
 | `checkBeforeSave` | false | true, false |
+| `replaceSize` | `Ask` | `Ask`, `Stretch`, `Keep`, `OwnSize` |
+| `sizeCollision` | `Ask` | `Ask`, `Keep`, `Fit` |
+| `sizeAnchor` | `BottomCenter` | `BottomCenter`, `Center`, `TopLeft` |
 | `askOnClose` | true | true, false |
 | `rememberWindow` | true | true, false |
 | `updatePrereleases` | false | true, false |

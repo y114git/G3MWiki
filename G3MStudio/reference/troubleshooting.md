@@ -62,6 +62,14 @@ See [Plugins](../settings/plugins.md) and [Mod base](../settings/mod-base.md).
 - **Help > Copy Diagnostics** copies version and system information.
 - **Help > Report a Problem...** opens `https://github.com/y114git/G3MStudio/issues`. **Help > Send Feedback...** sends feedback from inside the app. **Send Feedback** says "Reporting is off. Turn on crash reports in Settings > Privacy to send feedback, or use Help > Report a Problem." while crash reports are off. If no browser starts: "No browser could be started. Open {url} yourself."
 
+## Sprites
+
+| Message or symptom | Fix |
+| --- | --- |
+| After replacing a player sprite with a bigger picture the character falls through floors or stops at the wrong place | The collision was fitted to the new picture. **Edit > Undo** the replace and do it again with **Keep the current collision box** (the default) in the window that asks, or set it in **Settings > Files** (**When new pictures change the size of a sprite, its collision**). Another way: before the replace, **Duplicate Resource...** the original sprite and set the copy as the **Mask sprite** of the object (**Set...** on its **Mask sprite** row). The object then collides with the shape of the copy and still draws the new picture. |
+
+See [Pictures of another size](../graphics/sprite-frames.md#pictures-of-another-size).
+
 ## Memory
 
 Low memory shows "Memory is low, G3MStudio is running in low-memory mode." and the status bar adds "low-memory mode". If an operation still fails: "Not enough memory for {name}. G3MStudio freed what it could. Close other programs or tabs and try again." Lower the **Cache limit** or set a **Memory limit** under **Settings > Advanced**, or close tabs.
