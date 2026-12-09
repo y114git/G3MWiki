@@ -13,7 +13,7 @@ Run the CLI with explicit input and output paths, and check its exit code before
 
 ## JSON results
 
-Add `--json` to get one JSON object on stdout and no progress text. Informational output is not printed, so stdout can be parsed as is. Keep stderr separate. Do not assume that stdout is JSON from the exit code alone; parse it inside a try block.
+Add `--json` to get one JSON object on stdout and no progress text. Informational output is not printed, so stdout can be parsed as is. Keep stderr separate. Redirected stdout and stderr are written as UTF-8 without a byte order mark, so names that are not ASCII reach a program that reads the pipe as UTF-8, whatever the console code page is. Do not assume that stdout is JSON from the exit code alone; parse it inside a try block.
 
 | Command | Fields |
 | --- | --- |

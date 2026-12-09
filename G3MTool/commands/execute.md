@@ -31,7 +31,7 @@ G3MTool execute ImportSprites.csx --data original.win --input exports/Sprites --
 | Any other path | The folder of that path | Written to that path after the script succeeds |
 | Omitted | The current folder | Not written. With `--data`, stderr shows `Note: the data file was not saved. Pass --output <file> to save it.` |
 
-The script console output is hidden unless `--verbose` is set. `--verbose` also prints every library log line, which is long for a large DATA file. Questions are answered yes, text inputs return their defaults, and file or folder prompts return null. See [CSX scripting](../csx-scripting.md) for globals, nested scripts, and the timeout.
+The script console output is hidden unless `--verbose` is set. `--verbose` also prints every library log line, which is long for a large DATA file. Questions are answered yes, text inputs return their defaults, and file or folder prompts return null, so pass folders with `--input` and `--output`. A script that asks again in a loop stops at `--timeout` or Ctrl+C. See [CSX scripting](../csx-scripting.md) for globals, nested scripts, and the timeout.
 
 With `--json` a success prints `{"success":true,"command":"execute","script":<full path>,"data":<path or null>,"saved":<path or null>,"exportDirectory":<folder>,"warnings":[]}`; a failure prints `{"success":false,"command":"execute","error":...}`.
 

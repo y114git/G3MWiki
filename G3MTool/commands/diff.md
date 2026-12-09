@@ -9,7 +9,7 @@ Compares two DATA files, or two `.g3mpatch` files, and writes a Markdown report.
 | Argument or option | Default | Meaning |
 | --- | --- | --- |
 | `file1`, `file2` | required | The two inputs |
-| `output-dir` | `diff/` next to the executable | Folder for the report. The file is `diff_<yyyyMMdd_HHmmss>.md` |
+| `output-dir` | `diff/` next to the executable | Folder for the report. The file is `diff_<yyyyMMdd_HHmmss>.md`. A report in the same second as an earlier one gets `_2`, `_3`, ... after the time, so none is overwritten |
 | `--full` | off | Add unified text, GML, and JSON differences and deeper texture-page, reference, and asset-order detail. Slower and much larger |
 | `--cache <dir>` | none | For DATA against DATA, reuse `.g3mcache` resource hashes when they exist |
 

@@ -4,7 +4,7 @@
 G3MTool info <target> [--verbose] [--cache <dir>] [--json]
 ```
 
-`info` prints metadata of a DATA file or a patch. It never applies a patch. A target with the extension `.g3mpatch` or `.zip` is read as a patch; every other target is read as a DATA file.
+`info` prints metadata of a DATA file or a patch. It never applies a patch. A file that starts with the xdelta header is reported as an xdelta patch, whatever its extension. A target with the extension `.g3mpatch` or `.zip` is read as a patch; every other target is read as a DATA file.
 
 | Argument or option | Short | Meaning |
 | --- | --- | --- |
@@ -54,11 +54,19 @@ Resources by type:
 
 If the manifest cannot be read, `info` prints `Warning: <reason>` and `Attempting to show basic patch information...` on stdout, then the archive name, size, entry count, and top-level folders (with `-v`, up to 50 entry names). Exit code `0` in that case. With `--json` nothing of this is printed: the result is `{"success":false,"command":"info","error":"<reason>"}` and the exit code is `1`.
 
+## XDelta patch
+
+```text
+G3MTool info delta.xdelta
+```
+
+An xdelta file stores byte changes for one exact original and lists no resources. `info` prints `XDelta Patch: <name>`, the size, and a note that says so. With `--json` the result is `{"File":...,"Size":...,"Format":"xdelta"}`. To see what it changes, apply it with [patch apply](patch.md#apply) or [xpatch](xpatch.md) and run `info` on the result.
+
 ## Errors
 
 | Message | Cause |
 | --- | --- |
-| `Error reading data file: <reason>` (stderr, exit code `1`) | The DATA file is missing or unreadable. This stays plain text with `--json` |
+| `Error reading data file: <reason>` (stderr, exit code `1`) | The DATA file is missing or unreadable. This stays plain text with `--json`. A file that is not a data file says what it is (a zip or `.g3mpatch`, another archive, an xdelta patch, a program, too short) and to pick `data.win`, `game.unx`, `game.ios` or `data.droid`. A cut-short file is reported as damaged |
 | `Failed to read patch file: <reason>` (stderr, exit code `1`) | The patch is missing or is not a ZIP archive |
 
 To check a patch against a specific original, use [patch validate](patch.md#validate).

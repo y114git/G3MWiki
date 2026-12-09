@@ -108,7 +108,7 @@ In `patch validate`, a `[Warning]` line with `Data file hash doesn't match origi
 G3MTool patch validate <patch> [--data <file>] [--cache <dir>]
 ```
 
-`--data` (short `-d`) is an optional DATA file. Validation reads the manifest, and with `--data` compares the file's MD5 with the recorded original and prints the warning above on a mismatch. It does not apply the patch. Exit code `0` means the archive and manifest are valid, not that the patch applies.
+`--data` (short `-d`) is an optional DATA file. Validation reads the manifest, and with `--data` compares the file's MD5 with the recorded original and prints the warning above on a mismatch. It does not apply the patch. Exit code `0` means the archive and manifest are valid, not that the patch applies. An xdelta file (found by its header, not its extension) fails with `<name> is an XDelta patch. patch validate checks .g3mpatch files only.` and exit code `1`: an xdelta patch has no manifest to check.
 
 ```text
 G3MTool patch validate interface.g3mpatch --data original.win

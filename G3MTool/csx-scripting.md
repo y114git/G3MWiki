@@ -38,16 +38,16 @@ These names are available in every script.
 | `FilePath` | string | The DATA path, or the script path when no DATA is loaded |
 | `DataFilePath` | string | The DATA path, or an empty string |
 | `ScriptPath` | string | Full path of the running script (inside a nested script, that script) |
-| `ExePath` | string | Folder of the script. It is not the folder of the G3MTool executable |
+| `ExePath` | string | The folder above the nearest folder named `Scripts` over the script (the UTMT layout, `<program folder>/Scripts`), else the folder of the script. It is not the folder of the G3MTool executable |
 | `InputDir` | string | CLI: the first script argument (`--input`, or the first value after `--`). GUI: the first line of **Script arguments**. Empty when none |
-| `OutputDir` | string | Folder for exports. CLI: see [execute](commands/execute.md#c-script). GUI: the folder of **Output data**. Empty when none |
+| `OutputDir` | string | Folder for exports. CLI: see [execute](commands/execute.md#c-script). GUI: the **Output data** folder, or the folder of the output file. Empty when none |
 | `Verbose` | bool | CLI: whether `--verbose` is set. GUI: always true |
 | `CancellationToken` | `CancellationToken` | Ends on Cancel, Ctrl+C, or timeout |
 | `MainThreadAction` | `Action<Action>` | Runs an action through the host. Both applications run it directly on the script thread |
 | `ScriptRootPath` | string | Folder of the first script; nested scripts must stay inside it |
 | `ScriptExecutionSuccess`, `ScriptErrorMessage`, `ScriptErrorType` | bool, string, string | State of the last error |
 
-The CLI passes the script's own folder as `ExePath` and `ScriptPath` as the full path. Scripts written for UndertaleModTool are accepted: identifiers starting with `Undertale` are rewritten to the matching `GameMaker` names before compiling.
+Scripts written for UndertaleModTool (UTMT) are accepted. See [Scripts from UTMT](#scripts-from-utmt).
 
 ### Namespaces and assemblies
 
@@ -55,7 +55,7 @@ These namespaces are imported, so no `using` line is needed:
 
 `G3MLib.DataFile`, `G3MLib.DataFile.Models`, `G3MLib.DataFile.Decompiler`, `G3MLib.DataFile.Scripting`, `G3MLib.DataFile.Compiler`, `G3MLib.DataFile.Util`, `System`, `System.IO`, `System.Collections.Generic`, `System.Linq`, `System.Text`, `System.Text.Json`, `System.Text.RegularExpressions`, `System.Threading.Tasks`, `ImageMagick`.
 
-Referenced assemblies: G3MLib, the .NET regular expression, JSON, LINQ (parallel), and timer assemblies, Magick.NET, and the G3MLib decompiler. Add a `using` for anything else in the base library, for example `using System.Threading;`. `#load "file.csx"` and `#r "file.dll"` are resolved from the script's folder; ship those files with the script. Source files are read as UTF-8.
+Referenced assemblies: G3MLib, the .NET regular expression, JSON, LINQ (parallel), and timer assemblies, Magick.NET, Newtonsoft.Json, and the G3MLib decompiler. Newtonsoft.Json is not imported, so a script that uses it has `using Newtonsoft.Json;` as it does in UTMT. Add a `using` for anything else in the base library, for example `using System.Threading;`. `#load "file.csx"` and `#r "file.dll"` are resolved from the script's folder; ship those files with the script. Source files are read as UTF-8.
 
 ## Helpers
 
@@ -88,9 +88,20 @@ Referenced assemblies: G3MLib, the .NET regular expression, JSON, LINQ (parallel
 | `ScriptQuestion` | Logs `[Script Question] <text>` and returns true | Dialog with **Yes** and **No** |
 | `ScriptInputDialog`, `SimpleTextInput` | Logs `[Script Input] <title>: <label> (default: <value>)` and returns the default | Dialog with **OK** and **Cancel**; Cancel returns null |
 | `PromptLoadFile`, `PromptSaveFile`, `PromptChooseDirectory` | Returns null | Native dialog; Cancel returns null |
-| Script timeout | `--timeout <seconds>` | none |
+| Script timeout | `--timeout <seconds>` | **Script time limit** in **Advanced** |
 
 A script that must work in both hosts should handle a null return and should not depend on a dialog for required data. Pass such values as a file next to the script, or through `InputDir`.
+
+## Scripts from UTMT
+
+Every host runs `.csx` files through the same G3MLib runner, so a script written for UTMT needs no change in most cases. The runner rewrites the names of the script, and of every file it pulls in with `#load`, before compiling: `UndertaleModLib` becomes `G3MLib.DataFile`, `Underanalyzer` becomes `G3MLib.Analyzer`, `undertaleData` becomes `gameMakerData`, and other identifiers that start with `Undertale` get the prefix `GameMaker`. `using UndertaleModTool;` is accepted.
+
+- A script that builds its own window with Windows Forms, WPF or `System.Drawing` cannot run. The error says so in plain words before the compiler lines.
+- In a data file from before GameMaker Studio 2, `Layers` of a room is an empty list, as in UTMT.
+- Of the 110 stock scripts of UTMT, 100 compile. `ExportAllRoomsToPNG`, `ImportGraphicsAdvanced` and `FontEditor` need UTMT's own Windows UI. `DeltaHATE`, `13_To_14`, `14_To_16`, `FindUnusedStrings`, `RemoveUnusedSounds`, `DeltaruneClearShaderData` and `ScaleAllTextures` use members that UTMT no longer has, so they fail in UTMT too.
+- In the CLI a file or folder prompt has no dialog. Pass the folders with `--input` and `--output`. Questions are answered yes and text inputs keep their default. A script that asks again in a loop until it gets a valid answer ends at `--timeout` or Ctrl+C.
+
+For the other side, see [Coming from UTMT](../G3MStudio/getting-started/coming-from-utmt.md).
 
 ## Running, cancelling, and timing out
 

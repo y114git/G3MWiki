@@ -24,6 +24,10 @@ Next to the CLI executable, not next to the input. The exception is `patch merge
 
 CLI prompt helpers return defaults: questions answer yes, text inputs return their default, file and folder pickers return null. Pass paths as arguments (`--input`, `--`) or use **Run a script** in the [GUI](gui.md#scripts-and-dialogs).
 
+## `Error reading data file` says the file is a zip, an archive, an xdelta patch or a program
+
+The file you gave is not a data file, and the message says what it is. Pick the game's `data.win` (or `game.unx`, `game.ios`, `data.droid`). Apply an xdelta patch or a `.g3mpatch` with [patch apply](commands/patch.md#apply) instead of opening it. A message that the file is cut short means a copy that stopped early: verify the game files or copy it again. If the game folder has no data file, the data is packed inside the program and cannot be opened.
+
 ## Why is there no script output?
 
 The CLI hides script console output and `ScriptMessage` text unless `--verbose` is set. Verbose also prints many library lines.
@@ -40,9 +44,13 @@ Add `--continue-on-error` (**Continue after errors** in the GUI). The exit code 
 
 A file named on the command line does not exist. The message names it. Batch commands check every path before the first job. With `--json` the same text is in the `error` field.
 
+## Can I run my UndertaleModTool scripts?
+
+Most of them, yes. See [Scripts from UTMT](csx-scripting.md#scripts-from-utmt) for what works and what does not.
+
 ## `xdelta executable not found` or `No xdelta is bundled for <platform>`
 
-Install xdelta3 and pass `--xdelta-path <path>`. The bundled copy is extracted to a temporary folder when needed; if a security product blocks it, use your own copy.
+Install xdelta3 and pass `--xdelta-path <path>` (GUI: **Advanced** > **XDelta program**). The bundled copy is extracted to a temporary folder when needed; if a security product blocks it, use your own copy.
 
 ## `xdelta exited with code 1`
 
