@@ -1,6 +1,6 @@
 # Resource patch format
 
-A `.g3mpatch` file is a ZIP archive. It holds a manifest, `g3mpatch.json`, and the exported files of every resource that differs between an original and a modified GameMaker DATA file. This page describes the format as G3MLib 1.1.9 writes and reads it. Create patches with G3MTool instead of writing them by hand.
+A `.g3mpatch` file is a ZIP archive. It holds a manifest, `g3mpatch.json`, and the exported files of every resource that differs between an original and a modified GameMaker DATA file. This page describes the format as G3MLib 1.1.10 writes and reads it. Create patches with G3MTool instead of writing them by hand.
 
 ## Archive layout
 
@@ -31,8 +31,8 @@ The manifest is indented JSON with these keys.
 | Key | Contents |
 | --- | --- |
 | `createdAt` | UTC creation time, ISO 8601 (`2026-11-20T04:31:37.6076751Z`) |
-| `tool` | `name` and `version` of the program that wrote the patch (`G3MTool`, `1.3.9`) |
-| `library` | `name` and `version` of G3MLib (`G3MLib`, `1.1.9`). Omitted when not recorded |
+| `tool` | `name` and `version` of the program that wrote the patch (`G3MTool`, `1.3.10`) |
+| `library` | `name` and `version` of G3MLib (`G3MLib`, `1.1.10`). Omitted when not recorded |
 | `original`, `modified` | Description of each DATA file (below) |
 | `resources` | Changes grouped by resource type (below) |
 | `statistics` | `totalChanged`, `totalNew`, `totalDeleted`, `totalChangedFiles`, `totalNewFiles` |
@@ -60,6 +60,8 @@ The manifest is indented JSON with these keys.
 ```
 
 `applyPlan` has `mode` (`standard`), the flags `requiresCodePipeline`, `requiresTexturePipeline`, `requiresAssetReorder`, `requiresHeavyFinalize`, `supportsDirectResourceApply`, and the lists `simpleResourceTypes` and `heavyResourceTypes`. Applying uses the plan when present and computes it from `resources` when missing.
+
+The `texture_NNNN.json` of an embedded texture page (`EmbeddedTextures/texture_0000/`) always has an `external` flag. A page whose picture is stored in a texture group file has `external` set to true and also carries `width`, `height`, `indexInGroup` and `blockSize`. Its picture is not in the patch, except a PNG written to look at when the texture group file loaded. Applying such a patch keeps the page external. Patches made before G3MLib 1.1.10 have no `external` flag and hold a 1 by 1 placeholder picture for these pages.
 
 ## Safety checks and limits
 

@@ -50,7 +50,7 @@ The patch does not fit the file it was applied to (different game release, or an
 
 ## Is a successful output ready to play?
 
-Not necessarily. Test it in a separate game installation. Keep external audio groups (`audiogroupN.dat`) beside the DATA file; G3MTool copies missing ones next to a written output.
+Not necessarily. Test it in a separate game installation. Keep external audio groups (`audiogroupN.dat`) beside the DATA file; G3MTool copies missing ones next to a written output. A patch can add sounds that play from an audio group file without carrying their audio. Keep the group files that come with the mod beside the output: `patch apply` warns when they are missing.
 
 ## Why is the result different byte for byte?
 
@@ -58,7 +58,7 @@ Resource patching rebuilds resources and can serialize them differently. Compare
 
 ## Can I clear the cache?
 
-Yes, when no operation uses it. It holds analysis files (`.g3mcache`), not your DATA or patches. A stale entry is ignored when the source file size or MD5 changed. Caches written before 1.3.9 (CLI) and 1.0.9 (GUI) use an older layout and are rebuilt once.
+Yes, when no operation uses it. It holds analysis files (`.g3mcache`), not your DATA or patches. A stale entry is ignored when the source file size or MD5 changed. Caches written before 1.3.10 (CLI) and 1.0.10 (GUI) use an older layout and are rebuilt once.
 
 ## Why does reading a big DATA file use space in the temporary folder?
 

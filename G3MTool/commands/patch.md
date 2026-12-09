@@ -14,6 +14,11 @@ How each input kind is turned into DATA:
 
 External audio groups (`audiogroupN.dat`) listed in the DATA are copied next to a written output when they are missing there.
 
+Library warnings are printed as `[Warning] <message>` lines and written to the log file (not printed with `--json`). Two of them concern audio:
+
+- `patch create` warns once, with the sound names, when the audio group files next to the modified DATA do not hold the audio of sounds it saves. Those sounds keep their settings and entry numbers and play from the audio group files the game has.
+- `patch apply` warns when new sounds point at audio group entries or audio files that are not next to the DATA file. Copy the files that come with the mod next to the output.
+
 ## Create
 
 ```text
@@ -112,7 +117,7 @@ G3MTool patch validate interface.g3mpatch --data original.win
 ```text
 Validating G3M patch: C:\mods\interface.g3mpatch
 Patch is valid.
-  Tool: G3MTool v1.3.9
+  Tool: G3MTool v1.3.10
   Created: 2026-11-20T04:31:37.6076751Z
   Resources: 1 changed, 0 new, 0 deleted
 ```
