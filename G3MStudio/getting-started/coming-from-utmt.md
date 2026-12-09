@@ -1,13 +1,13 @@
 # Coming from UTMT
 
-This page is for you if you used UndertaleModTool (UTMT). It shows where the things you know are in G3MStudio, what the names mean here, and which command replaces each importer and exporter script.
+This page is for you if you used UndertaleModTool (UTMT). It shows where the things you know are in G3MStudio, which keys work the same, how to run your UTMT scripts, which command replaces each importer and exporter script, and how to bring over projects and mods.
 
 ## The big differences
 
 - **No script needed for import and export.** In UTMT you ran **Scripts > Resource Exporters > ExportAllSprites.csx** or **Scripts > Resource Importers > ImportGraphics.csx**. In G3MStudio these are commands in the menus and in the right-click menu of the Explorer. Most of them work on what you selected, and every import shows a preview first.
-- **Undo works for everything.** An import, a rename or a delete is one step that **Edit > Undo** (`Ctrl+Z`) takes back. Unsaved edits also survive a crash (see [History, journal and crash recovery](../projects/history.md)).
+- **Undo works for edits and imports.** An import, a rename or a delete is one step that **Edit > Undo** (`Ctrl+Z`) takes back. A script run is the exception: see [Run your UTMT scripts](#run-your-utmt-scripts). Unsaved edits also survive a crash (see [History, journal and crash recovery](../projects/history.md)).
 - **Save checks the file first.** G3MStudio writes the new data file, reads it back to check it, and only then replaces the old one. It keeps backups (see [Saving and backups](../projects/saving.md)).
-- **Your old scripts still run.** **Tools > Run Script...** runs `.csx` scripts. Scripts written for UTMT are translated before they run, so most work as they are. You can also drop a `.csx` file on the window.
+- **Your old scripts still run.** **Tools > Run Script...** runs `.csx` scripts. Scripts written for UTMT are translated before they run, so most work as they are. You can also drop a `.csx` file on the window. Many of them are no longer needed, because the command is built in.
 - **UTMT projects convert.** **Project > Open Project...** reads a UTMT project folder. See [Guide: import from UTMT](../projects/guide-utmt-import.md).
 
 ## Where things are
@@ -17,12 +17,31 @@ This page is for you if you used UndertaleModTool (UTMT). It shows where the thi
 | The resource tree on the left | The **Explorer** panel. Type in the filter box at its top to find anything by name. See [Explorer](../interface/explorer.md). |
 | Double click an item to edit it | The same: it opens in a tab. The properties are in the list under the editor and in the **Inspector** panel. |
 | **File > Open**, **File > Save** | The same. |
-| **Scripts** menu | **Tools > Run Script...** and **Tools > Run Recent Script**. Put your scripts in the `Scripts` folder of the data folder to pick them from a list (see [Data folder](user-data.md)). |
+| **Scripts** menu | **Tools > Run Script...**, **Tools > Run Recent Script** and **Tools > Run C# Command...**. Put your scripts in the `Scripts` folder next to the program to pick them from a list (see [Data folder](user-data.md#what-the-program-folder-holds)). |
 | Search in code | **Edit > Find in Code...** (`Ctrl+Shift+F`) |
 | Right-click > **Find all references** | Right-click > **Find Usages** |
 | Code in the GML or ASM tab | The code editor. **Switch to assembly** in its button bar shows the bytecode. See [Code Editor](../code/code-editor.md). |
-| Run the game | **Run > Run Game** (`F5`). See [Run the game](../projects/run-game.md). |
+| Run the game (Temp run game) | **Run > Run Game** (`F5`). See [Run the game](../projects/run-game.md). |
+| Run game with other runner | **Run > Run with Runtime...** |
+| Generate offset map | **Tools > Write Chunk Offset Map** |
+| Find unreferenced assets | **Edit > Find Unreferenced Assets** |
+| Settings | **File > Settings** (`Ctrl+,`) |
 | Anything else | **View > Command Palette...** (`Ctrl+Shift+P`) lists every command by name, with its shortcut. |
+
+## Keys
+
+| Habit from UTMT | In G3MStudio |
+|---|---|
+| `Ctrl+N` new, `Ctrl+O` open, `Ctrl+S` save | The same. `Ctrl+N` is **New Data File...**. `Ctrl+Shift+S` is **Save As...** |
+| `Ctrl+Shift+F` search in code | The same: **Find in Code...** |
+| `Ctrl+W` close tab, `Ctrl+Shift+W` close all tabs, `Ctrl+Shift+T` reopen the closed tab | The same. See [Tabs](../interface/tabs.md) |
+| `Ctrl+Tab`, `Ctrl+Shift+Tab` | The same: next and previous tab |
+| `F5` temp run game | The same: **Run Game** |
+| `Ctrl+Q` closes the data file | `Ctrl+Q` is **Exit**. **Close** (the data file) is `Ctrl+Alt+W` |
+| `Shift+F5` runs under the GameMaker debugger | `Shift+F5` is **Stop Game**. There is no debugger command |
+| `Alt+F5` run with another runner | **Run with Runtime...** has no key. Give it one in the [shortcuts editor](../settings/shortcuts-editor.md) |
+
+`Ctrl+Shift+P` lists every command with its key. Any key can be changed.
 
 ## Words that differ
 
@@ -37,6 +56,56 @@ This page is for you if you used UndertaleModTool (UTMT). It shows where the thi
 | Project | Project | Not the same thing. A G3MStudio project keeps your changes as files beside the data file. See [Projects and Project mode](../projects/overview.md). |
 
 Every other term is in the [Glossary](../reference/glossary.md).
+
+## Run your UTMT scripts
+
+1. Open the data file. A script needs one, and it needs a file without unsaved edits. With unsaved edits G3MStudio warns that the undo history is cleared and asks before it goes on.
+2. Choose **Tools > Run Script...**, or drop the `.csx` file on the window. When the `Scripts` folder next to the program holds scripts, you can pick one from it.
+3. Read the question that appears and confirm. Only run scripts you trust: a script can change anything in the data file and read and write any file on the computer.
+4. While it runs, the window shows the progress overlay. **Cancel** (or `Escape`) stops the script at its next call into the library. What it changed so far stays.
+
+A script run is one bulk change. **Edit > Undo** does not take it back. Use **File > Revert to Saved...**, or save a copy first. **Tools > Run C# Command...** runs a few lines of C# the same way, with the same globals.
+
+What happens to the parts of a script that talk to you:
+
+| In the script | In G3MStudio |
+|---|---|
+| `ScriptMessage`, `SetUMTConsoleText` | A notification |
+| `ScriptWarning` | A warning notification |
+| `ScriptError` | Stops the script. The error is a notification, the title in front of the text |
+| `ScriptQuestion` | A yes or no dialog |
+| `ScriptInputDialog`, `SimpleTextInput` | A text box dialog |
+| `PromptLoadFile`, `PromptSaveFile`, `PromptChooseDirectory` | A file or folder picker |
+| `ChangeSelection` | After the script ends, the last resource it selected opens in a tab |
+| Progress bar calls | The progress overlay |
+| `ExePath` | The folder above the nearest `Scripts` folder over the script, as in UTMT. A script in `Scripts` next to the program gets the program folder. Another script gets its own folder |
+
+Names are translated before the script compiles: `UndertaleModLib` becomes `G3MLib.DataFile`, `Underanalyzer` becomes `G3MLib.Analyzer`, `undertaleData` becomes `gameMakerData`, and other names that start with `Undertale` start with `GameMaker`. The same holds for files a script pulls in with `#load`, and `using UndertaleModTool;` keeps working. Newtonsoft.Json is available, as in UTMT. In the data of a game from before GameMaker Studio 2, a room has an empty `Layers` list, as in UTMT.
+
+What does not work:
+
+- A script that builds its own window with Windows Forms, WPF or `System.Drawing` cannot run. The error says so before the compiler lines. Look for the built-in command instead (tables below).
+- Of the 110 stock scripts of UTMT, 100 compile. Three need UTMT's own Windows UI: `ExportAllRoomsToPNG` (use **Room > Save Room as PNG...**), `ImportGraphicsAdvanced` (use **Import Resources from a Folder...**) and `FontEditor` (use **Font > Edit Image...** and **Font > Replace Font File...**).
+- Seven use members that current UTMT does not have either, so they fail there too: `DeltaHATE`, `13_To_14`, `14_To_16`, `FindUnusedStrings`, `RemoveUnusedSounds`, `DeltaruneClearShaderData` and `ScaleAllTextures`. For unused resources see [Find dead resources](../code/dead-resources.md).
+- A compile error that names a missing member means the script uses something UTMT had and G3MLib does not. Change that call, or send the script in a bug report.
+
+The same scripts also run in [G3MTool](../../G3MTool/csx-scripting.md#scripts-from-utmt), on the command line, where there is no dialog: pass the folders with `--input` and `--output`.
+
+Other stock scripts that have a command here:
+
+| UTMT script | In G3MStudio |
+|---|---|
+| FindAndReplace | **Edit > Replace in Code...** (`Ctrl+Shift+H`) |
+| RestoreMissingCodeLocals | **Tools > Repair Data File...** |
+| LintAllScripts | **Tools > Check Data File**, or **Settings > Code editor > Check all code after opening a file**. Problems go to the Problems panel |
+| CopySpriteBgFont, CopySound, GameObjectCopy | Right-click > **Copy to Other Data File...** |
+
+## Projects and exports
+
+- **UTMT project folders** convert into a G3MStudio project with **Project > Open Project...**. See [Guide: import from UTMT](../projects/guide-utmt-import.md) for the steps and [Import a UTMT project](../projects/utmt-import.md) for what is carried over. Only UTMT 0.9 project files are read, and the UTMT folder is not changed.
+- **UTMT export folders** (from the exporter scripts) import as they are: pick the folder in **Import Resources from a Folder...** and read the preview.
+- A **G3MStudio project** is a folder of one file per resource plus a history, with an optional Git repository. It is not a UTMT project. See [Projects and Project mode](../projects/overview.md).
+- To share your changes, make a `.g3mpatch` or a mod ZIP instead of handing out a changed `data.win`. See [Guide: share a mod](../projects/guide-share-mod.md).
 
 ## Importer and exporter scripts
 
@@ -87,6 +156,18 @@ A UTMT export folder imports as it is: pick it in **Import Resources from a Fold
 | Translate the game | **Tools > Strings...**, then **Export CSV...**, translate, **Import CSV...**. See [Strings Editor](../code/strings-editor.md). |
 | Move a room to another game | In the game that gets the room: **Import Resources from Another Data File...**, pick the other data file and tick the room. From the other side: right-click the room > **Copy to Other Data File...**. See [Copy to Other Data File](../projects/copy-to.md). |
 | Share my changes | See [Guide: share a mod](../projects/guide-share-mod.md). |
+
+## Moving a UMP mod
+
+UMP is a framework for modding games with UTMT (project page: https://github.com/nhaar/ump). A UMP mod is a folder of `.gml` and `.asm` files plus a `.csx` script. The script holds a loader class that tells UMP which code entry each file belongs to, and you run that script in UTMT. The first line of each file names its type: `/// IMPORT` replaces or creates a whole code entry, `/// PATCH` changes part of an existing entry, and `/// FUNCTIONS` adds functions. G3MStudio does not read these header lines.
+
+The way over that does not depend on UMP:
+
+1. In UTMT, run the UMP script on the original `data.win` and save the result under another name.
+2. Make a patch from the two files. In G3MStudio open the modified file and use **Mods > Create Patch...** (see [Patches](../projects/patches.md#create-patch)), or run `G3MTool patch create original.win modified.win mod.g3mpatch` (see [G3MTool patch](../../G3MTool/commands/patch.md#create)).
+3. Share the `.g3mpatch` or a mod ZIP. Other mods can be [merged](../../G3MTool/commands/patch.md#merge) with it, which a changed `data.win` does not allow.
+
+Importing the `.gml` files of a UMP mod directly with **Import Code from a Folder...** works only for files that hold a whole entry. A file with `/// PATCH` holds only the lines to change, so it is not a complete entry. I could not confirm that the UMP loader itself runs in G3MStudio, so run it in UTMT.
 
 ## Change how it looks and works
 
