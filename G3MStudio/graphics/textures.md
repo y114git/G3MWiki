@@ -26,7 +26,7 @@ The picture fills the tab down to the splitter above the property list. Drag the
 |---|---|
 | Hover | Outlines the page item under the pointer. The line is drawn just outside the item's pixels, so no pixel of the item is covered and none lies outside the line, at every zoom. The tooltip says `Page item at {x}, {y}, {width} by {height}`. Where items overlap, the smallest one wins. |
 | Click an item | Opens that page item in its own tab. |
-| `Ctrl` + wheel | Zooms in steps from 0.25x to 8x. The wheel alone scrolls. |
+| `Ctrl` + wheel | Zooms in steps from 0.1x to 8x (0.1x, 0.25x, 0.5x, 0.75x, 1x, 2x, 3x, 4x, 6x, 8x). The wheel alone scrolls. |
 | Hold the pan button and drag | Moves the picture freely. While it is held nothing under the pointer reacts: no outline, no tooltip, no click. The pan button is the middle button; change it in [Image editor settings](../settings/image.md) (**Pan the view with**: middle, back or forward button). |
 | Right click | The context menu has **Find Usages**. |
 
@@ -53,7 +53,7 @@ A failed export or replace shows `'{name}' cannot be used: {reason}`.
 
 ## Page items, embedded images and fonts
 
-A font, tile set, **Texture Page Items** entry or **Embedded Images** entry shows its picture in a viewer with a zoom slider (1x to 8x; `Ctrl` + wheel zooms too, at any scroll position) and the buttons **Export PNG**, **Replace PNG** and **Edit Image...**. The pan button drags the picture here too. The outline of a picked tile or glyph is drawn just outside its pixels, like the hover outline of a page. A **Texture Page Items** or **Embedded Images** tab fills the space above the property list the same way a page tab does.
+A font, tile set, **Texture Page Items** entry or **Embedded Images** entry shows its picture in a viewer with a zoom slider (0.1x to 8x in the steps 0.1x, 0.25x, 0.5x, 0.75x and 1x to 8x; `Ctrl` + wheel zooms too, at any scroll position) and the buttons **Export PNG**, **Replace PNG** and **Edit Image...**. The pan button drags the picture here too. The outline of a picked tile or glyph is drawn just outside its pixels, like the hover outline of a page. A **Texture Page Items** or **Embedded Images** tab fills the space above the property list the same way a page tab does.
 
 Export asks for a file (default `texture.png`). The caption shows `Saved to {path}` or `Could not save: {reason}`. Replace asks for `Picture for {name}` and shows `Picture of {name} replaced.` If the item sits in a larger bounding box, the box is outlined and the picture is drawn where the game draws it.
 

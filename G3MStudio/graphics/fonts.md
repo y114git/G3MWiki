@@ -6,7 +6,7 @@ A GameMaker font in a data file is a bitmap: one picture (the sheet) and a list 
 
 ## Font tab layout
 
-1. The sheet viewer (150 pixels high, drag the handle under it to change the height) with a zoom slider, **Export PNG**, **Replace PNG** and **Edit Image...**. See [Textures and texture pages](textures.md).
+1. The sheet viewer (150 pixels high, drag the handle under it to change the height) with a zoom slider (0.1x to 8x), **Export PNG**, **Replace PNG** and **Edit Image...**. See [Textures and texture pages](textures.md).
 2. A line with the font settings: `Font {family}, size {size} {style}, anti-aliasing {aa}, SDF spread {sdf}`. The style is `B` for bold, `I` for italic, both or nothing.
 3. A warning when the family is not installed: `The font family "{family}" is not installed here. The preview below still uses the font's own picture; drawing the glyphs again needs the family or a font file.`
 4. The glyph list (`Glyphs: {count}`) with a filter box.
@@ -77,7 +77,7 @@ Limits: the file must be a TrueType, OpenType or font collection file of at most
 
 ## Text preview
 
-The preview draws sample text from the font's own sheet, so it shows what the game shows. Controls: **Preview text:** box (default `The quick brown fox 0123456789`), **All glyphs** (fills the field with every character the font has, without control characters), **Background:** (**Chequer**, **Dark**, **Light**, **Green**), **Zoom:** (1x, 2x, 3x, 4x, 6x, 8x, default 2x), **Show glyph boxes**. Characters without a glyph are listed: `No glyph for: {characters}`. If the sheet is not available it says `The preview draws the glyphs from the font picture, which is not available here.`
+The preview draws sample text from the font's own sheet, so it shows what the game shows. Controls: **Preview text:** box (default `The quick brown fox 0123456789`), **All glyphs** (fills the field with every character the font has, without control characters), **Background:** (**Chequer**, **Dark**, **Light**, **Green**), **Zoom:** (0.25x, 0.5x, 1x, 2x, 3x, 4x, 6x, 8x, default 2x), **Show glyph boxes**. Characters without a glyph are listed: `No glyph for: {characters}`. If the sheet is not available it says `The preview draws the glyphs from the font picture, which is not available here.`
 
 ## Add a font
 

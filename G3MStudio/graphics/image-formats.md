@@ -35,8 +35,8 @@ Inside the data file, pictures are stored on texture pages in the file's own for
 | Picture side read from a file | 8192 pixels |
 | Resize dialog and canvas handles | 1 to 4096 pixels |
 | Texture page side | 1 to 8192 pixels |
-| Sprite zoom in the sprite editor | 1x to 32x (up to 8192 screen pixels on a side) |
-| Image editor zoom | Up to 256x. Down to where the longest side is about 16 screen pixels, never below 1/256 |
+| Sprite zoom in the sprite editor | 0.1x to 32x (up to 8192 screen pixels on a side) |
+| Image editor zoom | Up to 256x. Down to where the longest side is about 16 screen pixels, never below 1/256 and never above 10% |
 | Frames cut from a sheet or GIF | 1024 |
 | Layers per frame | 64 |
 | Layer stack picture side | 16384 pixels |

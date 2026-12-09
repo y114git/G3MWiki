@@ -10,7 +10,7 @@ The tab has the frame strip and its buttons on top, then the canvas on the left 
 
 Above the canvas: a zoom out button, the zoom text (for example `4x`), a zoom in button and, for sprites with more than one frame, the **All frames** toggle. `Ctrl` with the mouse wheel zooms the canvas around the pointer, wherever the canvas is scrolled; the wheel alone scrolls, and a horizontal wheel or a touchpad swipe pans sideways.
 
-Zoom is a whole number from 1x to 32x. Every zoom change (the buttons or `Ctrl` + wheel) is stored in your settings, so a sprite tab you open later, also in a later session, starts at that zoom (cut down when the sprite would not fit). Before you have ever zoomed, a tab starts at `256 / the longer side` of the sprite, between 1x and 16x. The canvas is limited to 8192 screen pixels on a side, so a large sprite cannot reach 32x. A sprite that grows (a resize or an undo) lowers the zoom if it no longer fits.
+Zoom steps are 0.1x, 0.25x, 0.5x, 0.75x and then every whole number from 1x to 32x. The zoom text shows them as `0.1x`, `0.25x` and so on. Below 1x neighbouring pixels are averaged so thin lines stay visible. Every zoom change (the buttons or `Ctrl` + wheel) is stored in your settings, so a sprite tab you open later, also in a later session, starts at that zoom (cut down when the sprite would not fit). Before you have ever zoomed, a tab starts at `256 / the longer side` of the sprite, between 1x and 16x. The canvas is limited to 8192 screen pixels on a side, so a large sprite cannot reach 32x, and a sprite larger than 8192 pixels can only be shown below 1x. A sprite that grows (a resize or an undo) lowers the zoom if it no longer fits.
 
 ![A sprite tab zoomed to 8x with the collision mask handles and the Origin and Collision mask sections](../images/sprite-editor-canvas.png)
 
@@ -84,7 +84,7 @@ The command **Recalculate Collision Mask** builds the masks again from the frame
 
 ## Lock origin
 
-**Lock origin** (button above the canvas, or **Lock Origin** in the Sprite menu) disables the **Origin X** and **Origin Y** rows in the property list. Their tooltip says `The origin is locked. Clear Lock origin in the sprite editor to change it.` The lock does not stop a drag of the cross on the canvas or the origin presets. Playback, zoom, onion skin, the frame and the lock are kept when the tab is rebuilt after a language change.
+**Lock origin** (button above the canvas, or **Lock Origin** in the Sprite menu) disables the **Origin X** and **Origin Y** rows in the property list. Their tooltip says `The origin is locked. Clear Lock origin in the sprite editor to change it.` A locked origin also keeps its numbers when new pictures change the size of the sprite (see [Pictures of another size](sprite-frames.md#pictures-of-another-size)). The lock does not stop a drag of the cross on the canvas or the origin presets. Playback, zoom, onion skin, the frame and the lock are kept when the tab is rebuilt after a language change.
 
 ## Edit Image and Resize
 
