@@ -10,14 +10,14 @@ The window starts at 850 x 680 pixels and cannot be made smaller than 760 x 560.
 
 1. Top bar.
 2. Page header: title, description, **Clear** and the run button (**Create patch**).
-3. Operation card: **Operation** list, path fields, **Cache folder**, **Options**.
+3. Operation card: **Operation** list, path fields, **Cache folder**, **Options**, **Advanced**.
 4. Activity: progress, log, **Expand**, **Save**, **Clear**.
 
 | Area | Where | Contents |
 | --- | --- | --- |
 | Top bar | top | Version, credit line, logo, social buttons |
 | Page header | below the top bar | Operation title, description, **Clear**, **Cancel**, run button |
-| Operation card | middle | **Operation** list, path fields, **Cache folder**, **Options** |
+| Operation card | middle | **Operation** list, path fields, **Cache folder**, **Options**, **Advanced** |
 | Activity | bottom | Progress, message, log, **Expand**, **Save**, **Clear** |
 
 ### Top bar
@@ -39,7 +39,7 @@ The window starts at 850 x 680 pixels and cannot be made smaller than 760 x 560.
 
 ## Operations
 
-Pick one in the **Operation** list. Changing the operation, or switching **Batch mode**, empties the path fields and options (the **Cache folder** is kept). Only the fields that the operation uses are shown.
+Pick one in the **Operation** list. Changing the operation, or switching **Batch mode**, empties the path fields and options (the **Cache folder** and the **XDelta program** are kept). Only the fields that the operation uses are shown.
 
 | Operation (title) | Run button | Original field | Main field | Additional field | Output field |
 | --- | --- | --- | --- | --- | --- |
@@ -67,11 +67,12 @@ Field rules:
 
 - Additional fields hold one item per line, empty lines are ignored. For **Merge patches** the lines are the patches, lowest priority first, at least two. For **Merge sets**, each line is one comma-separated set, lowest priority first, at least two paths, with no comma inside a path.
 - **Run a program** and **Run XDelta arguments** pass each line as one argument, with no shell interpretation and no quoting.
-- **Run a script**: with a data file chosen, **Output data** is required. The script's `OutputDir` is the folder of **Output data**, and `InputDir` is the first line of **Script arguments**. A script without a data file can run without an output.
+- **Run a script**: **Output data** takes a folder or a file. A path that is an existing folder, ends with a slash, or has no extension is a folder: the script's `OutputDir` is that folder and the data file is not saved. Any other path is the data file to save, and `OutputDir` is its folder. With a data file chosen and no file in **Output data**, the script still runs and Activity warns `The data file will not be saved. Set an output file to save it.` `InputDir` is the first line of **Script arguments**.
 - The **Output** of **Create XDelta patch** and **Apply XDelta patch** is a file. Existing files are replaced for patch outputs; batch outputs never replace files (a `_2`, `_3`, ... suffix is added).
-- Batch file names: **Create a patch** batch writes `<input name>.g3mpatch` (`.xdelta` with **Create XDelta output**). **Apply a patch** batch writes `<original name>_<patch name><original extension>`. **Merge patches** batch writes `merge_01`, `merge_02`, ... (in line order) as `.win` files with the original's extension in the data output directory, and `.g3mpatch` files in the patch output directory.
+- Batches run on the same batch service as the CLI ([patch batch](commands/patch.md#batch-operations)), so the names and the reuse rule are the same. **Create a patch** batch writes `<input name>.g3mpatch` (`.xdelta` with **Create XDelta output**). **Apply a patch** batch writes `<original name>_<patch name><original extension>`. **Merge patches** batch writes `merge_001_<first five input names joined by _>` with the original's extension in the data output directory, and the same name as `.g3mpatch` in the patch output directory. With **Write detailed report** it also writes `<name>.merge_log.md` next to the last output.
+- A batch job whose inputs are all `.g3mpatch` files and that repeats an earlier identical job is not run again. Its outputs are copied from the first run and the summary counts it as reused.
 - A `.csx` file in **Modified input**, **Patch input**, or a merge patch line runs as a script first, against the original data file. The script's output file is used as the input.
-- **Inspect a file** reads a `.g3mpatch` or `.zip` file as a patch. Any other file is read as a data file.
+- **Inspect a file** reads a `.g3mpatch` or `.zip` file as a patch. A file that starts with the xdelta header is read as an xdelta patch, whatever its extension. Any other file is read as a data file.
 
 ![Merge patches with three patches in the additional field and the merge options](images/gui-merge-patches.png)
 
@@ -107,9 +108,20 @@ Checkboxes appear only where they apply.
 | **Merge GML code** | Merge patches, Merge patch batches | 3-way merge of GML code |
 | **Merge JSON properties** | Merge patches, Merge patch batches | Deep merge of JSON property files |
 | **Low-memory merge** | Merge patches | Sequential pipeline. Fails with `Sequential merge does not support code or property merging.` if combined with the two options above |
-| **Write detailed report** | Merge patches, Merge patch batches, Compare files | Merge: writes a Markdown report next to the merged patch, named `<patch name>.merge.md` (`merged.g3mpatch` gives `merged.merge.md`). Without a patch output it goes next to the data output. Compare: full mode (text, GML, JSON differences) |
+| **Write detailed report** | Merge patches, Merge patch batches, Compare files | Merge: writes a Markdown report next to the merged patch, named `<patch name>.merge.md` (`merged.g3mpatch` gives `merged.merge.md`), or at the **Merge report** path of **Advanced**. Without a patch output it goes next to the data output. Merge batches: `<name>.merge_log.md` (see above). Compare: full mode (text, GML, JSON differences) |
+| **Full resource listing** | Inspect a file | Prints one line per resource of a data file, or the resources by type of a patch. Same as `info -v`. A data file is then always read, not taken from the cache |
 
 **Cache folder** (every operation): optional folder for `.g3mcache` analysis files.
+
+### Advanced
+
+The **Advanced** area under the options is collapsed at first. Each row appears only where it applies.
+
+| Row | Shown for | Effect |
+| --- | --- | --- |
+| **XDelta program** | Every operation except Validate a patch, Compare files, Inspect a file and Run a program | Optional path of an xdelta program. It replaces the bundled xdelta while the field has a path. The page **Clear** button empties it |
+| **Script time limit** | Run a script | Seconds. Empty means no limit. A script that runs longer ends with an error. Zero, negative or non-numeric text fails with `The time limit must be a positive number of seconds.` |
+| **Merge report** | Merge patches | Where **Write detailed report** writes the report. Empty means next to the output (see above). Used only when that option is on |
 
 ### Browse buttons
 
@@ -117,6 +129,8 @@ All file dialogs show all files. Titles are exact.
 
 | Field | Dialog |
 | --- | --- |
+| **XDelta program** | Open file, `Choose xdelta program` |
+| **Merge report** | Save dialog `Choose merge report`, suggested name `merge.md` |
 | Original field | Open file, `Choose original data file` |
 | Main field | Open file `Choose input file`. In **Merge patches**: save dialog `Choose merged data output`, suggested name `merged` plus the original's extension (`.win` when none). In **Merge patch batches**: folder dialog `Choose data output directory` |
 | **Add files** | Open files (several), `Choose input files`. Selected paths are appended, one per line. In **Merge sets** all selected files are appended as one comma-separated line; paths with a comma or line break are refused with `Merge-set paths cannot contain commas or line breaks.`. In **Run XDelta arguments** it only logs `Enter one XDelta argument per line.` |
@@ -155,7 +169,7 @@ Closing the window while an operation runs cancels it first (the text shows `Can
 | Validate a patch | `Patch is valid: <n> changed, <n> new, <n> deleted.` |
 | Merge patches | `Patches merged without conflicts.` or `Patches merged with <n> conflict(s); <m> resolved automatically.` |
 | Compare files | `Report created: <n> difference(s).` |
-| Inspect a file | DATA: `<game> · bytecode <n> · <total> resources.` and log lines `Game`, `Bytecode`, and one `<Type>: <count>` line per resource type. Patch: `Patch: <n> changed, <n> new, <n> deleted.` |
+| Inspect a file | The summary below, and Activity prints the same report as [info](commands/info.md). DATA: `<game> · bytecode <n> · <total> resources.` Patch: `Patch: <n> changed, <n> new, <n> deleted.` XDelta patch: `XDelta patch.` |
 | XDelta create or apply | `XDelta patch created.` or `XDelta patch applied.` |
 | XDelta create or apply, failure | `XDelta creation failed.` or `XDelta application failed.`, followed by the xdelta error text |
 | Run XDelta arguments | `XDelta completed.` |
@@ -163,7 +177,7 @@ Closing the window while an operation runs cancels it first (the text shows `Can
 | Run a script | `Script completed.` |
 | Run a script, failure | The script's error text, or `Script execution failed: <message>` when the script throws |
 | Run a program | `Program completed.`, or `Program exited with code <n>.` |
-| Batches | `<done>/<total> completed; <failed> failed.` |
+| Batches | `<done>/<total> completed; <failed> failed.`, with `; <n> reused` before the period when identical jobs were copied |
 
 On a build without a bundled xdelta, the operations that can use xdelta log a warning, and the XDelta operations fail with `No xdelta is bundled for <runtime id>. Use the Run a program operation with your own xdelta.`
 
@@ -184,13 +198,15 @@ Inspect a file:
 
 1. **Data file or patch**.
 2. Result summary.
-3. Activity log with the `Game`, `Bytecode` and resource type lines.
+3. Activity log with the report of the file.
 
 ### Input checks
 
 Shown as an error in Activity and in the progress text before anything runs:
 
-`Original data file was not found.`, `Input file was not found.`, `Patch was not found.`, `File was not found.` (Inspect), `Script was not found.`, `Data file was not found.`, `Original data file was not found.` (Validate with a path that does not exist), `Choose an output path.`, `Choose an output directory.`, `Choose an output data path.` (script with data), `Choose at least 2 patches.`, `Choose at least 1 inputs.`, `Choose at least 1 patches.`, `File was not found: <path>`, `Enter at least one merge set.`, `Enter one XDelta argument per line.`, `Enter a program path or command name.`
+`Original data file was not found.`, `Input file was not found.`, `Patch was not found.`, `File was not found.` (Inspect), `Script was not found.`, `Data file was not found.`, `Original data file was not found.` (Validate with a path that does not exist), `Choose an output path.`, `Choose an output directory.`, `Choose at least 2 patches.`, `Choose at least 1 inputs.`, `Choose at least 1 patches.`, `File was not found: <path>`, `Enter at least one merge set.`, `Enter one XDelta argument per line.`, `Enter a program path or command name.`, `The time limit must be a positive number of seconds.`
+
+Validate a patch on an xdelta file fails with `<file> is an XDelta patch. Validate checks .g3mpatch files only.`
 
 ## Activity
 
@@ -218,7 +234,7 @@ The log keeps up to 1,000,000 characters. When it grows past that, the oldest li
 
 ## Scripts and dialogs
 
-**Run a script** runs the script on a background thread, so the window stays responsive. There is no timeout; use **Cancel**. `ScriptMessage` and `SetUMTConsoleText` output appears in Activity as `[Script] <text>`, `ScriptWarning` output as a warning with the same prefix. `ScriptOpenURL` is not available in the GUI and fails the script. Script dialogs open over the main window:
+**Run a script** runs the script on a background thread, so the window stays responsive. Without a **Script time limit** (see [Advanced](#advanced)) it has no timeout; use **Cancel**. `ScriptMessage` and `SetUMTConsoleText` output appears in Activity as `[Script] <text>`, `ScriptWarning` output as a warning with the same prefix. `ScriptOpenURL` is not available in the GUI and fails the script. `ExePath` is the folder above the nearest `Scripts` folder over the script, as in UTMT, else the script's folder. Script dialogs open over the main window:
 
 | Script call | Dialog |
 | --- | --- |
@@ -246,10 +262,10 @@ The log keeps up to 1,000,000 characters. When it grows past that, the oldest li
 | Topic | GUI | CLI |
 | --- | --- | --- |
 | Compare output | A report file path you choose | A folder; the file is named `diff_<timestamp>.md` |
-| Merge report | `<patch name>.merge.md`, only with **Write detailed report** | `<output>.merge_log.md`, also written when conflicts exist, or any path with `--report` |
-| Batch merge names | `merge_<nn>` (two digits) | `merge_<nnn>_<input names>` |
+| Merge report | `<patch name>.merge.md` or the **Merge report** path, only with **Write detailed report** | `<output>.merge_log.md`, also written when conflicts exist, or any path with `--report` |
+| Batch merge names | `merge_<nnn>_<input names>` | `merge_<nnn>_<input names>` |
 | Merge without any output | Merged patch next to the original DATA file, named `merged_<yyyyMMdd_HHmmss>.g3mpatch` | The same |
-| Script timeout | none | `--timeout` |
+| Script timeout | **Script time limit** in Advanced | `--timeout` |
 | Script questions and inputs | Dialogs | Answered yes or default |
 | Logging | Verbose, shown in Activity | Quiet unless `--verbose` |
 
