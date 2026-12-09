@@ -26,6 +26,15 @@ Optional precomputed inputs (`precomputedOriginalHashes`, `precomputedOriginalIn
 | `Message` | Extra text, when there is any. |
 | `Statistics` | A `PatchStatistics`: `TotalChanged`, `TotalNew`, `TotalDeleted`, `TotalChangedFiles`, `TotalNewFiles`. |
 
+### Sounds in audio groups
+
+A sound whose audio lives in an external audio group file is saved with its settings and its entry number in the group. Create reads the audio from the group files next to the modified data file, with these rules:
+
+- A group file that is the same as the original's, such as the copies next to an xdelta output, gives no audio. A sound the mod moved to another entry of that group is saved with its settings and entry number only. Before, the clip at the new entry in the original file was saved and overwrote the mod's clip when the patch was applied.
+- A sound whose entry number changed counts as changed, also when the clip is the same. The sound then points at the new entry and plays the mod's clip with the mod's group files.
+- Audio group files are compared only when sounds changed, and a file that cannot be read counts as different.
+- When the group files next to the data file do not hold the audio of sounds Create saves, it logs one warning with the sound names (the first 10 and the count of the rest). The sounds keep their settings and entry numbers and play from the group files the game has.
+
 ## Validate
 
 ```csharp
@@ -60,6 +69,17 @@ if (!applied.Success)
 A resource that fails to import makes the whole apply fail, and the output is not written. `Warnings` names the resource and the reason. Deletions in the patch run together once every other resource type is imported and before code is compiled, so a resource is deleted when nothing outside the patch's own deletions still uses it. If the output hash differs and the binary fallback also fails, the reconstructed output is kept and the result carries both warnings.
 
 The output can include external audio groups. Test it with the corresponding runner and resources rather than assuming the main `.win` file is the whole game.
+
+What an apply does with the parts a patch may not carry:
+
+- **Sounds.** A new sound whose audio is in an external audio group, or that plays from a separate audio file, is added and points at its entry or file, as in the mod's data file, also when the patch holds no audio for it. A new sound is placed in the audio group of the same name; the group number can differ between the patch's file and the target. A sound whose audio group does not exist in the target makes the apply fail and names the sound. When new sounds point at group entries or audio files that are not next to the data file, the apply logs one warning with their names (the first 10 and the count of the rest): they need the files that come with the mod.
+- **Texture pages.** A page stored in a texture group file is carried as an external page with its size and place in the group, not as a picture. The apply keeps the page external, and an export still writes its picture when the texture group file loads. A patch made before 1.1.10 holds a placeholder picture for such a page, so the apply leaves the external pages of the target as they are and reports the item as skipped (`The target page is stored in a texture group file`).
+- **Rooms.** Rooms keep the effect properties of their layers and the sequences, nine slices, particle systems and text items of their asset layers. A patched room whose asset layer the patch built anew reads back.
+- **Order.** A patch that adds resources without changing code keeps their order. A resource that the patch's asset order does not name stays in place instead of moving to the end. Asset tags stay on their assets when the apply moves or deletes assets.
+- **Code.** The locals and argument counts of root code entries and each code entry's own local variables are kept. Variables and functions that code still uses stay in the table when a patch's full table does not list them, unless the patch replaces that code. A complete code list does not delete code that an earlier patch added: only code the manifest lists as deleted goes, together with the code of a deleted script. Code the import itself created outside the target list is removed. Created scripts are named for top-level code of GMS1 and older data without the `gml_Script_` prefix.
+- **Missing chunks.** A change the target cannot take because it has no chunk for it (for example tags or sequences in an older file) is a warning of the apply, not dropped silently.
+
+If a progress callback is given, the percentage of a create, apply or merge does not go back between phases.
 
 Create, validate, and apply accept an optional `cancellationToken` as their last parameter. A cancelled apply keeps an existing output as it was. See [Cancellation and threading](cancellation-and-threading.md).
 
