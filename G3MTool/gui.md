@@ -109,7 +109,7 @@ Checkboxes appear only where they apply.
 | **Merge JSON properties** | Merge patches, Merge patch batches | Deep merge of JSON property files |
 | **Low-memory merge** | Merge patches | Sequential pipeline. Fails with `Sequential merge does not support code or property merging.` if combined with the two options above |
 | **Write detailed report** | Merge patches, Merge patch batches, Compare files | Merge: writes a Markdown report next to the merged patch, named `<patch name>.merge.md` (`merged.g3mpatch` gives `merged.merge.md`), or at the **Merge report** path of **Advanced**. Without a patch output it goes next to the data output. Merge batches: `<name>.merge_log.md` (see above). Compare: full mode (text, GML, JSON differences) |
-| **Full resource listing** | Inspect a file | Writes one line per resource of a data file, or the resources by type of a patch, to `<file>.info.txt` next to the inspected file (or to a temporary folder when that folder is not writable). Activity shows the summary and the path. Same listing as `info -v`. A data file is then always read, not taken from the cache |
+| **Full resource listing** | Inspect a file | Writes one line per resource of a data file, or the resources by type of a patch, to `<file>.info.txt` in the `g3mtool-gui` folder of the system temporary folder (with a number added when the name is taken). Activity shows the summary and the path. Same listing as `info -v`. A data file is then always read, not taken from the cache |
 
 **Cache folder** (every operation): optional folder for `.g3mcache` analysis files.
 
