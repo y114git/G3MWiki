@@ -16,7 +16,7 @@ Updating a GameBanana mod from **Update Mods** saves the current files as a vers
 
 ## Switch or delete
 
-**Switch** asks for confirmation and replaces the current mod files with the selected version. Save the current files as a version first if you want to keep edits that are not already saved.
+**Switch** asks for confirmation and replaces the current mod files with the selected version. **Update Mods** then offers only files uploaded to GameBanana after the switch, whatever their version number. Save the current files as a version first if you want to keep edits that are not already saved.
 
 **Delete** removes that saved archive after confirmation. It does not switch the active mod to a different version.
 
