@@ -19,7 +19,8 @@ This page is for you if you used UndertaleModTool (UTMT). It shows where the thi
 | **File > Open**, **File > Save** | The same. |
 | **Scripts** menu | **Tools > Run Script...**, **Tools > Run Recent Script** and **Tools > Run C# Command...**. Put your scripts in the `Scripts` folder next to the program to pick them from a list (see [Data folder](user-data.md#what-the-program-folder-holds)). |
 | Search in code | **Edit > Find in Code...** (`Ctrl+Shift+F`) |
-| Right-click > **Find all references** | Right-click > **Find Usages** |
+| Right-click > **Find all references** | Right-click > **Find Usages**. **Export...** in the Usages panel saves the list as CSV or Markdown. |
+| Drag items in the resource tree to change their order | **Edit > Move Up**, **Move Down**, **Move to Top**, **Move to Bottom**, or drag after you turn on **Settings > Explorer > Reorder resources by dragging them**. |
 | Code in the GML or ASM tab | The code editor. **Switch to assembly** in its button bar shows the bytecode. See [Code Editor](../code/code-editor.md). |
 | Run the game (Temp run game) | **Run > Run Game** (`F5`). See [Run the game](../projects/run-game.md). |
 | Run game with other runner | **Run > Run with Runtime...** |
