@@ -7,7 +7,7 @@ This page is for you if you used UndertaleModTool (UTMT). It shows where the thi
 - **No script needed for import and export.** In UTMT you ran **Scripts > Resource Exporters > ExportAllSprites.csx** or **Scripts > Resource Importers > ImportGraphics.csx**. In G3MStudio these are commands in the menus and in the right-click menu of the Explorer. Most of them work on what you selected, and every import shows a preview first.
 - **Undo works for edits and imports.** An import, a rename or a delete is one step that **Edit > Undo** (`Ctrl+Z`) takes back. A script run is the exception: see [Run your UTMT scripts](#run-your-utmt-scripts). Unsaved edits also survive a crash (see [History, journal and crash recovery](../projects/history.md)).
 - **Save checks the file first.** G3MStudio writes the new data file, reads it back to check it, and only then replaces the old one. It keeps backups (see [Saving and backups](../projects/saving.md)).
-- **Your old scripts still run.** **Tools > Run Script...** runs `.csx` scripts. Scripts written for UTMT are translated before they run, so most work as they are. You can also drop a `.csx` file on the window. Many of them are no longer needed, because the command is built in.
+- **Your old scripts still run.** **Tools > Run Script...** runs `.csx` scripts. Scripts written for UTMT are translated before they run, so most work as they are. You can also drop a `.csx` file on the window. Many of them are not needed in G3MStudio, because the command is built in.
 - **UTMT projects convert.** **Project > Open Project...** reads a UTMT project folder. See [Guide: import from UTMT](../projects/guide-utmt-import.md).
 
 ## Where things are

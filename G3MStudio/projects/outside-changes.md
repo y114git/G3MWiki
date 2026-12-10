@@ -51,7 +51,7 @@ Three states are compared resource by resource, by content hash:
 | Changed only in theirs | The project takes theirs. |
 | Removed only in the project | The data file loses the resource. |
 | Changed in both, differently | Conflict. |
-| A project made before merges existed (no base) | Every difference is a conflict. |
+| A project without a recorded base | Every difference is a conflict. |
 
 The strings, variables and functions lists follow the resources and the code, so they are never listed as conflicts.
 
