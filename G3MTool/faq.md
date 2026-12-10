@@ -66,7 +66,7 @@ Resource patching rebuilds resources and can serialize them differently. Compare
 
 ## Can I clear the cache?
 
-Yes, when no operation uses it. It holds analysis files (`.g3mcache`), not your DATA or patches. A stale entry is ignored when the source file size or MD5 changed. Caches written before 1.3.10 (CLI) and 1.0.10 (GUI) use an older layout and are rebuilt once.
+Yes, when no operation uses it. It holds analysis files (`.g3mcache`), not your DATA or patches. A stale entry is ignored when the source file size or MD5 changed. A cache in an older layout is rebuilt once.
 
 ## Why does reading a big DATA file use space in the temporary folder?
 

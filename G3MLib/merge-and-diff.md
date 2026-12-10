@@ -48,13 +48,13 @@ A successful MergeResult can have `TotalConflicts > 0`. `AutoMerged` records aut
 
 ### Merge by name
 
-With `UsePropertyMerge` on, lists that hold plain names are merged by name against the original list instead of by position: global init scripts and game end scripts (`GlobalScripts/global_scripts.json`), tags (`Tags/tags.json`) and feature flags (`FeatureFlags/feature_flags.json`). Additions and removals from every patch are kept, and the earlier patch's additions come first at a shared spot. A list with repeated names is merged as before. Two patches that make the same edit merge cleanly. A resource filter finds resources in patch archives and exports made before the folder names carried a hash suffix, in both folder name forms.
+With `UsePropertyMerge` on, lists that hold plain names are merged by name against the original list instead of by position: global init scripts and game end scripts (`GlobalScripts/global_scripts.json`), tags (`Tags/tags.json`) and feature flags (`FeatureFlags/feature_flags.json`). Additions and removals from every patch are kept, and the earlier patch's additions come first at a shared spot. A list with repeated names is merged by position. Two patches that make the same edit merge cleanly. A resource filter finds resources in patch archives and exports whose folder names have the hash suffix and in those whose folder names do not.
 
 Reference scans during a merge stop after 2 seconds per pattern and log a warning when one does.
 
 ### Merge details
 
-- Patches that each add a sound get their own audio slots, so the new sounds no longer overwrite each other's audio.
+- Patches that each add a sound get their own audio slots, so each new sound keeps its own audio.
 - When patches only add assets, the original asset order is the base and every patch's new assets follow in patch order.
 - The merged code metadata keeps the original order of the code entries. New entries follow in patch order.
 - When no input patch has a full variables table, the merged patch carries partial code metadata, like each input.
@@ -79,7 +79,7 @@ if (!comparison.Success)
 Console.WriteLine(comparison.OutputPath);
 ```
 
-A resource counts as changed when its content hash changes. The hash covers what a resource is, not where it sits: a sprite frame that only moved to another spot or page of the texture atlas, and a sound that only moved to another audio slot, hash the same while their pixels or audio match. An object hashes the same wherever it sits in the list, so a patch that deletes another object does not make it look changed. A real pixel or audio change still shows. A sound in an external audio group hashes by its group entry, so a mod that renumbers its group files changes the sound. A sprite also hashes its version and type, an object its awake flag, and a room everything a patch carries for it. Code hashes leave out the string table index after a string, so a code entry compiled with another string order is not a change. A texture page stored in a texture group file hashes by its size and place in the group, not by its picture. Hashes that older versions cached are rebuilt once (cache schema 8).
+A resource counts as changed when its content hash changes. The hash covers what a resource is, not where it sits: a sprite frame that only moved to another spot or page of the texture atlas, and a sound that only moved to another audio slot, hash the same while their pixels or audio match. An object hashes the same wherever it sits in the list, so a patch that deletes another object does not make it look changed. A real pixel or audio change still shows. A sound in an external audio group hashes by its group entry, so a mod that renumbers its group files changes the sound. A sprite also hashes its version and type, an object its awake flag, and a room everything a patch carries for it. Code hashes leave out the string table index after a string, so a code entry compiled with another string order is not a change. A texture page stored in a texture group file hashes by its size and place in the group, not by its picture. Hashes cached under an older cache schema are rebuilt once (the current schema is 8).
 
 Inputs can be DATA or resource patch archives. `Standard` produces resource summaries and changed-file lists. `Full` adds detailed text, GML, JSON, and related resource comparisons.
 

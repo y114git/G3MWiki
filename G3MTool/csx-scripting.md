@@ -105,16 +105,16 @@ For the other side, see [Coming from UTMT](../G3MStudio/getting-started/coming-f
 
 ### Stock scripts that need an edit
 
-Seven stock scripts use members that UTMT 0.9.2.0 itself no longer has, so they do not compile in UTMT either. One more opens a Windows Forms dialog only to ask for options. Change these lines and they compile in G3MTool, G3MStudio and G3M:
+Seven stock scripts use members that UTMT 0.9.2.0 itself does not have, so they do not compile in UTMT either. One more opens a Windows Forms dialog only to ask for options. Change these lines and they compile in G3MTool, G3MStudio and G3M:
 
 | Script | Change | Why |
 |---|---|---|
 | `Sample Scripts/DeltaHATE.csx` | Before `Data.Sprites.ShuffleOnlySelected(...)`, save the sprite and mask index of every object: `var objSpriteIds = Data.GameObjects.Where(o => o is not null).ToDictionary(o => o, o => (Data.Sprites.IndexOf(o.Sprite), Data.Sprites.IndexOf(o.TextureMaskId)));`. At the end, set `obj.Sprite` and `obj.TextureMaskId` from those indexes instead of `obj._sprite.CachedId` and `obj._textureMaskId.CachedId`. | `_sprite` and `_textureMaskId` are private. |
 | `Technical Scripts/13_To_14.csx` | `Data.Options.ShaderExtensionFlag = int.MinValue;` | The property is an `int`; `int.MinValue` is the same bits as `2147483648`. |
-| `Technical Scripts/14_To_16.csx` | `curr.Destination != null` becomes `curr.Kind == UndertaleInstruction.Opcode.Pop && curr.ValueVariable != null`; `curr.ValueVariable.Type` becomes `curr.ReferenceType`. | `Destination` and `Variable.Type` were removed. |
-| `Technical Scripts/FindUnusedStrings.csx` | Count every string in `Channels[j].Value.Events` instead of `Channels[j].Event`; find the `GMAnimCurve` string with `Data.Strings.FirstOrDefault(s => s?.Content == "GMAnimCurve")` instead of `trackRecurse.GMAnimCurveString`; use `Channels[k].Value.Value` for string tracks. | The sequence model changed. |
+| `Technical Scripts/14_To_16.csx` | `curr.Destination != null` becomes `curr.Kind == UndertaleInstruction.Opcode.Pop && curr.ValueVariable != null`; `curr.ValueVariable.Type` becomes `curr.ReferenceType`. | UTMT 0.9.2.0 has no `Destination` or `Variable.Type`. |
+| `Technical Scripts/FindUnusedStrings.csx` | Count every string in `Channels[j].Value.Events` instead of `Channels[j].Event`; find the `GMAnimCurve` string with `Data.Strings.FirstOrDefault(s => s?.Content == "GMAnimCurve")` instead of `trackRecurse.GMAnimCurveString`; use `Channels[k].Value.Value` for string tracks. | UTMT 0.9.2.0 keeps sequence events and values in these members. |
 | `Technical Scripts/RemoveUnusedSounds.csx` | `warning => ...` becomes `(warning, isImportant) => ...` in the `UndertaleIO.Read` call. | The warning handler takes two arguments. |
-| `UTDR Scripts/DeltaruneClearShaderData.csx` | Replace the `ImportASMString(name, "", false);` lines with one code import group: `UndertaleModLib.Compiler.CodeImportGroup importGroup = new(Data);`, then `importGroup.QueueReplace(name, "");` for each name, then `importGroup.Import();`. | `ImportASMString` was removed. |
+| `UTDR Scripts/DeltaruneClearShaderData.csx` | Replace the `ImportASMString(name, "", false);` lines with one code import group: `UndertaleModLib.Compiler.CodeImportGroup importGroup = new(Data);`, then `importGroup.QueueReplace(name, "");` for each name, then `importGroup.Import();`. | UTMT 0.9.2.0 has no `ImportASMString`. |
 | `Utility Scripts/ScaleAllTextures.csx` | `(uint)` becomes `(int)` in the two `myTile.SourceX` and `myTile.SourceY` lines. | `SourceX` and `SourceY` are `int`. |
 | `Resource Importers/ImportGraphicsAdvanced.csx` | Remove `using System.Windows.Forms;` and `using System.Drawing;`, and replace the body of `OffsetResult()` with questions: `ScriptQuestion` for the special type and the playback type, `SimpleTextInput` for the special version, the animation speed and the origin position (one of the names in `offsets`). | Only that options dialog used Windows Forms. |
 

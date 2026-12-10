@@ -61,7 +61,7 @@ The manifest is indented JSON with these keys.
 
 `applyPlan` has `mode` (`standard`), the flags `requiresCodePipeline`, `requiresTexturePipeline`, `requiresAssetReorder`, `requiresHeavyFinalize`, `supportsDirectResourceApply`, and the lists `simpleResourceTypes` and `heavyResourceTypes`. Applying uses the plan when present and computes it from `resources` when missing.
 
-The `texture_NNNN.json` of an embedded texture page (`EmbeddedTextures/texture_0000/`) always has an `external` flag. A page whose picture is stored in a texture group file has `external` set to true and also carries `width`, `height`, `indexInGroup` and `blockSize`. Its picture is not in the patch, except a PNG written to look at when the texture group file loaded. Applying such a patch keeps the page external. Patches made before G3MLib 1.1.10 have no `external` flag and hold a 1 by 1 placeholder picture for these pages.
+The `texture_NNNN.json` of an embedded texture page (`EmbeddedTextures/texture_0000/`) always has an `external` flag. A page whose picture is stored in a texture group file has `external` set to true and also carries `width`, `height`, `indexInGroup` and `blockSize`. Its picture is not in the patch, except a PNG written to look at when the texture group file loaded. Applying such a patch keeps the page external. A page without the `external` flag holds a 1 by 1 placeholder picture instead, and the apply leaves the target's external page as it is.
 
 ## Safety checks and limits
 

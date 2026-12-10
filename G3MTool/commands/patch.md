@@ -94,7 +94,7 @@ Messages:
 | `Invalid patch JSON in '<entry>': <reason>` | A JSON entry in the archive is malformed |
 | `Unsupported resource type in patch: '<type>'` | The manifest names an unknown resource type |
 | `Invalid patch: CodeEntries present without variables_functions.json or code_patch_metadata.json` | Code entries without their metadata |
-| `Patch apply failed: <n> resource type(s) failed during import; output was not written` | A resource could not be imported. A warning line `ERROR applying <type>/<name>: <reason>` before it names the resource (not printed with `--json`). Since 1.3.9 a broken room or object file fails the apply; before, it was skipped and the apply reported success |
+| `Patch apply failed: <n> resource type(s) failed during import; output was not written` | A resource could not be imported. A warning line `ERROR applying <type>/<name>: <reason>` before it names the resource (not printed with `--json`). A broken room or object file also fails the apply |
 | `No resources were applied successfully` | Nothing could be applied |
 | `Integrity validation failed: <details>` | The patched data failed its checks |
 | `Saved data validation failed: <details>` | The written file did not read back |
