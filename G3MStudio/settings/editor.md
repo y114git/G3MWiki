@@ -25,6 +25,9 @@ The **Code editor** category sets the text size and look of code tabs, completio
 | **Asset types to replace** | Checkboxes | All on | **Sprites**, **Objects**, **Rooms**, **Sounds**, **Paths**, **Fonts**, **Shaders**, **Scripts**, **Tile Sets**, **Particle Systems** | The types whose numbers are replaced. `codeAssetNumberTypes`. |
 | **Tab width** | Number | 4 | 2 to 8 | Columns of one tab and one indent step. `codeTabWidth`. |
 | **Tooltip delay** | Number | 400 ms | 300 to 3000, step 100 | How long the pointer rests on a name before a tooltip or info card shows. `codeHoverDelayMs`. |
+| **Go to definition with** | List | **Ctrl+click** | **Ctrl+click**, **Click**, **F12 only** | The click that goes to the definition of a name. `F12` always works. See [Go to Definition](../code/gml-intelligence.md#go-to-definition-and-peek-definition). `codeNavigate` (`CtrlClick`, `Click`, `Off`). |
+| **Open resources reached from code in a preview tab** | Checkbox | Off | On, off | On, a resource opened from code uses the preview tab, which the next one replaces. `codeNavigatePreview`. |
+| **Underline the name a click goes to** | Checkbox | On | On, off | The name under the pointer is underlined while a click would go to its definition. `codeNavigateUnderline`. |
 | **Search while typing in the Search panel** | Checkbox | On | On, off | On, the panel searches about 120 ms after the last key. Off, it searches on `Enter` or **Search**. `searchLive`. |
 | **Context lines in search results** | Number | 1 | 0 to 3 | Lines shown above and below each match in the Search panel. `searchContextLines`. |
 | **Most results listed** | Number | 5000 | 500 to 100000, step 500 | The Search panel stops listing here and shows a **Show more** row. `searchMaxResults`. |

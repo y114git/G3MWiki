@@ -9,7 +9,7 @@ The code editor shows one code entry of the data file as GML text and lets you c
 A code entry is one piece of GameMaker code: a script, an object event, a room creation code or a function inside another entry. See [Code Entries](code-entries.md) for what each GameMaker item maps to.
 
 - Double-click a code entry in the Explorer, or press `Ctrl+P` and type its name.
-- Press `F12` or `Ctrl+click` on a name in code to open the script or resource it names.
+- Press `F12` or `Ctrl+click` on a name in code to open the resource, script or code entry that defines it. See [Go to Definition](gml-intelligence.md#go-to-definition-and-peek-definition).
 - Double-click a row in the Problems panel, the Usages panel or the Search panel to open the entry at that line.
 
 The tab shows "Decompiling..." while G3MStudio turns the compiled bytecode back into GML. Decompiling runs in the background, so other tabs stay usable. If it fails, the tab shows the assembly instead (see [Code Entries](code-entries.md#assembly-view)).

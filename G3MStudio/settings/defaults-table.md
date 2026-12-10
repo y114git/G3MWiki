@@ -66,6 +66,9 @@ This page lists every setting of `settings.json` with its default and its allowe
 | `codeTabWidth` | 4 | 2 to 8 |
 | `codeHoverDelayMs` | 400 | 300 to 3000 |
 | `searchLive` | true | true, false |
+| `codeNavigate` | `CtrlClick` | `CtrlClick`, `Click`, `Off` |
+| `codeNavigatePreview` | false | true, false |
+| `codeNavigateUnderline` | true | true, false |
 | `searchContextLines` | 1 | 0 to 3 |
 | `searchMaxResults` | 5000 | 500 to 100000 |
 | `decompiler` | empty (library defaults) | see [Decompiler settings](decompiler.md) |

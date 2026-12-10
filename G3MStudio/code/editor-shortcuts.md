@@ -10,7 +10,7 @@ Names are the menu labels. "Needs write access" means the command does nothing i
 
 | Command | Default key | Needs write access | What it does |
 |---|---|---|---|
-| Go to Definition | `F12` | no | Moves to the declaration of the name at the caret in this text, or opens the script or resource tab it names. `Ctrl+click` does the same. |
+| Go to Definition | `F12` | no | Moves to the declaration of the name at the caret in this text, or opens the resource, the code entry that declares it, or its Function Reference page. `Ctrl+click` does the same (**Settings > Code editor > Go to definition with**). |
 | Peek Definition | `Alt+F12` | no | Shows the definition in a popup without leaving the text. `Esc` closes it. |
 | Parameter Hints | `Ctrl+Shift+Space` | no | Shows the signature of the call around the caret. |
 | Quick Fix | `Ctrl+.` | yes | Opens the fixes for the problem at the caret. |

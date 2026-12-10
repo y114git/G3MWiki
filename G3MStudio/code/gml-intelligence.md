@@ -55,9 +55,13 @@ Typing, scrolling or leaving the text closes the card.
 
 `F12` (or `Ctrl+click`) on a name:
 
-- A local, a parameter, a `globalvar`, or a function, enum or macro declared in this text: the caret moves to the declaration.
-- A script: opens its code in a tab. Another resource: opens its tab.
-- A built-in name has no definition and nothing happens.
+- A local, a parameter, a `globalvar`, a function, enum, enum member or macro declared in this text, or a variable this text assigns: the caret moves to the declaration.
+- A resource: opens its tab. A script opens its code.
+- A function, macro, enum or global declared in another code entry (for example `global.score` set in a global script): opens that entry with the caret on the declaration.
+- An instance variable of an object (`obj_player.hp`, or `hp` in the object's own events): opens the Create code that assigns it.
+- A built-in name: opens it in the **Function Reference** panel.
+
+**Settings > Code editor > Go to definition with** picks the click: **Ctrl+click** (the default), **Click** (a plain click on a name goes, unless you drag a selection) or **F12 only**. While a click would go somewhere, the name under the pointer is underlined and the pointer turns into a hand. Clear **Underline the name a click goes to** to hide the underline. With **Open resources reached from code in a preview tab**, a resource opens in the preview tab that the next one replaces.
 
 `Alt+F12` opens a read-only popup with the definition instead. For a function in another script, the popup shows that whole script scrolled so the definition is the first line. `Esc` closes it. The context menu entries **Go to Definition** and **Peek Definition** are grayed out when the name has no target.
 
