@@ -22,8 +22,8 @@ G3M installs these without Manual installation, from a download or from an archi
 
 | Content | Folder in the game's data folder | How G3M recognizes it |
 | --- | --- | --- |
-| Night guard | `addons/<Name>/` | `extras_info.txt` with the guard's pictures or dialogue. The folder name is the guard's name in the game |
-| Animatronic skin | `skins/<NN>_<Name>/` | A name that starts with the animatronic's number, `01_` to `91_`, with `sprites`, `sounds`, `data.txt` or `dialogue.txt` inside |
+| Night guard | `addons/<Name>/` | The guard's pictures and dialogue, such as `portrait.png`, `silhouette.png` and `extras_info.txt`. The folder name is the guard's name in the game |
+| Animatronic skin | `skins/<NN>_<Name>/` | A name that starts with the animatronic's number, `01_` to `91_` (`100_` to `201_` for mods that add animatronics), with `sprites`, `sounds`, `data.txt` or `dialogue.txt` inside |
 | Office | `offices/<Name>/` | Office pictures such as `wall_front.png`, `fan_off.png` or `cameras/` |
 
 An archive that also has other files (a data file, a patch, a program), a folder the game would not read, or several variants of one folder goes to [Manual installation](../mods/importing.md). Set the data folder in **Settings > Game**.
