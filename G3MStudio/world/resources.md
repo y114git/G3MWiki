@@ -64,7 +64,7 @@ The copy owns its events, layers, frames and code entries. For sprites, fonts an
 
 With **Settings > Explorer > Reorder resources by dragging them** on, drag a resource onto another of its type in the Explorer to give it that place. It is off by default.
 
-The ID of a resource is its place in the list, so a move changes the IDs of every resource it passes. G3MStudio asks first ("Move {name}? This changes the IDs of {count} resources, {name} included."). References held by the data file follow the move. A number in code that stands for one of those IDs would not, so the move is refused while code holds one, and the message names the entries. Code entries that cannot be decompiled cannot be checked, so the question lists them. Run [Replace Numbers with Asset Names](../code/asset-numbers.md) first. The move is one undo step.
+The ID of a resource is its place in the list, so a move changes the IDs of every resource it passes. G3MStudio asks first ("Move {name}? This changes the IDs of {count} resources, {name} included."). References held by the data file follow the move. A number in code that stands for one of those IDs would not, so the move is refused while code holds one, and the message names the entries. Code entries that cannot be decompiled cannot be checked, so the question lists them. Text typed in an open code tab is applied before the check. While the file is being saved, a move is refused. Run [Replace Numbers with Asset Names](../code/asset-numbers.md) first. The move is one undo step.
 
 ## Delete
 
