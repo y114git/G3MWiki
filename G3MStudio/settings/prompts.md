@@ -24,6 +24,7 @@ Each prompt is one row. A prompt that can be answered yes or no is a list with *
 | **Keep folders, collections and tags when copying to another file** | List | **Ask** | all three |
 | **Delete a resource** | Checkbox | Asks | |
 | **Delete several resources** | Checkbox | Asks | |
+| **Move a resource in its list** | Checkbox | Asks | |
 | **A resource in several folders** | Checkbox | Asks | |
 | **Replace a font** | List | **Ask** | all three |
 | **Revert to the saved file** | List | **Ask** | all three |

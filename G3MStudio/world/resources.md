@@ -60,7 +60,11 @@ The copy owns its events, layers, frames and code entries. For sprites, fonts an
 
 ## Move up and down
 
-**Edit** > **Move Up** and **Move Down** swap the selected resource with its neighbour in its list. At the end of a list nothing happens. The order of the list is the order in the data file.
+**Edit** > **Move Up** (`Ctrl+Alt+Up`) and **Move Down** (`Ctrl+Alt+Down`) swap the selected resource with its neighbour in its list. **Move to Top** (`Ctrl+Alt+Home`) and **Move to Bottom** (`Ctrl+Alt+End`) move it to an end, and the resources in between each move one place. At the end of a list nothing happens. The order of the list is the order in the data file.
+
+With **Settings > Explorer > Reorder resources by dragging them** on, drag a resource onto another of its type in the Explorer to give it that place. It is off by default.
+
+The ID of a resource is its place in the list, so a move changes the IDs of every resource it passes. G3MStudio asks first ("Move {name}? This changes the IDs of {count} resources, {name} included."). References held by the data file follow the move. A number in code that stands for one of those IDs would not, so the move is refused while code holds one, and the message names the entries. Run [Replace Numbers with Asset Names](../code/asset-numbers.md) first. The move is one undo step.
 
 ## Delete
 

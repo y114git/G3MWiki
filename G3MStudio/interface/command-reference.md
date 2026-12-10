@@ -118,8 +118,10 @@ Conditions: "data file open" means any data file is loaded. "sound in front or s
 | `edit.reveal` | Reveal in Explorer |  | data file open |
 | `edit.toggleFavourite` | Add to or Remove from Favourites |  | data file open |
 | `edit.addTag` | Add Tag... |  | data file open |
-| `edit.moveUp` | Move Up |  | resource or folder selected |
-| `edit.moveDown` | Move Down |  | resource or folder selected |
+| `edit.moveUp` | Move Up | `Ctrl+Alt+Up` | resource or folder selected |
+| `edit.moveDown` | Move Down | `Ctrl+Alt+Down` | resource or folder selected |
+| `edit.moveTop` | Move to Top | `Ctrl+Alt+Home` | resource or folder selected |
+| `edit.moveBottom` | Move to Bottom | `Ctrl+Alt+End` | resource or folder selected |
 | `edit.copyName` | Copy Name |  | resource or folder selected |
 | `edit.findUnreferenced` | Find Unreferenced Assets |  | data file open |
 | `edit.findChildren` | Find Child Objects |  | data file open |

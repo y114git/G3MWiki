@@ -29,7 +29,7 @@ In order. A group of items ends with a line.
 | **Move to Folder...**, **Add to Another Folder...**, **Cut**, **Add to Collection...**, **Rename with Pattern...**, **Select All of This Type** | All |
 | **Remove from Folder, Collection or Tag** | When the entry is listed under a folder, collection or tag |
 | | |
-| **Move Up**, **Move Down** | Entries that can move in their list. Each shows only when that direction is possible. |
+| **Move Up**, **Move Down**, **Move to Top**, **Move to Bottom** | Entries that can move in their list. Each shows only when that move is possible. |
 | **Delete Resource...** | Types that can be deleted, and table entries such as functions and variables |
 | **Paste into Folder** | After Delete, when something is cut and the entry is listed in a folder. |
 | | |

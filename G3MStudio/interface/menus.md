@@ -28,7 +28,7 @@ This page lists every menu of the menu bar with its items in order. Each item is
 
 ## Edit
 
-Undo, Redo, Rename..., Duplicate Resource..., Move Up, Move Down, Copy Name, Add to or Remove from Favourites, Add Tag..., Delete Resource..., Select All, Find, Find in Code..., Replace in Code..., Find Usages, Find What It Uses, Find Unreferenced Assets, Find Child Objects, then Go to Object, Go to Sprite.
+Undo, Redo, Rename..., Duplicate Resource..., Move Up, Move Down, Move to Top, Move to Bottom, Copy Name, Add to or Remove from Favourites, Add Tag..., Delete Resource..., Select All, Find, Find in Code..., Replace in Code..., Find Usages, Find What It Uses, Find Unreferenced Assets, Find Child Objects, then Go to Object, Go to Sprite.
 
 Replace Numbers with Asset Names in All Code... comes after Replace in Code.... **Go to Object** (`Ctrl+F12`) and **Go to Sprite** (`Alt+Shift+F12`) are on when the thing in front leads somewhere (a selected room instance, an object, a layer or a sprite element). Otherwise a toast says "Nothing here to go to." See [Command palette and Go To](command-palette-and-go-to.md#go-to-object-and-go-to-sprite).
 

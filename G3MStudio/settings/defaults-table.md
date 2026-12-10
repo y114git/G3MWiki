@@ -35,6 +35,7 @@ This page lists every setting of `settings.json` with its default and its allowe
 | `explorerHideBroken` | false | true, false |
 | `explorerOpenDataOnSearch` | false | true, false |
 | `explorerHideData` | false | true, false |
+| `explorerAllowReorder` | false | true, false |
 | `explorerAnonymousFunctions` | `Dim` | `Show`, `Dim`, `Hide` |
 | `explorerStructConstructors` | `Dim` | `Show`, `Dim`, `Hide` |
 | `explorerInnerFunctions` | `Dim` | `Show`, `Dim`, `Hide` |
@@ -65,10 +66,10 @@ This page lists every setting of `settings.json` with its default and its allowe
 | `codeAssetNumberTypes` | all ten types | `sprites`, `objects`, `rooms`, `sounds`, `paths`, `fonts`, `shaders`, `scripts`, `tileSets`, `particleSystems` |
 | `codeTabWidth` | 4 | 2 to 8 |
 | `codeHoverDelayMs` | 400 | 300 to 3000 |
-| `searchLive` | true | true, false |
 | `codeNavigate` | `CtrlClick` | `CtrlClick`, `Click`, `Off` |
 | `codeNavigatePreview` | false | true, false |
 | `codeNavigateUnderline` | true | true, false |
+| `searchLive` | true | true, false |
 | `searchContextLines` | 1 | 0 to 3 |
 | `searchMaxResults` | 5000 | 500 to 100000 |
 | `decompiler` | empty (library defaults) | see [Decompiler settings](decompiler.md) |
