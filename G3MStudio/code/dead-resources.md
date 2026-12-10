@@ -44,6 +44,10 @@ A resource used only by other dead resources is listed too, so a whole dead chai
 
 Press **Scan again** after any change.
 
+## Export
+
+Press **Export...** to save the listed resources as a CSV or Markdown file, safe and maybe used ones alike. Each row has the type, the name, the ID and, for a maybe used resource, the reason. The window then says "Saved {count} rows to {name}."
+
 ## Dead Resources versus Find Unreferenced Assets
 
 **Edit > Find Unreferenced Assets** lists the same unused assets (whole chains included) in the Usages panel without the safety sorting, and lets you exclude rows and delete the rest. The Dead Resources window is the safer tool. See [Find Usages](find-usages.md).

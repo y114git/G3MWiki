@@ -60,6 +60,10 @@ For this list the panel shows two buttons:
 
 Select several rows with `Ctrl+click` and `Shift+click`. For a more careful list with reasons, use [Dead Resources](dead-resources.md).
 
+## Export the list
+
+Press **Export...** above the list to save the rows shown as a file. Pick **CSV** or **Markdown** as the file type. Each row has the kind of the entry, its name, its ID and where the use is (the property, or the code line and its text). The Markdown file starts with the status line, then a table. A notice says "Saved {count} rows to {name}." The button shows for every list in the panel: Find Usages, Find What It Uses, Find Unreferenced Assets and Find Child Objects.
+
 ## Find Child Objects
 
 Lists the objects that name the selected object as their parent, in the Usages panel. The status line uses the same texts as Find Usages ("Places that use {name}: {count}."). The command works on an object only.
