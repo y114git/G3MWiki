@@ -1,6 +1,7 @@
 # Table of contents
 
 * [G3MStudio](README.md)
+* [G3MStudio vs UndertaleModTool](comparison.md)
 
 ## Getting started
 

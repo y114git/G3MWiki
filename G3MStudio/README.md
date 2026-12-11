@@ -2,6 +2,8 @@
 
 G3MStudio is an editor for GameMaker data files such as `data.win`. It browses and changes sprites, sounds, objects, rooms, code and more, and builds mods and patches from your changes. This page gives the overview and links to every area of the wiki.
 
+<p align="center"><a href="comparison.md">What is the difference between G3MStudio and UndertaleModTool?</a></p>
+
 ## Who it is for
 
 Modders, translators and tinkerers who work on a finished GameMaker game without its project. You open the game's data file, edit it, save, and run the game to test.

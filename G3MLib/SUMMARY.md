@@ -1,6 +1,7 @@
 # Table of contents
 
 - [G3MLib](README.md)
+- [G3MLib vs UndertaleModLib](comparison.md)
 - [Getting started](getting-started.md)
 
 ## APIs and examples

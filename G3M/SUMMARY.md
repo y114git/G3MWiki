@@ -1,6 +1,7 @@
 # Table of contents
 
 - [G3M](README.md)
+- [Comparison with other mod managers](comparison.md)
 - [Getting started](getting-started.md)
 
 ## Playing and managing games

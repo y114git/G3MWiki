@@ -2,6 +2,8 @@
 
 G3MLib is a .NET library for reading and editing GameMaker DATA, compiling and decompiling GML, exporting resources, creating and applying patches, merging changes, and generating difference reports.
 
+<p align="center"><a href="comparison.md">What is the difference between G3MLib and UndertaleModLib?</a></p>
+
 The package id is `G3MLib`, the version is **1.1.10**, and its target framework is **.NET 10**. It has no application window or game launcher. An application using the library supplies its own interface, paths, progress display, and script interaction. See [Limits and defaults](limits-and-defaults.md) for the dependencies and [Host integration](hosting.md#embed-the-library-in-an-application) for the steps an application takes.
 
 | Task | Guide |

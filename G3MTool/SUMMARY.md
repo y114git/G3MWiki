@@ -1,6 +1,7 @@
 # Table of contents
 
 - [G3MTool](README.md)
+- [G3MTool vs Delta Patcher vs UndertaleModCli](comparison.md)
 - [Getting started](getting-started.md)
 - [Graphical application](gui.md)
 - [Use G3MTool in scripts](automation.md)

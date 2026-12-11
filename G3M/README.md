@@ -2,6 +2,8 @@
 
 G3M manages mods for GameMaker games. Install a mod, select it in the Library, and launch the game with that selection. The normal launch mode restores the game files after the game closes.
 
+<p align="center"><a href="comparison.md">What is the difference between G3M, Deltamod, PizzaOvenPLUS, and Simple FB3 Manager?</a></p>
+
 The application is version **3.4.8**, distributed under GPL-3.0. Release packages support Windows, Linux, and macOS on x64 and ARM64.
 
 ## Choose a guide
