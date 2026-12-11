@@ -48,7 +48,7 @@ Versions compared: **G3MLib 1.1.10** and **UndertaleModLib from UndertaleModTool
 | Diff two files | Standard and full reports | No (only a byte-for-byte equality check) |
 | Reference index | Find usages, unreferenced assets, rename and clone with undo | No (UndertaleModTool's window has its own reference search) |
 | GameMaker `.yy` files | Read and write | No (one stock UndertaleModTool script imports font data from a `.yy`) |
-| UndertaleModTool `.csx` scripts | Translated and run: 100 of 110 stock scripts unchanged, 8 more after a small edit | Native; 7 stock scripts fail to compile |
+| UndertaleModTool `.csx` scripts | Translated on the fly (no UTMT scripts bundled): 100 of 110 stock scripts unchanged, 8 more after a small edit | Native; 7 stock scripts fail to compile |
 | License | GPL-3.0-only | GPL-3.0 |
 
 ## Getting the library
@@ -75,7 +75,7 @@ The package holds the library, XML docs, symbols with Source Link, license files
 | GameMaker Studio 1 files | Yes (rooms read with empty layer lists, like UTMT) | Yes |
 | GameMaker 2024.x and 2026.1 | Yes | Yes |
 | Audio groups (`audiogroupN.dat`) | Read and write | Read and write |
-| Large embedded audio | Kept in a temporary file until used | Kept in memory |
+| Large embedded audio | Spilled to a temp file until played or exported (cuts RAM usage, cleaned up on close) | Kept in memory |
 | Load warnings | `LoadWarnings`; `MayLoseDataOnSave` when something cannot be written back exactly | Warning and message callbacks |
 | Repair and validate | `RepairAndValidate` | No |
 
@@ -89,7 +89,7 @@ The package holds the library, XML docs, symbols with Source Link, license files
 | Merge two or more patches | Three-way GML merge, property merge, conflict count and report | No (a project can list sub-projects that import in order, without a conflict report) |
 | Diff two data files or patches | Standard and full reports | No |
 | xdelta | Optional fallback copy inside a patch; host supplies the xdelta program | No |
-| Patch file safety limits | Entry names checked; 64 MiB manifest, 2 GiB per entry, 4 GiB total, 500,000 entries | Not applicable |
+| Patch file safety limits | Safe path checks + built-in zip-bomb caps (64 MiB manifest, 2 GiB/entry, 4 GiB total, 500,000 entries) | Not applicable |
 
 ## GML
 

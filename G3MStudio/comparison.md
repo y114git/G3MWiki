@@ -94,7 +94,7 @@ Versions compared: **G3MStudio 1.2.2** and **UndertaleModTool 0.9.2.0** (latest 
 | Outline and breadcrumb | Yes | No |
 | Check while typing | About 400 ms after the last key, against the open game | No |
 | Lint rules | 17 (G3M101 to G3M117), each can be turned off | No (a stock script checks `.csx` scripts, not GML) |
-| Check all code after opening | Optional, fills the Problems panel | Through a stock script (CheckDecompiler): recompiles all code and writes lists of failures; not run on open |
+| Check all code after opening | Optional (off by default), checks all entries in the background and fills the Problems panel | Through a stock script (CheckDecompiler): recompiles all code and writes lists of failures; not run on open |
 | Search all code | Case, whole word, regex, preview, search while typing | Case, regex, multiline regex, search in assembly, filter by code entry name |
 | Replace in all code | Yes, with preview | Through a stock script (FindAndReplace: case, multiline, regex); no preview |
 | Find references | Find Usages, Find What It Uses, Find Child Objects; export of results as CSV or Markdown | Find all references, with a type filter and export of results |
@@ -119,7 +119,7 @@ Versions compared: **G3MStudio 1.2.2** and **UndertaleModTool 0.9.2.0** (latest 
 | Layers | Opacity and 5 blend modes | No |
 | Adjustments | Hue, saturation, brightness, contrast, posterize, dither, outline, blur, greyscale | No |
 | Animation preview | Speed, loop, onion skin | Playback speed fields |
-| Picture of another size | Asks: stretch, keep 1:1 or grow the sprite; keeps or fits the collision box | Replaces the texture page picture |
+| Picture of another size | Asks: stretch, keep 1:1 or grow the sprite; keeps or fits the collision box (choice can be remembered in Settings) | Replaces the texture page picture |
 | Collision masks | 9 modes, including precise per frame and rotated rectangle; tolerance | 3 modes (rectangle, precise, rotated rectangle) and a box mode number |
 | Zoom | From 10% | No zoom in the sprite editor (the texture page editor zooms with the mouse wheel) |
 | Texture pages | Export, replace, edit, move to group, resize, repack all | Export and replace a page item or page as PNG |
@@ -172,12 +172,12 @@ Versions compared: **G3MStudio 1.2.2** and **UndertaleModTool 0.9.2.0** (latest 
 
 | | G3MStudio | UndertaleModTool |
 |---|---|---|
-| Save | Writes a new file, reads it back to check it, keeps 1 to 100 backups, then replaces | Writes a temporary file, then moves it over the original |
+| Save | Writes a new file, reads it back to check it, optionally keeps 1 to 100 backups (configurable in Settings), then replaces | Writes a temporary file, then moves it over the original |
 | Undo | Every edit, with a memory limit you set | Code text, room editor, tile editor |
-| Crash recovery | Unsaved edits come back after a crash | No |
+| Crash recovery | Restores unsaved edits after a crash (local only, configurable) | No |
 | Lost data file | Finds the moved file by hash | No |
 | Project folders | Full or Delta projects, one file per resource | One file per resource |
-| Autosave and snapshots | Autosave options; newest 500 snapshots kept | No built-in autosave; the AutoBackup stock script copies the data file on a timer (5 minutes or more) |
+| Autosave and snapshots | Optional autosave (interval configurable); keeps up to 500 project snapshots (older ones pruned automatically) | No built-in autosave; the AutoBackup stock script copies the data file on a timer (5 minutes or more) |
 | Outside changes to the file | Three-way merge, replace, keep both, decide later | No |
 | Git | Panel: init, branches, fetch, pull, push, stage, commit | No |
 | Open UTMT projects | Yes | Yes |
@@ -192,7 +192,7 @@ Versions compared: **G3MStudio 1.2.2** and **UndertaleModTool 0.9.2.0** (latest 
 | Validate a patch | Yes | No validate command; a project can list strings that must exist, otherwise the import stops |
 | Compare two data files | Side by side, picture overlay, swipe, difference | No |
 | Mod packs | Export and apply, with a status per change | Project folders (assets, scripts, file copies, BPS patches, sub-projects), applied with backup and restore; no status per change |
-| Keep the original game file | Automatic copy on first open | Only for project imports: changed files are copied to `.modbackup` and restored before the next import |
+| Keep the original game file | Optional clean copy on first open (used for diffs and creating patches; can be turned off in Settings) | Only for project imports: changed files are copied to `.modbackup` and restored before the next import |
 
 ## Running the game
 
@@ -228,7 +228,7 @@ Versions compared: **G3MStudio 1.2.2** and **UndertaleModTool 0.9.2.0** (latest 
 | Settings | 20 pages | One window with about 15 options |
 | Plugins | Install from ZIP, folder or GitHub; update; hot reload | No |
 | Updates | Downloads the zip for your system, checks its SHA-256, rolls back on failure | Debug builds only: "Update app to latest commit", no checksum |
-| Crash and hang reports | Optional and anonymous; hang reports after 10 s | No reports sent; crashes are written to text files next to the program |
+| Crash and hang reports | Opt-in and anonymous (off unless enabled; hang reports trigger after a 10 s freeze) | No reports sent; crashes are written to text files next to the program |
 
 ## What UndertaleModTool has that this page does not list for G3MStudio
 

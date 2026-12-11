@@ -95,7 +95,7 @@ G3MTool patch merge data.win modA.g3mpatch modB.xdelta modC.g3mpatch --code --pr
 | Two mods edit the same code | `--code`: three-way GML merge | No | No |
 | Two mods edit the same properties | `--properties`: deep merge | No | No |
 | Conflicts | Counted and written to a Markdown report | No | No |
-| Low memory mode | `--sequential` | No | No |
+| Low memory mode | `--sequential` (applies mods one by one instead of holding all in RAM) | No | No |
 | Many merge sets | `patch batch merge` | No | No |
 
 Other programs use this command: Deltamod 2 and Simple FB3 Manager run G3MTool to combine the mods a player has turned on.
@@ -117,7 +117,7 @@ Other programs use this command: Deltamod 2 and Simple FB3 Manager run G3MTool t
 | Run a script on a data file | `execute script.csx --data data.win --output out.win` | `load data.win --scripts script.csx --output out.win` |
 | UndertaleModTool scripts | Names translated to G3MLib before compiling; 100 of 110 stock scripts compile unchanged, 8 more after a small edit (7 of them fail in UndertaleModTool 0.9.2.0 as well); 2 need UndertaleModTool's own window | Native; 7 stock scripts fail to compile |
 | `#load` helpers and Newtonsoft.Json | Yes | Yes |
-| Script questions and inputs | Console answers yes and default values; the window version opens dialogs | Console prompts |
+| Script questions and inputs | CLI auto-answers defaults for unattended runs; GUI opens dialogs | Console prompts |
 | Time limit | `--timeout <seconds>` | No |
 | Stop with Ctrl+C | Yes, exit code 130, temporary files removed | No handler: Ctrl+C ends the process at once, without cleanup |
 | Export to a folder without saving the data file | `--output <folder>` | `dump` |
@@ -163,7 +163,7 @@ Other programs use this command: Deltamod 2 and Simple FB3 Manager run G3MTool t
 | | G3MTool | Delta Patcher | UndertaleModCli |
 |---|---|---|---|
 | Original file | Never changed; output is a new file | Replaced by default | Saved only where `--output` points |
-| Broken or hostile patch files | Unsafe names refused; limits: 64 MiB manifest, 2 GiB per entry, 4 GiB total, 500,000 entries | Not applicable | Not applicable |
+| Broken or hostile patch files | Safe path checks + built-in zip-bomb caps (64 MiB manifest, 2 GiB/entry, 4 GiB total, 500,000 entries) | Not applicable | Not applicable |
 | Patch made for another game version | `patch validate --data` warns; apply skips the stored xdelta copy when the MD5 does not match | Checksum error while applying | Not applicable |
 | Failed apply | Nothing written | Patched file not created | Not applicable |
 | Example wrong-file message | "This is a zip archive or a .g3mpatch, not a GameMaker data file. Pick the game's data.win (or game.unx, game.ios, data.droid)." | "See log" or a checksum message | Parser error |

@@ -61,7 +61,7 @@ Three of the four merge data-file mods with the same engine: Deltamod and Simple
 | Profiles | Yes: own mods, selection, order and game per profile; export and import as ZIP | No | Installations: own game copy and enabled mods each (mods are shared) | No |
 | Load order | Drag and drop, steps, recommended order | No priority order (rows can be dragged; a clash is decided per file in a dialog) | No (folder order; its code says priority "was planned but removed") | Patches listed from lowest to highest priority |
 | Merge several data-file mods | Yes, through G3MTool, with a conflict report | Only GMLoader-style folder mods (merged into one build, file clashes asked); other data-file mods one at a time | Yes at launch, through G3MTool | Yes, through the bundled G3MTool, with a merge log |
-| Put the original game back after playing | Yes, after a normal launch | No automatic restore (at the next build, or with the Clean PO. Files button) | Yes: waits for the game to close, then restores; also before the next patch | On request (Reset data.win); its code also has a restore step on close, timing not confirmed |
+| Put the original game back after playing | Yes, automatically after closing the game (normal Launch mode; optional Launch and keep changes mode skips restore) | No automatic restore (at the next build, or with the Clean PO. Files button) | Yes: waits for the game to close, then restores; also before the next patch | On request (Reset data.win); its code also has a restore step on close, timing not confirmed |
 | Steam launch | Yes | Yes (Steam toggle) | Finds Steam installs; launches the game directly | No |
 | Plugins | Yes, Python plugin API 1.3.0 | No | Plugin loader exists; its source marks it as broken | No |
 | Discord status | Yes, can be turned off | Yes | No | No |
@@ -149,7 +149,7 @@ Most DELTARUNE, UNDERTALE and Pizza Tower mods change the game's `data.win`. Two
 | Changes made by another tool | Detected: restore or keep them | No | No | Detected: back up the new file or restore the old one |
 | After a crash or power loss | Recovers the session on next start | Restored at the next build | Restored before the next patch (its start-up restore calls a function that does not exist) | Partly: an interrupted update is recovered; leftover temporary patches and audio backups are cleaned |
 | A launch fails halfway | Restored | No automatic rollback on a failed build (files restore at the next build or with Clean PO. Files) | Stays partly patched (no rollback in its code) | Not exposed in closed-source binary |
-| Snapshots | Mod Versions (per mod) and Game Versions (whole game, export and import) | Downgrade patches for Pizza Tower 1.0.311, 1.0.595, 1.1.063, 1.1.271 | No | Downloads the latest clean `data.win` from GameBanana |
+| Snapshots | Optional manual snapshots: Mod Versions (per mod) and Game Versions (whole game, exportable) | Downgrade patches for Pizza Tower 1.0.311, 1.0.595, 1.1.063, 1.1.271 | No | Downloads the latest clean `data.win` from GameBanana |
 
 ## Updates
 
@@ -188,7 +188,7 @@ Most DELTARUNE, UNDERTALE and Pizza Tower mods change the game's `data.win`. Two
 | | G3M | PizzaOvenPLUS | Deltamod | Simple FB3 Manager |
 |---|---|---|---|---|
 | Show what mods change before launch | Mod Diagnostics (lists changed resources, file conflicts and plain-English fix steps) | No | No | Missing-file and audio-conflict warnings |
-| Try a launch on a copy | Yes, on a temporary copy | No | Can keep a permanent working copy of the game and patch only that | No |
+| Try a launch on a copy | Yes, tests patching on a temporary copy without touching your real game folder | No | Can keep a permanent working copy of the game and patch only that | No |
 | Report file | HTML and JSON | No | Error log in Documents\deltamodErrors | `error.log` |
 | Support package | Local ZIP, secrets removed | No | No | No |
 | Log viewer | Yes | Log panel in the main window | Patch log shown while patching | No |
