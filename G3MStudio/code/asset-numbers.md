@@ -28,7 +28,7 @@ With **Show names when an entry opens**, the shown text is not an edit. The entr
 1. Put the caret in the code tab. To limit the change, select the lines.
 2. Run **Replace Numbers with Asset Names** from the **Code** menu, the context menu or the command palette. It has no default key. It changes the selection, or the whole entry when nothing is selected. To change one number, right-click it and choose **Replace with {name}** (for example "Replace with spr_player"), the first item of the menu.
 
-The right-click menu of a number also lists every asset with that ID, the built-in constants with that value (for example `vk_left` for 37 or `c_white` for 16777215) and the members of the enums of this entry with that value (`Constant: Dir.left`). A click on an asset opens it. A click on a constant writes its name in place of the number, as one undo step. Past six constants, they are grouped under **Constants with this value ({count})**.
+The right-click menu of a number also lists every asset with that ID, the built-in constants with that value (for example `vk_left` for 37 or `c_white` for 16777215) and the members of the enums of this entry with that value (`Constant: Dir.left`). A click on an asset opens it. `Ctrl+click` on the number opens the asset at once, or a menu of only these assets when several have that ID (see [Go to Definition](gml-intelligence.md#go-to-definition-and-peek-definition)). A click on a constant writes its name in place of the number, as one undo step. Past six constants, they are grouped under **Constants with this value ({count})**.
 3. The names appear in the text as one undo step. Press **Save changes** to apply.
 
 The command does nothing in a read-only tab.

@@ -69,6 +69,8 @@ This page lists every setting of `settings.json` with its default and its allowe
 | `codeNavigate` | `CtrlClick` | `CtrlClick`, `Click`, `Off` |
 | `codeNavigatePreview` | false | true, false |
 | `codeNavigateUnderline` | true | true, false |
+| `codeNavigateStrings` | true | true, false |
+| `codeNavigateNumbers` | `Any` | `Any`, `Expected`, `Off` |
 | `searchLive` | true | true, false |
 | `searchContextLines` | 1 | 0 to 3 |
 | `searchMaxResults` | 5000 | 500 to 100000 |

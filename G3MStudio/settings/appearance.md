@@ -77,6 +77,7 @@ Notes:
 
 - The row labels in the page are the ones in the first column. The block title is **Shape and size**.
 - **Interface text size** also moves the other text steps with it: captions are 2 px smaller, small text 1 px smaller, titles 3 px larger and the page title 7 px larger.
+- **Border width** is the width of every border in the app: fields, lists, panels and their tabs, dialogs, swatches and markers. A line on one side only, such as the one above the status bar, has the same width.
 - **Spacing of controls** scales the padding of buttons, text boxes, combo boxes and menu items.
 - Your own sizes are stored in `sizes` in [settings.json](settings-file.md) by key (for example `Control.Height`). A key outside the table is dropped and a number outside the range is clamped.
 - Changing **Density** rebuilds the block so the boxes show the values of the new density.
